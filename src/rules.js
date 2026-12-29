@@ -57,7 +57,7 @@ function fresh(){
 }
 const known=(g,id)=>!!(g.made[id]||g.prepared[id]);
 // 每章按照初次发布时的制备要求判定金卡，拓展的额外路线不改变旧档。
-const needsPreparation=id=>(DB[id].family?preparable:chapterOne.list.includes(DB[id])?chapterOne.dual:chapterTwo.dual).has(id);
+const needsPreparation=id=>(chapterOne.list.includes(DB[id])?chapterOne.dual:chapterTwo.list.includes(DB[id])?chapterTwo.dual:preparable).has(id);
 const mastered=(g,id)=>!!g.made[id]&&(!needsPreparation(id)||!!g.prepared[id]);
 const discovered=g=>items.filter(m=>known(g,m.id));
 const stars=g=>items.filter(m=>mastered(g,m.id));
@@ -84,14 +84,15 @@ const achievements=[
  ['四面与八方','发现白磷和环八硫',g=>known(g,'P4')&&known(g,'S8'),15],
  ['氯的四季','集齐四种氯的含氧酸',g=>['HClO','HClO2','HClO3','HClO4'].every(id=>known(g,id)),15],
  ['氮的阶梯','集齐六种氮氧化物',g=>['N2O','NO','N2O3','NO2','N2O4','N2O5'].every(id=>known(g,id)),15],
- ['异构收藏家','集齐所有同分异构体组',g=>isomerGroups.every(ids=>ids.every(id=>known(g,id))),25],
+ ['异构收藏家','集齐第一章全部同分异构体组',g=>isomerGroups.every(ids=>ids.every(id=>known(g,id))),25],
  ['氮的三角锥','集齐氨和三种氯胺',g=>['NH3','NH2Cl','NHCl2','NCl3'].every(id=>known(g,id)),15],
  ['铜色新衣','完成铁与硫酸铜的置换反应',g=>g.rx.some(i=>reactions[i].trial?.id==='Fe-Cu'),15],
  ['铁的两面','发现二价铁和三价铁的氢氧化物',g=>known(g,'Fe(OH)2')&&known(g,'Fe(OH)3'),15],
  ['看不见的变化','正确判断全部金属置换对照实验',g=>trials.every(t=>t.kind!=='swap'||g.observations?.includes(t.id)),20],
  ['沉淀调色板','正确判断全部离子沉淀对照实验',g=>trials.every(t=>t.kind!=='cloud'||g.observations?.includes(t.id)),20],
  ['金属时代','点亮第二章八种金属',g=>metalKeys.every(s=>g.open.includes(s)),25],
- ['第二章完成','第二章全金卡、全反应、全观察',g=>g.observations?.length===trials.length&&chapterTwo.list.every(m=>mastered(g,m.id))&&chapterStats(g,true).rx===chapterTwo.rx,60]
+ ['第二章完成','第二章全金卡、全反应、全观察',g=>g.observations?.length===trials.length&&chapterTwo.list.every(m=>mastered(g,m.id))&&chapterStats(g,true).rx===chapterTwo.rx,60],
+ ['第三章完成','第三章全金卡、全反应、合成路线和异构辨认',organicComplete,60]
 ];
 // 研究委托把漫长的图鉴收集拆成可见的阶段目标。完成后自动领取一次能量奖励，旧存档会按当前进度补发。
 const missions=[
@@ -159,7 +160,7 @@ function validSave(g){
  if(!set(g.rx,i=>Number.isInteger(i)&&!!reactions[i])||!set(g.medals,i=>Number.isInteger(i)&&!!achievements[i])||!set(g.manual,id=>typeof id==='string'&&Object.hasOwn(DB,id)&&!!g.made[id]))return false;
  if(!validFreeSamples(g))return false;
  if(g.quests!==undefined&&!set(g.quests,id=>typeof id==='string'&&missions.some(m=>m.id===id)))return false;
- if(!validRelay(g)||!validAssays(g))return false;
+ if(!validRelay(g)||!validAssays(g)||!validOrganic(g))return false;
  const o=g.settings;
  return ['auto','hand','react'].includes(o.mode)&&[2,3].includes(o.view)&&Number.isInteger(o.rate)&&o.rate>0&&o.rate<=g.levels.rate+1&&typeof o.expanded==='boolean';
 }

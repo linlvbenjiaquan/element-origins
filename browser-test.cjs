@@ -24,11 +24,52 @@ const visible=async s=>p.locator(s).first().isVisible();
 const open=async()=>{await p.goto(url,{waitUntil:'commit'});await p.waitForSelector('.ol-quick .live')};
 const shot=async s=>{if(process.env.LAB_SHOTS)await p.screenshot({path:path.join(process.env.LAB_SHOTS,s+'.png')})};
 const checkFit=async loc=>{
- const overflow=await p.evaluate(s=>[document.querySelector(s),...document.querySelectorAll(s+' *')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.clientWidth,el.scrollWidth]),loc);
+ const overflow=await p.evaluate(s=>[document.querySelector(s),...document.querySelectorAll(s+' *')].filter(el=>{
+  // SVG text 的 scrollWidth 不随 viewBox 一起缩放，直接核对屏幕上的文字、底框和画布。
+  if(el.matches('.org-diagram text')){
+   const t=el.getBoundingClientRect(),r=el.previousElementSibling.getBoundingClientRect(),svg=el.ownerSVGElement.getBoundingClientRect();
+   const fits=(a,b)=>a.left>=b.left-1&&a.right<=b.right+1&&a.top>=b.top-1&&a.bottom<=b.bottom+1;
+   return !fits(t,r)||!fits(r,svg);
+  }
+  return el.clientWidth>0&&el.scrollWidth>el.clientWidth+1;
+ }).map(el=>[el.tagName,el.className,el.textContent.slice(0,20),el.clientWidth,el.scrollWidth]),loc);
  assert.deepEqual(overflow,[],loc+' '+JSON.stringify(overflow));
 };
 await open();console.log('home',await p.title(),await capacity(),await energy());await shot('start');
 assert.equal(await capacity(),'1 / 6');assert.equal(await p.locator('#ol-elements .ol-el:not(.ol-fgroup)').count(),118);
+// 初始档可用独立试样。检查失败和撤回、转化分支、保存与导入重置，不碰正式实验台。
+const org=(cmd,v)=>click('[data-org="'+cmd+'"]'+(v===undefined?'':'[data-value="'+v+'"]'));
+const orgPick=v=>p.selectOption('#org-pick',v);
+const cleanOrganic=await state();
+await panel('有机世界');await shot('organic');await org('op','wet');
+assert((await text('.org-info')).includes('没有这条路线'));
+await org('op','dry');await org('op','add');await org('hint');
+assert((await text('.org-info')).includes('撤回'));await org('undo');await org('undo');
+await org('op','ox');assert((await text('.org-name')).includes('乙醛'));await org('op','ox');
+assert(await visible('.org-win'));assert.equal((await state()).synthesis.vinegar,2);
+await org('load');assert((await text('.panelNote')).includes('点亮碳'));
+await org('next');assert.equal(await p.inputValue('#org-pick'),'middle');
+await org('tab','free');await orgPick('CH3COOC3H7');await org('op','split');
+await org('step',await p.locator('[data-org=step]').filter({hasText:'保留醇'}).getAttribute('data-value'));
+assert((await text('.org-pair')).includes('1-丙醇'));await org('op','dry');await org('undo');
+await org('tab','iso');assert(!(await text('.org-cards')).includes('乙醇'));
+const findHydroxyl=await p.locator('.org-cards button').evaluateAll(cards=>cards.findIndex(el=>el.querySelector('.org-O text').textContent.includes('H')));
+assert(findHydroxyl>=0);await org('guess',1-findHydroxyl);
+assert(await visible('.org-cards .missed'));assert(!(await state()).isomers);
+await org('guess',findHydroxyl);assert(await visible('.org-win'));await shot('organic-cards');
+const organicBackup=await state();
+assert.deepEqual(organicBackup,{...cleanOrganic,synthesis:{vinegar:2},isomers:['ether']});
+await close();assert.equal(await capacity(),'1 / 6');
+await p.reload({waitUntil:'commit'});await p.waitForSelector('.ol-quick button');assert.deepEqual(await state(),organicBackup);
+await panel('存档与规则');
+const sampleDownload=p.waitForEvent('download');await click('[data-export]');const sampleFile=await sampleDownload;
+await click('[data-restart]');await click('[data-confirm]');await panel('有机世界');
+assert.equal(await p.inputValue('#org-pick'),'vinegar');await org('op','dry');await close();
+await panel('存档与规则');await p.locator('#file-read').setInputFiles(await sampleFile.path());await click('[data-confirm]');
+assert.deepEqual(await state(),organicBackup);await panel('有机世界');
+assert.equal(await p.inputValue('#org-pick'),'middle');assert(!await visible('.org-trail'));await close();
+await panel('存档与规则');await click('[data-restart]');await click('[data-confirm]');assert.deepEqual(await state(),cleanOrganic);
+console.log('Chapter III isolated samples, hints, undo, wrong answers, backup, restart and import passed');
 await click('.ol-fold');await shot('table');await click('.ol-fold');
 await atom('H');await go();assert((await state()).made.H2);const first=await energy();await go();assert.equal(await energy(),first);
 await build('O','O');await build('H','H','O');await shot('water');
@@ -96,7 +137,7 @@ for(const w of [1440,930,768,672,540,490,400,360,320]){
 }
 await p.setViewportSize({width:1150,height:780});await clear();for(let i=0;i<4;i++)await click('.ol-mult');await atom('P');assert.equal(await capacity(),'5 / 16');await click('.ol-undo');assert.equal(await capacity(),'0 / 16');
 // 对全图鉴逐项点击。使用独立浏览器上下文准备好设备，断言经过真实界面后的两个发现状态。
-const content=vm.runInNewContext(['catalog','expansion','atlas','metals','metal-extra'].map(name=>fs.readFileSync(path.join(__dirname,'src',name+'.js'),'utf8')).join('\n')+';({items,reactions,gear,trials,metalKeys})');
+const content=vm.runInNewContext(['catalog','expansion','atlas','metals','metal-extra','organic'].map(name=>fs.readFileSync(path.join(__dirname,'src',name+'.js'),'utf8')).join('\n')+';({items,reactions,gear,trials,metalKeys,chapterThree,organicSteps,synthesisCases,isomerCases,paths:synthesisCases.map(s=>organicPath(s))})');
 const preset={...full,energy:0,levels:Object.fromEntries(Object.entries(content.gear).map(([k,v])=>[k,v[1].length])),made:{},prepared:{},manual:[],rx:[],medals:[],settings:{expanded:false,rate:1,mode:'auto',view:2}};
 // 从只发现原料与目标的旧档开始，在接力里首次完成反应，再检查刷新与正式实验台。
 const key='origins.lab.chapter1.v1';
@@ -365,6 +406,50 @@ assert([12,20,21,23].every(i=>completed.medals.includes(i)));assert.equal(comple
 await lab('tab','journal');assert.equal(await p.locator('.lab-ranks b').count(),5);await shot('journal');
 await close();
 await mode('auto');await reload();assert.deepEqual((await state()).observations,completed.observations);
+// 用刚才构建出的全部图鉴，逐条跑完第三章，只允许达成成就时得到一次额外能量。
+await panel('有机世界');await org('book');assert.equal(await p.inputValue('#book-filter'),'第三章');
+assert.equal(await p.locator('.collection button:visible').count(),23);
+assert((await text('.intro')).includes('183/183'));assert((await text('.intro')).includes('75/75'));
+await p.fill('#book-query','异丁酸甲酯');assert.equal(await p.locator('.collection button:visible').count(),1);
+await click('[data-entry="(CH3)2CHCOOCH3"]');await org('sample');
+assert.equal(await p.inputValue('#org-pick'),'(CH3)2CHCOOCH3');await orgPick('(CH3)2CHCHO');await org('op','ox');
+await org('load');assert((await text('.mix')).includes('O₂'));await go();
+assert((await text('.reaction-result')).includes('2-甲基丙酸'));assert.equal(await energy(),completed.energy);await go();
+await mode('auto');await panel('有机世界');await org('tab','route');
+for(const w of [1440,1051,901,766,661,660,541,481,400,390,360,320]){
+ await p.setViewportSize({width:w,height:740});
+ await checkFit('.ol-panel');await checkFit('.ol-header');await checkFit('.status');
+}
+await shot('organic-mobile');
+for(const [i,stage] of content.synthesisCases.entries()){
+ await orgPick(stage.id);
+ for(const step of content.paths[i]){
+  await org('op',step.op);
+  if(step.partner)await org('step',content.organicSteps.findIndex(s=>s.from===step.from&&s.to===step.to&&s.rx===step.rx));
+  assert((await text('.org-name')).includes(content.items.find(m=>m.id===step.to).name));
+ }
+ assert(await visible('.org-win'));await checkFit('.ol-panel');
+ assert.equal((await state()).synthesis[stage.id],stage.par);
+}
+await org('next');
+for(const stage of content.isomerCases){
+ await orgPick(stage.id);await checkFit('.ol-panel');
+ assert(!await visible('.org-win'));
+ const cards=await p.locator('.org-cards button').count();
+ assert.equal(cards,stage.options.length);
+ for(let i=0;i<cards&&!await visible('.org-win');i++)await org('guess',i);
+ assert(await visible('.org-win'));await checkFit('.ol-panel');
+ assert((await text('.org-cards .correct')).includes(content.items.find(m=>m.id===stage.answer).name));
+}
+await org('next');await orgPick('C5H11COOC2H5');await org('op','split');await checkFit('.ol-panel');
+await close();
+const third=await state();
+assert.equal(third.energy,completed.energy+60);assert(third.medals.includes(24));
+assert.equal(Object.keys(third.synthesis).length,12);assert.equal(third.isomers.length,10);
+assert.deepEqual(third.rx,completed.rx);assert.deepEqual(third.prepared,completed.prepared);
+await reload();assert.deepEqual(await state(),third);
+await p.setViewportSize({width:1280,height:800});
+console.log('Chapter III formal replay, all 12 synthesis paths, 10 isomer groups, completion medal and narrow layouts passed');
 // 本轮全部由自动合成完成。手动结构委托只应在上一轮达成。
 assert.equal((await state()).quests.length,11);assert(!(await state()).quests.includes('hands-5'));
 await panel('研究');await rclick('tab','goals');assert.equal(await p.locator('.research-card').count(),12);

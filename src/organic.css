@@ -1,0 +1,127 @@
+#origins-lab .organic-door{color:#99efd1;background:linear-gradient(110deg,#153a38,#112c33);border:1px solid #28655d;border-radius:10px;height:36px;font-size:13px;padding:0 13px}
+#origins-lab .organic-door:hover{background:#205147;color:#c1ffe5}
+#origins-lab .ol-panel:has(.organic){width:min(100%,780px)}
+#origins-lab .organic{--mint:#91f0cf;--edge:#2b455d;color:#d9e8fa;font-size:14px}
+#origins-lab .organic button{white-space:normal}
+#origins-lab .org-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#091727;border-radius:11px;margin:15px 0;padding:4px}
+#origins-lab .org-tabs button{border-radius:8px;min-height:37px;font-weight:550;color:#a2bdd3}
+#origins-lab .org-tabs small{font:12px Consolas,monospace}
+#origins-lab .org-tabs button[aria-pressed=true]{color:var(--mint);background:#17403f;box-shadow:0 0 0 1px #286257 inset}
+#origins-lab .org-choice,#origins-lab .org-actions,#origins-lab .org-footer,#origins-lab .org-menu,#origins-lab .org-win,#origins-lab .org-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#origins-lab .org-choice,#origins-lab .org-footer,#origins-lab .org-meta{justify-content:space-between}
+#origins-lab .org-choice{font-size:13px;color:#aec8de;margin-bottom:12px}
+#origins-lab .org-choice b{font:600 16px Consolas,monospace;color:var(--mint)}
+#origins-lab .org-choice strong{color:#ffe3a6;font-size:19px}
+#origins-lab .org-choice select{color:#e2f2ff;background:#152940;border:1px solid #35516d;min-width:0;max-width:100%;border-radius:8px;padding:7px 9px;font:inherit;font-size:14px;min-height:36px;cursor:pointer}
+#origins-lab .org-choice label+select{flex:auto}
+#origins-lab .org-pair,#origins-lab .org-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative}
+#origins-lab .org-sample,#origins-lab .org-cards button{background:radial-gradient(ellipse at 50% 70%,#132c41,transparent 85%),#091625;border:1px solid var(--edge);border-radius:14px;min-width:0;overflow:hidden}
+#origins-lab .org-sample{padding:12px 14px 13px;display:flex;flex-direction:column}
+#origins-lab .org-sample:only-child{grid-column:1/-1}
+#origins-lab .org-sample:first-child{border-color:#35776e;background:radial-gradient(ellipse at 50% 70%,#113639,transparent 86%),#091924}
+#origins-lab .org-meta{font-size:12px;color:#96b4cd}
+#origins-lab .org-meta b{font-weight:500;color:#a6cfef}
+#origins-lab .org-sample:first-child b{color:var(--mint)}
+#origins-lab .org-name{font-size:16px;font-weight:550;text-align:center}
+#origins-lab .org-name span{font-weight:400;font-size:14px;color:#b3cce2;margin-left:5px}
+#origins-lab .org-arrow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--mint);font:20px/34px Arial,sans-serif;background:#142a3d;border-radius:50%;border:1px solid #386074;width:36px;text-align:center}
+#origins-lab .org-diagram{width:100%;height:clamp(86px,14dvh,133px);margin:auto;display:block;overflow:visible;font:bold 17px "Segoe UI",Arial,sans-serif}
+#origins-lab .org-C rect{fill:#1b394d;stroke:#36576f}
+#origins-lab .org-O rect{fill:#512d38;stroke:#96515e}
+#origins-lab .org-C text{fill:#ecf8ff}
+#origins-lab .org-O text{fill:#ffb0a2}
+#origins-lab .org-trail{font-size:13px;line-height:1.7;color:#bbcfe2;text-align:center;padding-top:9px;overflow-wrap:anywhere}
+#origins-lab .org-trail span{color:var(--mint);margin:0 3px}
+#origins-lab .org-actions{margin:14px 0 9px}
+#origins-lab .org-actions b,#origins-lab .org-win strong{margin-right:auto;font-weight:550}
+#origins-lab .organic .ctl{min-height:32px;padding:5px 11px}
+#origins-lab .org-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#origins-lab .org-tools button,#origins-lab .org-cards button{flex-direction:column}
+#origins-lab .org-tools button{padding:8px 3px;background:#162c43;gap:3px;border-radius:9px;border:1px solid #304b66;font-weight:550}
+#origins-lab .org-tools small{font-weight:400;font-size:12px;color:#a0bcd4}
+#origins-lab .org-tools button[aria-pressed=true],#origins-lab .org-tools button:hover,#origins-lab .org-tabs button:hover,#origins-lab .org-cards button:not(:disabled):hover,#origins-lab .org-menu button:hover,#origins-lab .org-win [data-org=next]{color:var(--mint);background:#1c4648;border-color:#468d85}
+#origins-lab .org-info,#origins-lab .org-menu,#origins-lab .org-win,#origins-lab .org-result{margin:11px 0 0;border-radius:10px;line-height:1.65;padding:10px 13px;color:#bdd6e8;background:#14283d;font-size:13px;overflow-wrap:anywhere}
+#origins-lab .org-win{background:#133735;color:var(--mint);font-size:15px}
+#origins-lab .org-menu{border:1px solid #397067}
+#origins-lab .org-result{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+#origins-lab .org-result b{color:var(--mint)}
+#origins-lab .org-result strong{color:#f6dfad;font:500 16px/1.5 "Segoe UI",sans-serif}
+#origins-lab .org-result .ctl{grid-row:1/4;grid-column:2;align-self:center}
+#origins-lab .org-footer{border-top:1px solid #263c52;margin-top:14px;padding-top:10px;font-size:13px;color:#b3cbe0}
+#origins-lab .org-rules,#origins-lab .org-log{font-size:13px;line-height:1.75;color:#a4bfd6;margin-top:7px}
+#origins-lab .organic summary{cursor:pointer;color:#a5cfeb}
+#origins-lab .org-question{font-size:16px;line-height:1.6;margin:12px 0 14px}
+#origins-lab .org-cards{gap:10px}
+#origins-lab .org-cards button{padding:8px 11px 10px;color:#bad7ee;gap:0}
+#origins-lab .org-cards button span{align-self:flex-start;color:inherit;font:600 15px Consolas,monospace}
+#origins-lab .org-cards b{font-size:13px;font-weight:500}
+#origins-lab .org-cards button:disabled{opacity:.8}
+#origins-lab .org-cards button.correct{border-color:#55c9ac;background:#123635;color:var(--mint);opacity:1}
+#origins-lab .org-cards button.missed{border-color:#86504b;color:#ffb8a0}
+@container origins (max-width:1050px){
+ #origins-lab .ol-nav span{display:none}
+ #origins-lab .ol-nav button{padding:0;width:34px}
+}
+@container origins (max-width:765px){
+ #origins-lab .ol-header{gap:6px;padding:0 2%}
+ #origins-lab .metal-door,#origins-lab .organic-door{padding:0 8px;font-size:12px;gap:4px}
+ #origins-lab .ol-nav{margin:0;padding:0;gap:0;border:none}
+ #origins-lab .ol-energy{font-size:13px;margin:0 2px}
+ #origins-lab .ol-logo{display:none}
+}
+@container origins (max-width:660px){
+ #origins-lab .ol-header{display:grid;grid-template-columns:1fr auto auto;gap:6px 8px;height:auto;padding:7px 3%}
+ #origins-lab .ol-header>div:has(.ol-title){grid-row:1;grid-column:1}
+ #origins-lab .ol-title{display:block;font-size:15px;letter-spacing:.05em}
+ #origins-lab .ol-en{display:none}
+ #origins-lab .core{grid-row:1;grid-column:2}
+ #origins-lab .ol-energy{grid-row:1;grid-column:3;justify-self:end}
+ #origins-lab .ol-nav{grid-row:2;grid-column:3;justify-self:end}
+ #origins-lab .ol-nav button{width:32px;height:33px}
+ #origins-lab .metal-door,#origins-lab .organic-door{height:33px}
+ #origins-lab .org-pair{gap:8px}
+ #origins-lab .org-arrow{width:24px;line-height:22px;font-size:15px}
+ #origins-lab .org-sample{padding:8px}
+ #origins-lab .org-name{font-size:14px}
+ #origins-lab .org-name span{display:block;margin:1px 0 0}
+ #origins-lab .org-diagram{height:92px}
+}
+@container origins (max-width:480px){
+ #origins-lab .ol-header{grid-template-columns:1fr 1fr auto}
+ #origins-lab .ol-energy{grid-column:3}
+ #origins-lab .core{justify-self:start;margin:0}
+ #origins-lab .metal-door,#origins-lab .organic-door{padding:0 4px}
+ #origins-lab .organic-door svg{display:none}
+ #origins-lab .ol-title{font-size:13px;letter-spacing:0}
+ #origins-lab .org-tabs{margin:9px 0;gap:2px;font-size:13px}
+ #origins-lab .org-tabs button{flex-direction:column;gap:0;min-height:42px}
+ #origins-lab .org-tabs small{font-size:11px}
+ #origins-lab .org-meta{gap:2px;font-size:11px;justify-content:center}
+ #origins-lab .org-meta span{width:100%;text-align:center}
+ #origins-lab .org-name,#origins-lab .org-name span{font-size:12px}
+ #origins-lab .org-pair:has(.org-long),#origins-lab .org-cards:has(.org-long){grid-template-columns:1fr}
+ #origins-lab .org-pair:has(.org-long) .org-arrow{transform:translate(-50%,-50%) rotate(90deg)}
+ #origins-lab .org-pair:has(.org-long) .org-meta span{width:auto;margin-right:10px}
+ #origins-lab .org-pair:has(.org-long) .org-name span{display:inline}
+ #origins-lab .org-pair:has(.org-long) .org-diagram{height:79px}
+ #origins-lab .org-diagram{height:76px}
+ #origins-lab .org-cards button,#origins-lab .org-sample{padding:6px}
+ #origins-lab .org-choice{gap:5px;margin-bottom:8px;font-size:12px}
+ #origins-lab .org-choice select{font-size:13px;padding:6px}
+ #origins-lab .org-tools{gap:5px}
+ #origins-lab .org-tools button{font-size:13px;padding:7px 0}
+ #origins-lab .org-tools small{font-size:10px}
+ #origins-lab .organic .ctl{padding:5px 8px;font-size:12px}
+ #origins-lab .org-actions{gap:5px;margin:8px 0}
+ #origins-lab .org-result{grid-template-columns:1fr}
+ #origins-lab .org-result .ctl{grid-area:auto;justify-self:start}
+ #origins-lab .org-info,#origins-lab .org-menu,#origins-lab .org-win,#origins-lab .org-result{margin-top:8px;padding:8px}
+ #origins-lab .org-question{font-size:14px;margin:8px 0}
+}
+@container origins (max-width:370px){
+ #origins-lab .ol-header{gap:5px 4px;padding:6px 2%}
+ #origins-lab .ol-nav button{width:28px}
+ #origins-lab .org-tools small{font-size:9px}
+ #origins-lab .org-actions b{font-size:12px}
+ #origins-lab .org-footer{font-size:12px;gap:4px}
+}

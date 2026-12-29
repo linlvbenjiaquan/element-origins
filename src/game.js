@@ -171,10 +171,10 @@ function filterShelf(){
 function renderReactor(){
  const shelf=q('.react-shelf'),reactor=q('.reactor'),locked=Object.keys(conditions).filter(c=>!g.levels[conditions[c]]);
  const available=discovered(g);
- const mark=(isSecond(g)?'2:':'1:')+available.map(m=>m.id).join('.');
+ const mark=availableItems(g).length+':'+available.map(m=>m.id).join('.');
  if(shelf.dataset.inventory!==mark){
   shelf.dataset.inventory=mark;
-  shelf.innerHTML='<div class="shelf-title">物质库　'+available.length+' / '+(isSecond(g)?items.length:chapterOne.list.length)+'<input type="search" id="shelf-query" placeholder="名称或化学式" aria-label="搜索反应物"></div><div class="chips">'+available.map(m=>'<button data-add="'+m.id+'" title="'+m.name+'">'+displayID(m.id)+'</button>').join('')+'<span id="no-reagent"></span></div>';
+  shelf.innerHTML='<div class="shelf-title">物质库　'+available.length+' / '+availableItems(g).length+'<input type="search" id="shelf-query" placeholder="名称或化学式" aria-label="搜索反应物"></div><div class="chips">'+available.map(m=>'<button data-add="'+m.id+'" title="'+m.name+'">'+displayID(m.id)+'</button>').join('')+'<span id="no-reagent"></span></div>';
   q('#shelf-query').oninput=()=>{filterShelf();shelf.scrollTop=0};
   filterShelf();
  }
@@ -205,7 +205,7 @@ function refresh(){
  q('.ol-formula').textContent=rx?(outcome===null?'反应器':'反应完成'):m?formula(m.id):n===0?'—':counts(board.a);
  const crystalView=m&&o.view===3&&['NaCl','NaH'].includes(m.id);
  q('.ol-caption').textContent=rx?(outcome===null?'已加入 '+inputs.length+' 份物质':'已记录'):m?m.name+(crystalView?' · 晶格局部':'')+(mastered(g,m.id)?'　✦':''):n===1?elements[board.a[0]][1]+'原子':n?(board.bonds.length?'已连接 '+board.bonds.length+' 条键':'游离原子'):'实验台';
- q('#progress').textContent=(isSecond(g)?'全部':'第一章')+'　物质 '+discovered(g).length+' / '+(isSecond(g)?items.length:chapterOne.list.length)+'　反应 '+g.rx.length+' / '+(isSecond(g)?reactions.length:chapterOne.rx);
+ q('#progress').textContent=(isSecond(g)||organicOpen(g)?'已开放':'第一章')+'　物质 '+discovered(g).length+' / '+availableItems(g).length+'　反应 '+g.rx.length+' / '+availableReactions(g);
  all('[data-view]').forEach(t=>t.setAttribute('aria-pressed',String(Number(t.dataset.view)===o.view)));
  all('[data-mode]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.mode===o.mode)));
  q('.bonds').hidden=!hand()||o.view!==2;

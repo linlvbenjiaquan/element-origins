@@ -23,6 +23,7 @@ function setPanel(name,html){
 function openPanel(key,target){
  if(key==='图鉴'){bookTab='物质';bookQuery='';bookFilter='全部';bookFamily='';freePage=0;book();return}
  if(key==='金属时代'){metalPanel();return}
+ if(key==='有机世界'){organicPanel();return}
  if(key==='研究'){research();return}
  if(key==='恒星炉'){furnace(target);return}
  if(key==='设备'){equipment(target);return}
@@ -108,7 +109,7 @@ function filterCollection(){
  for(const el of all('.collection > *')){
   const id=el.dataset.entry;
   if(!id){el.hidden=!!term||bookFilter!=='全部';continue}
-  const show=extra?DB[id].family&&(!bookFamily||DB[id].family===bookFamily):bookFilter==='第二章'?chapterTwo.list.includes(DB[id]):bookFilter==='第一章'?chapterOne.list.includes(DB[id]):bookFilter==='待制备'?!g.prepared[id]&&needsPreparation(id):
+  const show=extra?DB[id].family&&(!bookFamily||DB[id].family===bookFamily):bookFilter==='第三章'?chapterThree.list.includes(DB[id]):bookFilter==='第二章'?chapterTwo.list.includes(DB[id]):bookFilter==='第一章'?chapterOne.list.includes(DB[id]):bookFilter==='待制备'?!g.prepared[id]&&needsPreparation(id):
     bookFilter==='待构建'?!g.made[id]:bookFilter==='金色'?mastered(g,id):true;
   el.hidden=!show||!searchable(DB[id],term);
   if(!el.hidden)hits++;
@@ -120,8 +121,8 @@ function book(){
  let body='<div class="chips book-tabs">'+tabs.map(t=>action(t,'data-tab="'+t+'" aria-pressed="'+(t===bookTab)+'"')).join('')+'</div>';
  if(bookTab==='物质'){
   body+=hintLine(chapterLines())+
-    '<div class="book-search"><input type="search" id="book-query" aria-label="搜索已发现物质" placeholder="已发现物质的名称或化学式"><select id="book-filter" aria-label="按完成度筛选">'+['全部','已发现','待制备','待构建','金色','第一章','第二章',...(isSecond(g)?['金属拓展']:[])].map(k=>'<option>'+k+'</option>').join('')+'</select></div>'+(isSecond(g)?metalGuide():'')+'<div class="collection">';
-  body+=(isSecond(g)?items:chapterOne.list).map(m=>known(g,m.id)?'<button data-entry="'+m.id+'" class="'+(mastered(g,m.id)?'gold':'')+'"><b>'+formula(m.id)+'</b><small>'+m.name+'</small><em>'+(mastered(g,m.id)?'✦ 100%':'50%')+'</em></button>':'<div aria-label="尚未发现">?</div>').join('')+'</div>';
+    '<div class="book-search"><input type="search" id="book-query" aria-label="搜索已发现物质" placeholder="已发现物质的名称或化学式"><select id="book-filter" aria-label="按完成度筛选">'+['全部','已发现','待制备','待构建','金色','第一章',...(isSecond(g)?['第二章','金属拓展']:[]),...(organicOpen(g)?['第三章']:[])].map(k=>'<option>'+k+'</option>').join('')+'</select></div>'+(isSecond(g)?metalGuide():'')+'<div class="collection">';
+  body+=availableItems(g).map(m=>known(g,m.id)?'<button data-entry="'+m.id+'" class="'+(mastered(g,m.id)?'gold':'')+'"><b>'+formula(m.id)+'</b><small>'+m.name+'</small><em>'+(mastered(g,m.id)?'✦ 100%':'50%')+'</em></button>':'<div aria-label="尚未发现">?</div>').join('')+'</div>';
   body+='<div class="empty-book" hidden>当前筛选下没有已发现的物质</div>';
  }else if(bookTab==='元素'){
   body+=hintLine('已点亮 '+g.open.length+' / '+(isSecond(g)?16:8)+'　·　完整周期表 118 格');
@@ -159,7 +160,7 @@ function entry(id){
  const m=DB[id],stamp=key=>g[key][id]?'已完成 · '+new Date(g[key][id]).toLocaleDateString('zh-CN'):'未完成';
  selectedID=id;scrollStamp=details.scrollTop;
  const molar=m.metal?'相对原子质量':m.ionic?'相对式量':'相对分子质量';
- setPanel(m.name+'　'+formula(id),'<canvas class="sketch" width="580" height="275"></canvas>'+hintLine((m.family?'<b>金属拓展 · '+m.family+'</b><br>':'')+m.note)+item(molar,'',m.mass)+item('结构发现','',stamp('made'))+item('实验制备','',needsPreparation(id)?stamp('prepared'):'本章不要求')+item('完成度','','<span class="ol-lit">'+(mastered(g,id)?'✦ 100%':'50%')+'</span>')+'<div class="panel-actions">'+action('返回图鉴','data-back')+action(reacting()?'加入反应器':'在实验台查看','data-load')+'</div>'+relatedExperiments(id));
+ setPanel(m.name+'　'+formula(id),'<canvas class="sketch" width="580" height="275"></canvas>'+hintLine((m.family?'<b>金属拓展 · '+m.family+'</b><br>':'')+m.note)+item(molar,'',m.mass)+item('结构发现','',stamp('made'))+item('实验制备','',g.prepared[id]||needsPreparation(id)?stamp('prepared'):'本章不要求')+item('完成度','','<span class="ol-lit">'+(mastered(g,id)?'✦ 100%':'50%')+'</span>')+'<div class="panel-actions">'+action('返回图鉴','data-back')+action(reacting()?'加入反应器':'在实验台查看','data-load')+(organicSeeds.includes(id)?orgButton('sample','试试有机转化',id):'')+'</div>'+relatedExperiments(id));
  sketch(q('.sketch'),m);
 }
 function settings(){
@@ -172,6 +173,7 @@ function settings(){
  item('研究','反应接力中只能用本关库存。达到目标得一星，在目标步数内再得一星，同时无失误、无撤回得第三星。星数可以解锁星空背景。临时库存不随存档转移。','')+
  item('金属拓展','开启第二章后，从「金属时代」或图鉴筛选进入。按类别查看实验线索。在图鉴卡片下方可回放做过的相关反应。拓展单独统计，不影响原章节通关。','')+
  item('未知溶液','开启金属时代后，选择「未知溶液」。点击表中加号检验试样，按证据给每瓶贴标签。六关独立记录最少检验次数，刷新会重排未完成的试样。','')+
+ item('有机世界','合成路线、异构辨认和自由转化可直接使用试样。试样不消耗能量，也不授予物质卡。解锁碳后可在实验台正式制备，集齐第三章金卡、反应并完成两组挑战即可通关。','')+
  item('能量与收集','首次构建和首次制备各得 10 能量点，新反应另得 5 点。成就自动发放奖励。无制备路线的物质完成构建即为金色。','')+
  item('章节进度',chapterLines()+'<br>第二章点击「金属时代」开启。试样可自由观察，正式制备需要在化学反应中完成。其余周期表格保留给后续章节。倍率最高 ×5，批量最多 64，实验台最多 100 个原子。','')+
  item('模型边界','3D 为简化球棍示意。离子配对用虚线表示，部分晶体仅展示化学式单位。核合成按游戏进度简化，能量点为游戏奖励。反应只用于知识探索，不可作为实际实验步骤。',''));
@@ -187,7 +189,7 @@ function settings(){
 function confirmChange(data,msg){
  setPanel('确认替换',hintLine(msg)+'<div class="panel-actions">'+action('取消','data-cancel')+action('确认替换','data-confirm')+'</div>');
  q('[data-confirm]').onclick=()=>{
-  g=data;const tasks=claimMissions(g);resetResearch();resetObservatory();board=empty();board.a=['H'];inputs=[];cond=[];outcome=null;past=[];tableStamp='';focusBoard();closePanel();save();refresh();tell(tasks.length?'进度已更新 · 补发 '+tasks.length+' 项委托奖励':'进度已更新');
+  g=data;const tasks=claimMissions(g);resetResearch();resetObservatory();resetOrganic();board=empty();board.a=['H'];inputs=[];cond=[];outcome=null;past=[];tableStamp='';focusBoard();closePanel();save();refresh();tell(tasks.length?'进度已更新 · 补发 '+tasks.length+' 项委托奖励':'进度已更新');
  };
 }
 function exportSave(){
@@ -198,6 +200,7 @@ details.onclick=e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
  if('metalBook' in d){bookTab='物质';bookQuery='';bookFilter='金属拓展';bookFamily='';book();return}
+ if(d.org!==undefined){organicClick(d);return}
  if(d.free!==undefined){freeClick(d);return}
  if(d.lab!==undefined){labClick(d);return}
  if(d.assay!==undefined){assayClick(d);return}

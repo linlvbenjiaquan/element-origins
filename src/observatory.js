@@ -6,7 +6,11 @@ function chapterLines(){
  });
  if(isSecond(g)){
   const count=metalExtra.list.filter(m=>known(g,m.id)).length,gold=metalExtra.list.filter(m=>mastered(g,m.id)).length;
-  lines.push('金属拓展　发现 '+count+'/'+metalExtra.list.length+'　金色 '+gold+'　反应 '+g.rx.filter(i=>i>=metalExtra.start).length+'/'+metalExtra.rx);
+  lines.push('金属拓展　发现 '+count+'/'+metalExtra.list.length+'　金色 '+gold+'　反应 '+g.rx.filter(i=>i>=metalExtra.start&&i<metalExtra.start+metalExtra.rx).length+'/'+metalExtra.rx);
+ }
+ if(organicOpen(g)){
+  const p=organicStats(g);
+  lines.push('第三章　发现 '+p.found+'/'+chapterThree.list.length+'　金色 '+p.gold+'　反应 '+p.rx+'/'+chapterThree.rx);
  }
  return lines.join('<br>');
 }
