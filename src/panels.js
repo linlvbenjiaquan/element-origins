@@ -156,11 +156,11 @@ function relatedExperiments(id){
    return item(equation(r),(r.inputs.includes(id)?'作为原料':'作为产物')+' · '+(r.conditions.join(' · ')||'常规条件'),action('再做一次','data-replay="'+i+'"'));
   }).join('')+'</details>';
 }
-function entry(id){
+function entry(id,restore=false){
  const m=DB[id],stamp=key=>g[key][id]?'已完成 · '+new Date(g[key][id]).toLocaleDateString('zh-CN'):'未完成';
- selectedID=id;scrollStamp=details.scrollTop;
+ selectedID=id;if(!restore)scrollStamp=details.scrollTop;
  const molar=m.metal?'相对原子质量':m.ionic?'相对式量':'相对分子质量';
- setPanel(m.name+'　'+formula(id),'<canvas class="sketch" width="580" height="275"></canvas>'+hintLine((m.family?'<b>金属拓展 · '+m.family+'</b><br>':'')+m.note)+item(molar,'',m.mass)+item('结构发现','',stamp('made'))+item('实验制备','',g.prepared[id]||needsPreparation(id)?stamp('prepared'):'本章不要求')+item('完成度','','<span class="ol-lit">'+(mastered(g,id)?'✦ 100%':'50%')+'</span>')+'<div class="panel-actions">'+action('返回图鉴','data-back')+action(reacting()?'加入反应器':'在实验台查看','data-load')+(organicSeeds.includes(id)?orgButton('sample','试试有机转化',id):'')+'</div>'+relatedExperiments(id));
+ setPanel(m.name+'　'+formula(id),'<canvas class="sketch" width="580" height="275"></canvas>'+hintLine((m.family?'<b>金属拓展 · '+m.family+'</b><br>':'')+m.note)+item(molar,'',m.mass)+item('结构发现','',stamp('made'))+item('实验制备','',g.prepared[id]||needsPreparation(id)?stamp('prepared'):'本章不要求')+item('完成度','','<span class="ol-lit">'+(mastered(g,id)?'✦ 100%':'50%')+'</span>')+'<div class="panel-actions">'+action('返回图鉴','data-back')+action(reacting()?'加入反应器':'在实验台查看','data-load')+compareEntry(m,id)+(organicSeeds.includes(id)?orgButton('sample','试试有机转化',id):'')+'</div>'+relatedExperiments(id));
  sketch(q('.sketch'),m);
 }
 function settings(){
@@ -168,7 +168,7 @@ function settings(){
  hintLine('游戏进度自动保存在当前浏览器。临时摆放的原子、未提交的反应和撤销记录不随存档转移。更换浏览器或移动文件前，请导出进度。')+
  item('自动合成','点元素投放原子，确认后匹配整个实验台。遇到同分异构体时可以选择连接结构。','')+
  item('手动构建','在 2D 中选择键型，再依次点击两个原子。重复同一操作可断键。离子配对从金属原子或铵根的氮连向负离子。拖动原子可以调整位置。在 3D 中拖动可旋转模型。','')+
- item('自由发现','手动连好含碳骨架，点「补氢」再验证。优先识别正式图鉴，其他符合常见价键的 C、H、O、N、Cl 结构可在「图鉴 → 自由发现」回看。独立记录，不计能量和通关进度。','')+
+ item('自由发现','手动连好含碳骨架，点「补氢」再验证。优先识别正式图鉴，其他符合常见价键的 C、H、O、N、Cl 结构可在「图鉴 → 自由发现」回看，收集到同一分子式的不同结构后可并排对照。独立记录，不计能量和通关进度。','')+
  item('化学反应','每点一次物质加入一份，点已加入物质可减少一份。按最简整数比配料并选择条件。未选条件代表常规条件。','')+
  item('研究','反应接力中只能用本关库存。达到目标得一星，在目标步数内再得一星，同时无失误、无撤回得第三星。星数可以解锁星空背景。临时库存不随存档转移。','')+
  item('金属拓展','开启第二章后，从「金属时代」或图鉴筛选进入。按类别查看实验线索。在图鉴卡片下方可回放做过的相关反应。拓展单独统计，不影响原章节通关。','')+
@@ -200,6 +200,7 @@ details.onclick=e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
  if('metalBook' in d){bookTab='物质';bookQuery='';bookFilter='金属拓展';bookFamily='';book();return}
+ if(d.compare!==undefined){openComparison(d);return}
  if(d.org!==undefined){organicClick(d);return}
  if(d.free!==undefined){freeClick(d);return}
  if(d.lab!==undefined){labClick(d);return}

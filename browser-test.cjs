@@ -57,6 +57,15 @@ const findHydroxyl=await p.locator('.org-cards button').evaluateAll(cards=>cards
 assert(findHydroxyl>=0);await org('guess',1-findHydroxyl);
 assert(await visible('.org-cards .missed'));assert(!(await state()).isomers);
 await org('guess',findHydroxyl);assert(await visible('.org-win'));await shot('organic-cards');
+// 从刚答对的题目进入，试样不泄露到图鉴。选择同一个结构时交换两侧。
+await click('[data-compare=quiz]');await checkFit('.ol-panel');assert.equal(await p.locator('.cmp-side').count(),2);
+assert((await text('.cmp-summary')).includes('O—H'));
+const cmpSelect=async(side,n)=>p.locator('.cmp-side select').nth(side).selectOption(String(n));
+const cmpValue=async side=>p.locator('.cmp-side select').nth(side).inputValue();
+const leftBefore=await cmpValue(0),rightBefore=await cmpValue(1);await cmpSelect(1,leftBefore);
+assert.equal(await cmpValue(0),rightBefore);assert.equal(await cmpValue(1),leftBefore);
+await click('[data-cmp=hydrogen]');assert((await text('.cmp-summary')).includes('氢已隐藏'));
+await click('[data-cmp=back]');assert(await visible('.org-win'));
 const organicBackup=await state();
 assert.deepEqual(organicBackup,{...cleanOrganic,synthesis:{vinegar:2},isomers:['ether']});
 await close();assert.equal(await capacity(),'1 / 6');
@@ -203,13 +212,17 @@ const beforeAssay=await state();
 await panel('金属时代');await lab('tab','assay');
 assert.equal(await p.locator('.assay-stage option').count(),6);
 await assayStage(1);
+const noteMark='[data-assay="mark"][data-row="0"][data-ion="Ca"]';
+assert.equal(await p.locator(noteMark).getAttribute('aria-pressed'),'false');await click(noteMark);
+assert.equal(await p.locator(noteMark).getAttribute('aria-pressed'),'true');await click(noteMark);
+assert.equal(await p.locator(noteMark).getAttribute('aria-pressed'),'false');
 await click('[data-row="0"][data-tool="Cl"]');const firstNote=await text('.tested');
 await click('.tested');assert.equal(await p.locator('.tested').count(),1);
 await click('[data-row="1"][data-tool="Cl"]');assert(await visible(assayButton('retry')));
 assert.equal(await p.locator('.assay-review li').count(),2);
 assert(!(await text('.assay-review')).includes('⁺'));
 assert(await p.locator('[data-row="0"][data-tool="CO3"]').isDisabled());
-await assay('retry');assert.equal(await p.locator('.tested').count(),0);
+await assay('retry');assert.equal(await p.locator('.tested').count(),0);assert.equal(await p.locator(noteMark).getAttribute('aria-pressed'),'false');
 await click('[data-row="0"][data-tool="Cl"]');assert.equal(await text('.tested'),firstNote);
 await lab('tab','swap');await lab('tab','assay');assert.equal(await text('.tested'),firstNote);
 await close();await panel('金属时代');assert.equal(await text('.tested'),firstNote);
@@ -292,6 +305,7 @@ await click('.add-h');assert.equal(await capacity(),'7 / 100');
 await click('.ol-undo');assert.equal(await capacity(),'3 / 100');
 await click('.add-h');await go();assert((await text('.free-art')).includes('未经验证'));
 assert((await text('.free-art')).includes('C₃H₄'));assert((await text('.free-art')).includes('碳碳双键 ×2'));
+assert(!await visible('[data-compare=personal]'));
 const sampleSave=await state();assert.equal(sampleSave.free.length,1);assert.equal(sampleSave.energy,startFree.energy);
 for(const key of ['made','prepared','rx','manual','medals','quests'])assert.deepEqual(sampleSave[key],startFree[key]);
 await shot('free');await free('close');await go();
@@ -318,6 +332,20 @@ await notebook();await free('detail');await free('load');await click('.add-h');
 await click('[data-bond="3"]');await tap(0);await tap(1);await click('[data-bond="1"]');await tap(1);await tap(2);
 await click('.add-h');await go();const propyne=await state();
 assert(propyne.made.C3H4);assert(propyne.manual.includes('C3H4'));assert.equal(propyne.free.length,1);
+await notebook();await free('detail');await click('[data-compare=personal]');
+assert((await text('.cmp')).includes('未经验证'));assert((await text('.cmp')).includes('丙炔'));
+assert((await text('.cmp-summary')).includes('C＝C'));
+await p.locator('.cmp-rows button').filter({hasText:'C≡C'}).click();
+assert((await text('.cmp-summary')).includes('B 有 1 处'));
+const art=()=>p.locator('.cmp-side canvas').first().evaluate(el=>el.toDataURL());
+const beforeHide=await art();await click('[data-cmp=hydrogen]');assert.notEqual(await art(),beforeHide);
+for(const width of [960,526,480,390,320]){
+ await p.setViewportSize({width,height:670});await checkFit('.ol-panel');
+}
+await click('[data-cmp=back]');assert(await visible('.free-art'));await close();
+await notebook();await click('[data-compare=library]');await checkFit('.ol-panel');await click('[data-cmp=back]');
+assert(await visible('.free-list'));await close();assert.deepEqual(await state(),propyne);
+await p.setViewportSize({width:1150,height:780});
 console.log('Free structures, hydrogen placement, undo, recall, independent save, backup and classic isomer priority passed');
 await p.evaluate(s=>localStorage.setItem('origins.lab.chapter1.v1',JSON.stringify(s)),{...preset,open:[...preset.open,...content.metalKeys],observations:[]});
 await p.reload({waitUntil:'commit'});await p.waitForSelector('.ol-quick button');
@@ -362,6 +390,22 @@ const allResult=await p.evaluate(({items,reactions})=>{
  return [document.querySelectorAll('.collection .gold').length,save().rx.length,save().medals.includes(12)];
 },{items:content.items,reactions:content.reactions});
 assert.deepEqual(allResult,[content.items.length,content.reactions.length,true]);console.log('Browser completion',allResult);
+await p.fill('#book-query','乙醇');await click('[data-entry=C2H5OH]');await click('[data-compare=item]');
+assert((await text('.cmp')).includes('甲醚'));await click('[data-cmp=back]');assert((await text('#ol-name')).includes('乙醇'));
+await click('[data-back]');assert.equal(await p.inputValue('#book-query'),'乙醇');await p.fill('#book-query','');
+await click('[data-tab="自由发现"]');await click('[data-compare=library]');
+assert.equal(await p.locator('#cmp-formula option').count(),28);
+await p.setViewportSize({width:320,height:640});
+const cmpSnapshot=await state();
+for(let i=0;i<28;i++){
+ await p.selectOption('#cmp-formula',String(i));await checkFit('.ol-panel');
+ assert(await visible('.cmp-rows button'));
+ if(i===0)await shot('compare-mobile');
+}
+assert.deepEqual(await state(),cmpSnapshot);
+await click('[data-cmp=back]');await click('[data-tab="物质"]');
+await p.setViewportSize({width:1150,height:780});
+console.log('All 28 comparison groups, highlighted differences, personal records, trial isolation and narrow screens passed');
 for(const id of ['P4','S8','HNO2','N2O3','N2O5','HClO2','HClO3','HClO4','NCl3','(NH4)2SO4','HN3','NaN3','(CH2)6','Fe','Ag2O','Fe(OH)3','CuSO4','Al(NO3)3','Fe3O4','CuCl','Cu2(OH)2CO3','Ca3(PO4)2','MgSO4·7H2O','Zn(CH3COO)2','Na[Al(OH)4]','Na2[Zn(OH)4]','FeS2','NaAlO2','KAl(SO4)2·12H2O']){
  const m=content.items.find(t=>t.id===id);
  await p.fill('#book-query',id);

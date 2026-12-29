@@ -600,6 +600,14 @@ body{margin:0;background:#050e1b}
 #origins-lab .assay-grid .tested[style]::before{content:"";border-radius:50%;width:8px;height:8px;background:var(--spot);box-shadow:0 0 7px var(--spot)}
 #origins-lab .assay-grid .current{border-color:var(--ice)}
 #origins-lab .assay-grid .suggested{color:#ffdc93;border:1px solid #efa85e;background:#50382b}
+#origins-lab .assay-notes{margin-top:9px;padding:9px 10px;background:#0b1a2b;border:1px solid #25445a;border-radius:9px}
+#origins-lab .assay-notes>div:first-child{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+#origins-lab .assay-notes small{color:#8faec5;font-size:12px}
+#origins-lab .assay-note-row{display:flex;align-items:center;gap:4px;margin-top:4px}
+#origins-lab .assay-note-row>b{width:38px;color:#dceeff;font:600 13px Consolas,monospace}
+#origins-lab .assay-note-row button{min-width:43px;min-height:30px;padding:3px 6px;border:1px solid #345b70;border-radius:6px;background:#132b40;color:#c6e8f5;font:inherit;cursor:pointer}
+#origins-lab .assay-note-row button:hover{border-color:#76d2d4;background:#1a4050}
+#origins-lab .assay-note-row button[aria-pressed=true]{color:#a6b3bf;background:#1a202c;border-color:#66717d;text-decoration:line-through;opacity:.72}
 #origins-lab .assay-actions{justify-content:flex-end;margin-top:10px}
 #origins-lab .assay-actions .ctl:last-child{background:var(--ice);font-weight:600;color:#082b33;border-color:#8ce2e2}
 #origins-lab .assay-ref{margin:12px 0 0;border-top:1px solid #294159;color:#c8e1ef}
@@ -628,6 +636,9 @@ body{margin:0;background:#050e1b}
  #origins-lab .assay-grid select{padding:0 1px;font-size:12px}
  #origins-lab .assay-grid .tested{font-size:12px;gap:3px}
  #origins-lab .assay-grid .tested[style]::before{width:5px;height:5px}
+ #origins-lab .assay-note-row{gap:3px}
+ #origins-lab .assay-note-row>b{width:29px;font-size:12px}
+ #origins-lab .assay-note-row button{min-width:0;flex:1;padding:3px 2px;font-size:12px}
  #origins-lab .assay-actions .ctl{flex:1}
 }
 @container origins (max-width:375px){
@@ -636,6 +647,9 @@ body{margin:0;background:#050e1b}
  #origins-lab .assay-grid .tested{font-size:11px}
  #origins-lab .assay-grid th:last-child{width:60px}
  #origins-lab .assay .assay-stage{padding:0 3px}
+ #origins-lab .assay-notes{padding:7px 6px}
+ #origins-lab .assay-notes small{font-size:11px}
+ #origins-lab .assay-note-row button{font-size:11px;padding:3px 1px}
 }
 @media(max-height:840px){
  #origins-lab .lab-tabs:has([data-key=assay][aria-pressed=true]){margin:8px 0}
@@ -671,6 +685,43 @@ body{margin:0;background:#050e1b}
 }
 @container origins (max-width:350px){
  #origins-lab .bonds button{padding:0 4px}
+}
+#origins-lab .compare-invite,#origins-lab .cmp-bar,#origins-lab .cmp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#origins-lab .compare-invite{margin:12px 0}
+#origins-lab [data-compare],#origins-lab [data-cmp=hydrogen][aria-pressed=true]{background:#164347;border-color:#387875;color:#95f6eb}
+#origins-lab .ol-panel:has(.cmp){width:min(100%,758px)}
+#origins-lab .cmp-bar{margin:12px 0}
+#origins-lab .cmp-bar b{font-size:19px;color:#c4fffa;overflow-wrap:anywhere}
+#origins-lab .cmp-bar small,#origins-lab .compare-invite small,#origins-lab .cmp-side>span,#origins-lab .cmp-warning{color:var(--alt);font-size:12px}
+#origins-lab .cmp select{max-width:100%;min-width:0;border-radius:8px;padding:6px 9px;color:#ddf5ff;background:#132942;border:1px solid #355875;font:inherit;min-height:36px;cursor:pointer}
+#origins-lab .cmp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#origins-lab .cmp-side{background:radial-gradient(ellipse,#19354e90,transparent 75%),radial-gradient(circle,#19344b 1px,transparent 1px) 0 0/19px 19px,#071727;border:1px solid #306664;border-radius:12px;padding:12px;min-width:0;text-align:center}
+#origins-lab .cmp-side+div{border-color:#575d94}
+#origins-lab .cmp-side select{width:100%;margin-top:6px}
+#origins-lab .cmp-side canvas{width:100%;height:auto;display:block;margin:6px auto}
+#origins-lab .cmp-side .free-tags{margin:0}
+#origins-lab .cmp-side+.cmp-side .free-tags span{color:#d6d8ff;background:#292f54}
+#origins-lab .cmp-summary{background:#302a24;color:#ffdfa2;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.7}
+#origins-lab .cmp-head{font-size:12px;margin:14px 0 7px;padding:0 15px;color:var(--alt)}
+#origins-lab .cmp-rows{display:grid;gap:5px}
+#origins-lab .cmp-rows button{white-space:normal;display:grid;grid-template-columns:26px minmax(0,1fr) 26px;padding:7px 6px;background:#14273b;border:1px solid transparent;min-height:36px;font-size:13px;border-radius:8px}
+#origins-lab .cmp-rows button[aria-pressed=true]{background:#243a47;border-color:#a19164;color:#ffdb80}
+#origins-lab .cmp-rows button:hover{background:#253f55}
+#origins-lab .cmp-rows span,#origins-lab .cmp-head span{color:var(--ice);font:600 15px Consolas,monospace}
+#origins-lab .cmp-rows span+span,#origins-lab .cmp-head span+span{color:#c5c6ff}
+#origins-lab .cmp-warning{line-height:1.65;margin-top:12px}
+@container origins (max-width:525px){
+ #origins-lab .cmp-pair{gap:7px}
+ #origins-lab .cmp-side{padding:8px}
+ #origins-lab .cmp-side select{font-size:12px;padding:5px 3px}
+ #origins-lab .cmp-side>span{font-size:11px}
+ #origins-lab .cmp-side .free-tags{gap:4px}
+ #origins-lab .cmp-side .free-tags span{font-size:11px;padding:4px}
+ #origins-lab .cmp-bar{margin:9px 0}
+ #origins-lab .cmp-bar button{padding:5px 9px}
+ #origins-lab .cmp-bar select{font-size:13px;max-width:100%}
+ #origins-lab .cmp-summary{font-size:12px}
+ #origins-lab .cmp-rows button{font-size:12px}
 }
 #origins-lab .organic-door{color:#99efd1;background:linear-gradient(110deg,#153a38,#112c33);border:1px solid #28655d;border-radius:10px;height:36px;font-size:13px;padding:0 13px}
 #origins-lab .organic-door:hover{background:#205147;color:#c1ffe5}
@@ -2271,9 +2322,17 @@ function newAssay(stage,order,previous){
  const possible=assayOrders(stage.ions);
  const choices=previous?possible.filter(p=>p.some((ion,i)=>ion!==previous[i])):possible;
  return {stage,order:order||choices[Math.floor(Math.random()*choices.length)],possible,
-  notes:[],labels:stage.ions.map(()=>''),won:false};
+  notes:[],labels:stage.ions.map(()=>''),marks:[],won:false};
 }
 const assayNote=(run,row,tool)=>run.notes.find(n=>n.row===row&&n.tool===tool);
+function assayMark(run,row,ion){
+ return run.marks.includes(row+'\u0000'+ion);
+}
+function toggleAssayMark(run,row,ion){
+ if(run.won||!Number.isInteger(row)||row<0||row>=run.labels.length||!run.stage.ions.includes(ion))return;
+ const key=row+'\u0000'+ion,index=run.marks.indexOf(key);
+ if(index===-1)run.marks.push(key);else run.marks.splice(index,1);
+}
 function sampleAssay(run,row,tool){
  const {stage,order,possible,notes}=run;
  if(!Number.isInteger(row)||row<0||row>=order.length||!stage.tests.includes(tool))return null;
@@ -2430,6 +2489,94 @@ function validFreeSamples(g){
   m&&Array.isArray(m.a)&&m.a.every(s=>g.open.includes(s))&&Array.isArray(m.flat)&&m.flat.length===m.a.length&&
   m.flat.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(x=>Number.isFinite(x)&&Math.abs(x)<=1000))&&
   !describeStructure(m).error);
+}
+
+// 对照范围只取玩家已经发现的卡片和个人记录。试题的试样另行传入。
+function comparisonGroups(g,onlySig){
+ const byFormula=new Map();
+ function collect(m,id,index){
+  const sig=signature(m.a);
+  if(onlySig&&onlySig!==sig||!m.a.includes('C')||m.ionic)return;
+  if(!byFormula.has(sig))byFormula.set(sig,[]);
+  byFormula.get(sig).push({m,id,index});
+ }
+ for(const m of discovered(g))collect(m,m.id);
+ g.free?.forEach(({a,bonds,flat},i)=>collect({a,bonds,flat},null,i));
+ const groups=[];
+ for(const entries of byFormula.values()){
+  if(entries.length<2)continue;
+  const distinct=[];
+  for(const entry of entries){
+   const {m,id}=entry;
+   if(id&&describeStructure(m).error)continue;
+   // 旧档中的个人结构可能已被新版本收录。合并展示，原记录仍可编辑。
+   const same=!id&&distinct.find(t=>sameGraph(m.a,m.bonds,t.m.a,t.m.bonds));
+   if(same)same.index??=entry.index;
+   else distinct.push(entry);
+  }
+  if(distinct.length>=2)groups.push(distinct);
+ }
+ return groups;
+}
+// 先比较一种键的数量，再比较一个原子周围的完整连接。位置异构还需检查两处之间的最短键数。
+function structureSites(m){
+ const {near}=inspectSkeleton(m),sites=new Map(),types=[];
+ const bond=['','—','＝','≡'];
+ function add(label,ids){
+  if(!sites.has(label))sites.set(label,[]);
+  sites.get(label).push(ids);
+ }
+ for(const [i,j,k] of m.bonds){
+  const [x,y]=[m.a[i],m.a[j]].sort((a,b)=>a===b?0:a==='H'?1:b==='H'?-1:a<b?-1:1);
+  add(x+bond[k]+y,[i,j]);
+ }
+ for(const [i,s] of m.a.entries()){
+  if(s==='H')continue;
+  const ns=near[i].map(e=>bond[e.k]+e.s).sort();
+  const type=s+' 的邻接键　'+ns.join(' ');
+  add(type,[i]);
+  // 仅在键图满足对应官能团时使用简称。
+  if(s==='C'&&ns.filter(t=>t==='—H').length===3&&ns.includes('—C'))types[i]='甲基碳';
+  else if(s==='C'&&ns.includes('＝O'))types[i]='羰基碳';
+  else if(s==='O'&&ns.includes('—C')&&ns.includes('—H'))types[i]='羟基氧';
+  else if(s==='C'&&ns.includes('＝C'))types[i]='双键碳';
+  else if(s==='C'&&ns.includes('≡C'))types[i]='三键碳';
+  else if(s==='C'&&ns.filter(t=>t==='—C').length>=3)types[i]='支链连接碳';
+  else if(s!=='C')types[i]=s+' 原子';
+ }
+ return {sites,near,types};
+}
+function siteDistances({near,types}){
+ const pairs=new Map();
+ for(const [i,x] of types.entries()){
+  if(!x)continue;
+  const dist=new Map([[i,0]]);
+  for(const [u,d] of dist){
+   if(u>i&&types[u]){
+    const label=[x,types[u]].sort().join('与')+'相隔 '+d+' 个键';
+    if(!pairs.has(label))pairs.set(label,[]);
+    pairs.get(label).push([i,u]);
+   }
+   for(const {to,s} of near[u])if(s!=='H'&&!dist.has(to))dist.set(to,d+1);
+  }
+ }
+ return pairs;
+}
+function structureDiff(a,b){
+ const left=structureSites(a),right=structureSites(b);
+ function rows(x,y){
+  const result=[];
+  for(const label of new Set([...x.keys(),...y.keys()])){
+   const hits=[x.get(label)||[],y.get(label)||[]];
+   if(hits[0].length!==hits[1].length)result.push({label,hits});
+  }
+  return result;
+ }
+ const diff=rows(left.sites,right.sites);
+ // 让不含氢的重键、含氧键优先显示，然后才是碳氢键和原子周围的键。
+ const rank=s=>s==='O—H'?0:s.includes('＝')||s.includes('≡')?1:s==='C—O'?2:s==='C—C'?3:s==='C—H'?4:s.includes('邻接')?5:2;
+ if(diff.length)return diff.sort((a,b)=>rank(a.label)-rank(b.label));
+ return rows(siteDistances(left),siteDistances(right));
 }
 
 // 图匹配以连接顺序和键级为准，忽略同种原子的输入顺序和画面坐标。
@@ -3174,13 +3321,22 @@ function attachCanvas(){
  };
  mol.onlostpointercapture=()=>{dragging=null};
 }
-function sketch(c,m){
+function sketch(c,m,highlight=[]){
  const ctx=c.getContext('2d');const w=c.width,h=c.height;
+ ctx.clearRect(0,0,w,h);
  const xs=m.flat.map(p=>p[0]),ys=m.flat.map(p=>p[1]),x0=(Math.min(...xs)+Math.max(...xs))/2,y0=(Math.min(...ys)+Math.max(...ys))/2;
  const k=Math.min(w/(Math.max(...xs)-Math.min(...xs)+1.15),h/(Math.max(...ys)-Math.min(...ys)+1.15));
  const p=m.flat.map(([x,y],i)=>({x:w/2+(x-x0)*k,y:h/2+(y-y0)*k,r:k*(m.a[i]==='H'?.228:.31),s:m.a[i]}));
  for(const [i,j,n] of m.bonds)rod(ctx,p[i],p[j],n);
  p.forEach((a,i)=>ball(ctx,a.x,a.y,a.r,a.s,m.labels?.[i]||true));
+ if(highlight.length){
+  ctx.save();ctx.strokeStyle='#ffdb80';ctx.lineWidth=Math.min(4,k*.08);
+  for(const i of new Set(highlight)){
+   const {x,y,r}=p[i];
+   ctx.beginPath();ctx.arc(x,y,r+k*.084,0,tau);ctx.stroke();
+  }
+  ctx.restore();
+ }
 }
 
 const details=q('.ol-details');
@@ -3341,11 +3497,11 @@ function relatedExperiments(id){
    return item(equation(r),(r.inputs.includes(id)?'作为原料':'作为产物')+' · '+(r.conditions.join(' · ')||'常规条件'),action('再做一次','data-replay="'+i+'"'));
   }).join('')+'</details>';
 }
-function entry(id){
+function entry(id,restore=false){
  const m=DB[id],stamp=key=>g[key][id]?'已完成 · '+new Date(g[key][id]).toLocaleDateString('zh-CN'):'未完成';
- selectedID=id;scrollStamp=details.scrollTop;
+ selectedID=id;if(!restore)scrollStamp=details.scrollTop;
  const molar=m.metal?'相对原子质量':m.ionic?'相对式量':'相对分子质量';
- setPanel(m.name+'　'+formula(id),'<canvas class="sketch" width="580" height="275"></canvas>'+hintLine((m.family?'<b>金属拓展 · '+m.family+'</b><br>':'')+m.note)+item(molar,'',m.mass)+item('结构发现','',stamp('made'))+item('实验制备','',g.prepared[id]||needsPreparation(id)?stamp('prepared'):'本章不要求')+item('完成度','','<span class="ol-lit">'+(mastered(g,id)?'✦ 100%':'50%')+'</span>')+'<div class="panel-actions">'+action('返回图鉴','data-back')+action(reacting()?'加入反应器':'在实验台查看','data-load')+(organicSeeds.includes(id)?orgButton('sample','试试有机转化',id):'')+'</div>'+relatedExperiments(id));
+ setPanel(m.name+'　'+formula(id),'<canvas class="sketch" width="580" height="275"></canvas>'+hintLine((m.family?'<b>金属拓展 · '+m.family+'</b><br>':'')+m.note)+item(molar,'',m.mass)+item('结构发现','',stamp('made'))+item('实验制备','',g.prepared[id]||needsPreparation(id)?stamp('prepared'):'本章不要求')+item('完成度','','<span class="ol-lit">'+(mastered(g,id)?'✦ 100%':'50%')+'</span>')+'<div class="panel-actions">'+action('返回图鉴','data-back')+action(reacting()?'加入反应器':'在实验台查看','data-load')+compareEntry(m,id)+(organicSeeds.includes(id)?orgButton('sample','试试有机转化',id):'')+'</div>'+relatedExperiments(id));
  sketch(q('.sketch'),m);
 }
 function settings(){
@@ -3353,7 +3509,7 @@ function settings(){
  hintLine('游戏进度自动保存在当前浏览器。临时摆放的原子、未提交的反应和撤销记录不随存档转移。更换浏览器或移动文件前，请导出进度。')+
  item('自动合成','点元素投放原子，确认后匹配整个实验台。遇到同分异构体时可以选择连接结构。','')+
  item('手动构建','在 2D 中选择键型，再依次点击两个原子。重复同一操作可断键。离子配对从金属原子或铵根的氮连向负离子。拖动原子可以调整位置。在 3D 中拖动可旋转模型。','')+
- item('自由发现','手动连好含碳骨架，点「补氢」再验证。优先识别正式图鉴，其他符合常见价键的 C、H、O、N、Cl 结构可在「图鉴 → 自由发现」回看。独立记录，不计能量和通关进度。','')+
+ item('自由发现','手动连好含碳骨架，点「补氢」再验证。优先识别正式图鉴，其他符合常见价键的 C、H、O、N、Cl 结构可在「图鉴 → 自由发现」回看，收集到同一分子式的不同结构后可并排对照。独立记录，不计能量和通关进度。','')+
  item('化学反应','每点一次物质加入一份，点已加入物质可减少一份。按最简整数比配料并选择条件。未选条件代表常规条件。','')+
  item('研究','反应接力中只能用本关库存。达到目标得一星，在目标步数内再得一星，同时无失误、无撤回得第三星。星数可以解锁星空背景。临时库存不随存档转移。','')+
  item('金属拓展','开启第二章后，从「金属时代」或图鉴筛选进入。按类别查看实验线索。在图鉴卡片下方可回放做过的相关反应。拓展单独统计，不影响原章节通关。','')+
@@ -3385,6 +3541,7 @@ details.onclick=e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  const d=b.dataset;
  if('metalBook' in d){bookTab='物质';bookQuery='';bookFilter='金属拓展';bookFamily='';book();return}
+ if(d.compare!==undefined){openComparison(d);return}
  if(d.org!==undefined){organicClick(d);return}
  if(d.free!==undefined){freeClick(d);return}
  if(d.lab!==undefined){labClick(d);return}
@@ -3737,9 +3894,11 @@ function assayGrid(run){
   return `<tr><th scope="row">${name}</th>${cells}<td><select data-label="${i}" aria-label="${name} 瓶标签" ${won?'disabled':''}>
    <option value="">待定</option>${options}</select></td></tr>`;
  }).join('');
+ const candidateNotes='<section class="assay-notes" aria-label="候选离子笔记"><div><b>候选笔记</b><small>只作局内标记，不参与判定。点离子可划掉或恢复。</small></div>'+labels.map((_,row)=>
+  '<div class="assay-note-row"><b>'+vialName(row)+' 瓶</b>'+stage.ions.map(ion=>'<button data-assay="mark" data-row="'+row+'" data-ion="'+ion+'" aria-pressed="'+assayMark(run,row,ion)+'">'+assayLabel(ion)+'</button>').join('')+'</div>').join('')+'</section>';
  return `<table class="assay-grid" aria-label="点加号检验，点已有记录免费回放">
   <thead><tr><th>瓶</th>${stage.tests.map(t=>'<th scope="col">'+assayTools[t]+'</th>').join('')}<th>贴标签</th></tr></thead>
-  <tbody>${rows}</tbody></table>`;
+  <tbody>${rows}</tbody></table>${candidateNotes}`;
 }
 function assayReview(run){
  const rows=run.notes.map((n,i)=>{
@@ -3812,6 +3971,8 @@ function assayClick(d){
   const note=sampleAssay(run,Number(d.row),d.tool);
   if(!note)return;
   run.last=note;run.hint=null;
+ }else if(d.assay==='mark'){
+  toggleAssayMark(run,Number(d.row),d.ion);
  }else if(d.assay==='hint')run.hint=assayHint(run);
  else if(d.assay==='solve'){
   if(solveAssay(g,run))save();
@@ -3821,7 +3982,7 @@ function assayClick(d){
  }else if(d.assay==='retry')assayRuns.set(stage.id,newAssay(stage,run.order));
  else if(d.assay==='shuffle')assayRuns.set(stage.id,newAssay(stage,null,run.order));
  else if(d.assay==='next')assayIndex=(assayIndex+1)%assayCases.length;
- assayPanel(d.assay==='sample'||d.assay==='hint');
+ assayPanel(d.assay==='sample'||d.assay==='hint'||d.assay==='mark');
 }
 
 // 保存的是可继续编辑的二维连线图，旋转视角与窗口尺寸不参与识别。
@@ -3910,6 +4071,8 @@ function freeLibrary(){
  const example='<div class="free-guide"><b>试一试两条相邻的双键</b><p>把三个碳连成 C＝C＝C，点「补氢」，再点「验证结构」。点「去氢」后换个接法，看看分子式和结构特征会怎样变化。</p>'+
   action(locked?'去恒星炉解锁碳':small?'去扩容至 10 个位置':'摆好三个碳 · 手动构建','data-free="demo"')+'</div>';
  let html=hintLine('自由发现　'+samples.length+' 种　·　含碳的 C、H、O、N、Cl 结构<br>'+freeWarning+' 记录不加入反应物库，不计入通关。');
+ const pairs=comparisonGroups(g);
+ if(pairs.length)html+='<div class="compare-invite">'+action('同分异构对照 · '+pairs.length+' 组','data-compare="library"')+'<small>比较已发现的图鉴与个人记录</small></div>';
  if(!samples.length)return html+example;
  const pages=Math.ceil(samples.length/freePageSize);
  freePage=Math.min(freePage,pages-1);
@@ -3926,7 +4089,9 @@ function freeLibrary(){
 function drawFreeCards(){
  for(const c of all('.free-list canvas'))sketch(c,g.free[c.parentElement.dataset.index]);
 }
+let freeDetailMessage='';
 function freeDetail(i,message=''){
+ freeDetailMessage=message;
  const sample=g.free[i],info=describeStructure(sample);
  const sig=signature(sample.a),count=g.free.filter(m=>signature(m.a)===sig).length;
  freePage=Math.floor((g.free.length-i-1)/freePageSize);
@@ -3938,7 +4103,7 @@ function freeDetail(i,message=''){
   item('相对分子质量','按图中原子组成计算',info.mass)+
   item('相同分子式','仅统计自由发现中的不同连接方式',count+' 种')+
   hintLine(freeWarning)+
-  '<div class="panel-actions">'+action('查看记录','data-tab="自由发现"')+
+  '<div class="panel-actions">'+action('查看记录','data-tab="自由发现"')+compareEntry(sample,null,i)+
   (message?action('继续编辑','data-free="close"'):action('删除','data-free="ask"'+data)+action('载入实验台','data-free="load"'+data))+'</div>';
  setPanel('自由发现　#'+sampleNumber(i),body);sketch(q('.sketch'),sample);
 }
@@ -4071,7 +4236,7 @@ function orgQuizView(run){
   return '<button class="'+(correct?'correct':missed?'missed':'')+'" data-org="guess" data-value="'+i+'" '+(reveal?'disabled':'')+'><span>'+('ABCD'[i])+(correct?'　✓':missed?'　×':'')+'</span>'+orgDiagram(id)+
    '<b>'+(reveal?DB[id].name+' · '+orgTag(id):'选择此结构')+'</b></button>';
  }).join('')+'</div>'+
- (run.won?orgFinish(run)+'<div class="org-info">'+run.stage.explain+(organicSeeds.includes(run.stage.answer)?' '+orgButton('sample','试试有机转化',run.stage.answer):'')+'</div>':
+ (run.won?orgFinish(run)+'<div class="org-info">'+run.stage.explain+' '+action('对照本题结构','data-compare="quiz"')+(organicSeeds.includes(run.stage.answer)?' '+orgButton('sample','试试有机转化',run.stage.answer):'')+'</div>':
  '<div class="org-info" role="status">'+(run.misses.length?'再试一次。'+DB[run.misses.at(-1)].name+'的结构特征是'+orgTag(run.misses.at(-1))+'。':'候选物的分子式相同。氢标在相连的碳或氧旁，金色双线代表双键。')+'</div>');
 }
 function orgStepLabel(s){
@@ -4182,6 +4347,98 @@ function organicClick({org:cmd,value}){
  organicPanel();
  const response=orgMenu?'.org-menu':orgFeedback?'.org-info':run.won&&['guess','op','step'].includes(cmd)?'.org-win':cmd==='guess'?'.org-info':'';
  if(response)q(response)?.scrollIntoView({block:'nearest'});
+}
+
+// 面板通过局部变量保留选项，关闭或导入备份后不再引用旧结构。
+function compareEntry(m,id,index){
+ if(!m.a.includes('C')||!comparisonGroups(g,signature(m.a)).length)return '';
+ return action('同分异构对照',id?'data-compare="item"':'data-compare="personal" data-index="'+index+'"');
+}
+function openComparison({compare:source,index}){
+ const quiz=source==='quiz',personal=source==='personal',fromItem=source==='item';
+ const id=selectedID,i=Number(index),origin=personal?g.free?.[i]:fromItem?DB[id]:null;
+ const scroll=details.scrollTop;
+ let groups;
+ if(quiz){
+  if(!orgQuiz?.won)return;
+  groups=[orgQuiz.cards.map(id=>({m:DB[id],id}))];
+ }else groups=comparisonGroups(g,origin?signature(origin.a):null);
+ if(!groups.length)return;
+ const title=t=>t.id?DB[t.id].name:'个人记录 #'+sampleNumber(t.index);
+ const start=groups[0].findIndex(t=>quiz?t.id===orgQuiz.stage.answer:fromItem?t.id===id:personal&&t.index===i);
+ let group=groups[0],left=Math.max(0,start),right=left===0?1:0;
+ let selected=0,rows=[],hideH=false;
+ function returnToSource(){
+  if(quiz)organicPanel();
+  else if(fromItem)entry(id,true);
+  else if(personal)freeDetail(i,freeDetailMessage);
+  else book();
+  details.scrollTop=scroll;
+ }
+ function column(n,side){
+  const t=group[n],info=describeStructure(t.m);
+  const tags=info.tags.concat(info.rings?['独立环 ×'+info.rings]:[]);
+  const badge=quiz?'独立试样':t.id?'已发现 · 图鉴':'个人记录 · 未经验证';
+  const opts=group.map((v,j)=>'<option value="'+j+'" '+(n===j?'selected':'')+'>'+title(v)+'</option>').join('');
+  return '<div class="cmp-side"><span>'+side+'　'+badge+'</span><select aria-label="选择结构 '+side+'">'+opts+'</select>'+
+   '<canvas width="640" height="374" role="img" aria-label="'+title(t)+'的连接结构"></canvas>'+
+   '<div class="free-tags">'+(tags.length?tags:['共价结构']).map(s=>'<span>'+s+'</span>').join('')+'</div></div>';
+ }
+ function paint(){
+  const row=rows[selected],buttons=all('.cmp-rows button');
+  for(const [j,b] of buttons.entries())b.setAttribute('aria-pressed',String(j===selected));
+  for(const [side,c] of all('.cmp-side canvas').entries()){
+   let m=group[side?right:left].m,marks=row?row.hits[side].flat():[];
+   if(hideH&&m.a.includes('H')){
+    const skeleton=stripHydrogens(m,m.flat);
+    const map=m.a.flatMap((s,i)=>s==='H'?[]:[i]);
+    marks=marks.map(i=>map.indexOf(i)).filter(i=>i!==-1);
+    m=skeleton;
+   }
+   sketch(c,m,marks);
+  }
+  q('[data-cmp="hydrogen"]').textContent=hideH?'显示氢原子':'只看骨架';
+  q('[data-cmp="hydrogen"]').setAttribute('aria-pressed',String(hideH));
+  const summary=q('.cmp-summary');
+  if(!row){
+   summary.textContent='这两种连接方式不同。当前比较项目没有区分出差别，可以对照原子在环和支链上的位置。';
+   return;
+  }
+  const focus=row.label.includes('相隔')?'按最短路径计数，金圈标出两端。':row.label.includes('邻接')?'金圈标出符合这一整组连键的中心原子。':'金圈标出这类键连接的原子。';
+  summary.textContent=row.label+'　A 有 '+row.hits[0].length+' 处，B 有 '+row.hits[1].length+' 处。'+focus+(hideH?'氢已隐藏，计数仍含氢。':'');
+ }
+ function render(){
+  const a=group[left].m,b=group[right].m,info=describeStructure(a);
+  rows=structureDiff(a,b);selected=0;
+  const picker=groups.length===1?'<b>'+info.formula+'</b>':'<select id="cmp-formula" aria-label="选择分子式">'+
+   groups.map((v,i)=>'<option value="'+i+'" '+(v===group?'selected':'')+'>'+describeStructure(v[0].m).formula+' · '+v.length+' 种</option>').join('')+'</select>';
+  const list=rows.map(({label,hits},j)=>'<button data-row="'+j+'"><span>'+hits[0].length+'</span>'+label+'<span>'+hits[1].length+'</span></button>').join('');
+  const warning=quiz?'只比较本题试样，不授予图鉴卡。':group.some(v=>!v.id)?freeWarning:'仅比较已发现的结构，按连接关系区分，不判断立体异构。';
+  setPanel('同分异构对照','<div class="cmp"><div class="cmp-bar">'+picker+'<small>相对分子质量 '+info.mass+'</small></div>'+
+   '<div class="cmp-pair">'+column(left,'A')+column(right,'B')+'</div>'+
+   '<div class="cmp-bar">'+action(quiz?'返回题目':fromItem?'返回物质卡':personal?'返回记录':'返回自由发现','data-cmp="back"')+
+   action('只看骨架','data-cmp="hydrogen"',!a.a.includes('H'))+'</div>'+
+   '<div class="cmp-summary" role="status"></div>'+
+   (rows.length?'<div class="cmp-head"><span>A</span>点选差异，在图中定位<span>B</span></div><div class="cmp-rows">'+list+'</div>':'')+
+   '<div class="cmp-warning">'+warning+'</div></div>');
+  const formulas=q('#cmp-formula');
+  if(formulas)formulas.onchange=()=>{group=groups[+formulas.value];left=0;right=1;render();q('#cmp-formula').focus({preventScroll:true})};
+  all('.cmp-side select').forEach((el,k)=>el.onchange=()=>{
+   const next=+el.value;
+   if(k===0){if(next===right)right=left;left=next}
+   else{if(next===left)left=right;right=next}
+   render();all('.cmp-side select')[k].focus({preventScroll:true});
+  });
+  q('[data-cmp="back"]').onclick=returnToSource;
+  q('[data-cmp="hydrogen"]').onclick=()=>{hideH=!hideH;paint()};
+  q('.cmp-rows')?.addEventListener('click',e=>{
+   const b=e.target.closest('button');if(!b)return;
+   selected=+b.dataset.row;paint();
+   if(q('.cmp-pair').getBoundingClientRect().top<details.getBoundingClientRect().top)details.scrollTop=0;
+  });
+  paint();
+ }
+ render();
 }
 start();
 })();

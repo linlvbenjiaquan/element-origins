@@ -61,9 +61,11 @@ function assayGrid(run){
   return `<tr><th scope="row">${name}</th>${cells}<td><select data-label="${i}" aria-label="${name} 瓶标签" ${won?'disabled':''}>
    <option value="">待定</option>${options}</select></td></tr>`;
  }).join('');
+ const candidateNotes='<section class="assay-notes" aria-label="候选离子笔记"><div><b>候选笔记</b><small>只作局内标记，不参与判定。点离子可划掉或恢复。</small></div>'+labels.map((_,row)=>
+  '<div class="assay-note-row"><b>'+vialName(row)+' 瓶</b>'+stage.ions.map(ion=>'<button data-assay="mark" data-row="'+row+'" data-ion="'+ion+'" aria-pressed="'+assayMark(run,row,ion)+'">'+assayLabel(ion)+'</button>').join('')+'</div>').join('')+'</section>';
  return `<table class="assay-grid" aria-label="点加号检验，点已有记录免费回放">
   <thead><tr><th>瓶</th>${stage.tests.map(t=>'<th scope="col">'+assayTools[t]+'</th>').join('')}<th>贴标签</th></tr></thead>
-  <tbody>${rows}</tbody></table>`;
+  <tbody>${rows}</tbody></table>${candidateNotes}`;
 }
 function assayReview(run){
  const rows=run.notes.map((n,i)=>{
@@ -136,6 +138,8 @@ function assayClick(d){
   const note=sampleAssay(run,Number(d.row),d.tool);
   if(!note)return;
   run.last=note;run.hint=null;
+ }else if(d.assay==='mark'){
+  toggleAssayMark(run,Number(d.row),d.ion);
  }else if(d.assay==='hint')run.hint=assayHint(run);
  else if(d.assay==='solve'){
   if(solveAssay(g,run))save();
@@ -145,5 +149,5 @@ function assayClick(d){
  }else if(d.assay==='retry')assayRuns.set(stage.id,newAssay(stage,run.order));
  else if(d.assay==='shuffle')assayRuns.set(stage.id,newAssay(stage,null,run.order));
  else if(d.assay==='next')assayIndex=(assayIndex+1)%assayCases.length;
- assayPanel(d.assay==='sample'||d.assay==='hint');
+ assayPanel(d.assay==='sample'||d.assay==='hint'||d.assay==='mark');
 }

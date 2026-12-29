@@ -152,11 +152,20 @@ function attachCanvas(){
  };
  mol.onlostpointercapture=()=>{dragging=null};
 }
-function sketch(c,m){
+function sketch(c,m,highlight=[]){
  const ctx=c.getContext('2d');const w=c.width,h=c.height;
+ ctx.clearRect(0,0,w,h);
  const xs=m.flat.map(p=>p[0]),ys=m.flat.map(p=>p[1]),x0=(Math.min(...xs)+Math.max(...xs))/2,y0=(Math.min(...ys)+Math.max(...ys))/2;
  const k=Math.min(w/(Math.max(...xs)-Math.min(...xs)+1.15),h/(Math.max(...ys)-Math.min(...ys)+1.15));
  const p=m.flat.map(([x,y],i)=>({x:w/2+(x-x0)*k,y:h/2+(y-y0)*k,r:k*(m.a[i]==='H'?.228:.31),s:m.a[i]}));
  for(const [i,j,n] of m.bonds)rod(ctx,p[i],p[j],n);
  p.forEach((a,i)=>ball(ctx,a.x,a.y,a.r,a.s,m.labels?.[i]||true));
+ if(highlight.length){
+  ctx.save();ctx.strokeStyle='#ffdb80';ctx.lineWidth=Math.min(4,k*.08);
+  for(const i of new Set(highlight)){
+   const {x,y,r}=p[i];
+   ctx.beginPath();ctx.arc(x,y,r+k*.084,0,tau);ctx.stroke();
+  }
+  ctx.restore();
+ }
 }

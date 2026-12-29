@@ -25,3 +25,40 @@
 @container origins (max-width:350px){
  #origins-lab .bonds button{padding:0 4px}
 }
+#origins-lab .compare-invite,#origins-lab .cmp-bar,#origins-lab .cmp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#origins-lab .compare-invite{margin:12px 0}
+#origins-lab [data-compare],#origins-lab [data-cmp=hydrogen][aria-pressed=true]{background:#164347;border-color:#387875;color:#95f6eb}
+#origins-lab .ol-panel:has(.cmp){width:min(100%,758px)}
+#origins-lab .cmp-bar{margin:12px 0}
+#origins-lab .cmp-bar b{font-size:19px;color:#c4fffa;overflow-wrap:anywhere}
+#origins-lab .cmp-bar small,#origins-lab .compare-invite small,#origins-lab .cmp-side>span,#origins-lab .cmp-warning{color:var(--alt);font-size:12px}
+#origins-lab .cmp select{max-width:100%;min-width:0;border-radius:8px;padding:6px 9px;color:#ddf5ff;background:#132942;border:1px solid #355875;font:inherit;min-height:36px;cursor:pointer}
+#origins-lab .cmp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#origins-lab .cmp-side{background:radial-gradient(ellipse,#19354e90,transparent 75%),radial-gradient(circle,#19344b 1px,transparent 1px) 0 0/19px 19px,#071727;border:1px solid #306664;border-radius:12px;padding:12px;min-width:0;text-align:center}
+#origins-lab .cmp-side+div{border-color:#575d94}
+#origins-lab .cmp-side select{width:100%;margin-top:6px}
+#origins-lab .cmp-side canvas{width:100%;height:auto;display:block;margin:6px auto}
+#origins-lab .cmp-side .free-tags{margin:0}
+#origins-lab .cmp-side+.cmp-side .free-tags span{color:#d6d8ff;background:#292f54}
+#origins-lab .cmp-summary{background:#302a24;color:#ffdfa2;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.7}
+#origins-lab .cmp-head{font-size:12px;margin:14px 0 7px;padding:0 15px;color:var(--alt)}
+#origins-lab .cmp-rows{display:grid;gap:5px}
+#origins-lab .cmp-rows button{white-space:normal;display:grid;grid-template-columns:26px minmax(0,1fr) 26px;padding:7px 6px;background:#14273b;border:1px solid transparent;min-height:36px;font-size:13px;border-radius:8px}
+#origins-lab .cmp-rows button[aria-pressed=true]{background:#243a47;border-color:#a19164;color:#ffdb80}
+#origins-lab .cmp-rows button:hover{background:#253f55}
+#origins-lab .cmp-rows span,#origins-lab .cmp-head span{color:var(--ice);font:600 15px Consolas,monospace}
+#origins-lab .cmp-rows span+span,#origins-lab .cmp-head span+span{color:#c5c6ff}
+#origins-lab .cmp-warning{line-height:1.65;margin-top:12px}
+@container origins (max-width:525px){
+ #origins-lab .cmp-pair{gap:7px}
+ #origins-lab .cmp-side{padding:8px}
+ #origins-lab .cmp-side select{font-size:12px;padding:5px 3px}
+ #origins-lab .cmp-side>span{font-size:11px}
+ #origins-lab .cmp-side .free-tags{gap:4px}
+ #origins-lab .cmp-side .free-tags span{font-size:11px;padding:4px}
+ #origins-lab .cmp-bar{margin:9px 0}
+ #origins-lab .cmp-bar button{padding:5px 9px}
+ #origins-lab .cmp-bar select{font-size:13px;max-width:100%}
+ #origins-lab .cmp-summary{font-size:12px}
+ #origins-lab .cmp-rows button{font-size:12px}
+}

@@ -84,6 +84,8 @@ function freeLibrary(){
  const example='<div class="free-guide"><b>试一试两条相邻的双键</b><p>把三个碳连成 C＝C＝C，点「补氢」，再点「验证结构」。点「去氢」后换个接法，看看分子式和结构特征会怎样变化。</p>'+
   action(locked?'去恒星炉解锁碳':small?'去扩容至 10 个位置':'摆好三个碳 · 手动构建','data-free="demo"')+'</div>';
  let html=hintLine('自由发现　'+samples.length+' 种　·　含碳的 C、H、O、N、Cl 结构<br>'+freeWarning+' 记录不加入反应物库，不计入通关。');
+ const pairs=comparisonGroups(g);
+ if(pairs.length)html+='<div class="compare-invite">'+action('同分异构对照 · '+pairs.length+' 组','data-compare="library"')+'<small>比较已发现的图鉴与个人记录</small></div>';
  if(!samples.length)return html+example;
  const pages=Math.ceil(samples.length/freePageSize);
  freePage=Math.min(freePage,pages-1);
@@ -100,7 +102,9 @@ function freeLibrary(){
 function drawFreeCards(){
  for(const c of all('.free-list canvas'))sketch(c,g.free[c.parentElement.dataset.index]);
 }
+let freeDetailMessage='';
 function freeDetail(i,message=''){
+ freeDetailMessage=message;
  const sample=g.free[i],info=describeStructure(sample);
  const sig=signature(sample.a),count=g.free.filter(m=>signature(m.a)===sig).length;
  freePage=Math.floor((g.free.length-i-1)/freePageSize);
@@ -112,7 +116,7 @@ function freeDetail(i,message=''){
   item('相对分子质量','按图中原子组成计算',info.mass)+
   item('相同分子式','仅统计自由发现中的不同连接方式',count+' 种')+
   hintLine(freeWarning)+
-  '<div class="panel-actions">'+action('查看记录','data-tab="自由发现"')+
+  '<div class="panel-actions">'+action('查看记录','data-tab="自由发现"')+compareEntry(sample,null,i)+
   (message?action('继续编辑','data-free="close"'):action('删除','data-free="ask"'+data)+action('载入实验台','data-free="load"'+data))+'</div>';
  setPanel('自由发现　#'+sampleNumber(i),body);sketch(q('.sketch'),sample);
 }

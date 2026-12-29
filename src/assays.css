@@ -32,6 +32,14 @@
 #origins-lab .assay-grid .tested[style]::before{content:"";border-radius:50%;width:8px;height:8px;background:var(--spot);box-shadow:0 0 7px var(--spot)}
 #origins-lab .assay-grid .current{border-color:var(--ice)}
 #origins-lab .assay-grid .suggested{color:#ffdc93;border:1px solid #efa85e;background:#50382b}
+#origins-lab .assay-notes{margin-top:9px;padding:9px 10px;background:#0b1a2b;border:1px solid #25445a;border-radius:9px}
+#origins-lab .assay-notes>div:first-child{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+#origins-lab .assay-notes small{color:#8faec5;font-size:12px}
+#origins-lab .assay-note-row{display:flex;align-items:center;gap:4px;margin-top:4px}
+#origins-lab .assay-note-row>b{width:38px;color:#dceeff;font:600 13px Consolas,monospace}
+#origins-lab .assay-note-row button{min-width:43px;min-height:30px;padding:3px 6px;border:1px solid #345b70;border-radius:6px;background:#132b40;color:#c6e8f5;font:inherit;cursor:pointer}
+#origins-lab .assay-note-row button:hover{border-color:#76d2d4;background:#1a4050}
+#origins-lab .assay-note-row button[aria-pressed=true]{color:#a6b3bf;background:#1a202c;border-color:#66717d;text-decoration:line-through;opacity:.72}
 #origins-lab .assay-actions{justify-content:flex-end;margin-top:10px}
 #origins-lab .assay-actions .ctl:last-child{background:var(--ice);font-weight:600;color:#082b33;border-color:#8ce2e2}
 #origins-lab .assay-ref{margin:12px 0 0;border-top:1px solid #294159;color:#c8e1ef}
@@ -60,6 +68,9 @@
  #origins-lab .assay-grid select{padding:0 1px;font-size:12px}
  #origins-lab .assay-grid .tested{font-size:12px;gap:3px}
  #origins-lab .assay-grid .tested[style]::before{width:5px;height:5px}
+ #origins-lab .assay-note-row{gap:3px}
+ #origins-lab .assay-note-row>b{width:29px;font-size:12px}
+ #origins-lab .assay-note-row button{min-width:0;flex:1;padding:3px 2px;font-size:12px}
  #origins-lab .assay-actions .ctl{flex:1}
 }
 @container origins (max-width:375px){
@@ -68,6 +79,9 @@
  #origins-lab .assay-grid .tested{font-size:11px}
  #origins-lab .assay-grid th:last-child{width:60px}
  #origins-lab .assay .assay-stage{padding:0 3px}
+ #origins-lab .assay-notes{padding:7px 6px}
+ #origins-lab .assay-notes small{font-size:11px}
+ #origins-lab .assay-note-row button{font-size:11px;padding:3px 1px}
 }
 @media(max-height:840px){
  #origins-lab .lab-tabs:has([data-key=assay][aria-pressed=true]){margin:8px 0}

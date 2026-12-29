@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const code=['src/catalog.js','src/expansion.js','src/atlas.js','src/metals.js','src/metal-extra.js','src/organic.js','src/assays.js','src/free.js','src/rules.js','src/relay.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n');
+const code=['src/catalog.js','src/expansion.js','src/atlas.js','src/metals.js','src/metal-extra.js','src/organic.js','src/assays.js','src/free.js','src/compare.js','src/rules.js','src/relay.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n');
 const old=vm.runInNewContext(fs.readFileSync('src/catalog.js','utf8')+';({ids:items.map(m=>m.id),reactions,dual:[...preparable]})');
 const test=()=>{
  const g=fresh();
@@ -322,6 +322,9 @@ const test=()=>{
   let min=Infinity,max=0;
   for(const order of choices){
    const run=newAssay(stage,order);orders++;
+   toggleAssayMark(run,0,stage.ions[0]);assert(assayMark(run,0,stage.ions[0]));
+   assert.equal(run.possible.length,choices.length);toggleAssayMark(run,0,stage.ions[0]);
+   assert(!assayMark(run,0,stage.ions[0]));assert.equal(run.notes.length,0);
    assert(!sampleAssay(run,-1,'Cl'));assert(!sampleAssay(run,0,'invalid'));
    order.forEach((ion,i)=>markAssay(run,i,ion));
    assert(!solveAssay(mystery,run),'不能凭猜测过关');
@@ -403,6 +406,42 @@ const test=()=>{
  }
  assert.equal(describeStructure(DB['(CH2)6']).rings,1);
  const sample={a:allene.a,bonds:allene.bonds,flat:line(7)};
+ // 同分异构对照只使用已发现的结构。原子输入顺序、平面坐标与旧档重复记录均不应新增异构体。
+ const pairGame=fresh();pairGame.open.push('C');pairGame.free=[sample];
+ assert.deepEqual(comparisonGroups(pairGame),[]);
+ record(pairGame,'made',['C3H4']);
+ const beforeCompare=JSON.stringify(pairGame);
+ const firstPair=comparisonGroups(pairGame);
+ assert.equal(firstPair.length,1);assert.equal(firstPair[0].length,2);
+ assert.equal(firstPair[0][0].id,'C3H4');assert.equal(firstPair[0][1].index,0);
+ const rows=structureDiff(sample,DB.C3H4);
+ assert.deepEqual(rows.find(r=>r.label==='C＝C').hits.map(h=>h.length),[2,0]);
+ assert.deepEqual(rows.find(r=>r.label==='C≡C').hits.map(h=>h.length),[0,1]);
+ assert.equal(JSON.stringify(pairGame),beforeCompare);
+ const reversed={a:sample.a.slice().reverse(),bonds:sample.bonds.map(([u,v,k])=>[6-v,6-u,k]),flat:line(7)};
+ assert.deepEqual(structureDiff(sample,reversed),[]);
+ pairGame.free.push(reversed,{...propyne,flat:line(7)});
+ assert.equal(comparisonGroups(pairGame)[0].length,2);
+ const own={...pairGame,made:{}};
+ assert.equal(comparisonGroups(own)[0].length,2);assert(validSave(own));
+ assert(comparisonGroups(own)[0].every(t=>!t.id));
+ const cmpGroups=comparisonGroups(p);
+ assert.equal(cmpGroups.length,28);
+ let comparisons=0;
+ for(const group of cmpGroups)for(const [j,{m:a}] of group.entries())for(const {m:b} of group.slice(j+1)){
+  assert.equal(a.sig,b.sig);assert(!sameGraph(a.a,a.bonds,b.a,b.bonds));
+  const differences=structureDiff(a,b);
+  assert(differences.length,a.name+' vs '+b.name);
+  for(const {label,hits:[x,y]} of differences){
+   assert.notEqual(x.length,y.length,label);
+   assert(x.flat().every(k=>a.a[k])&&y.flat().every(k=>b.a[k]));
+  }
+  comparisons++;
+ }
+ assert.equal(comparisons,116);
+ for(const stage of isomerCases)for(const alt of stage.options.slice(1))assert(structureDiff(DB[stage.answer],DB[alt]).length);
+ assert.deepEqual(structureDiff(DB['C6H4(CH3)2'],DB['(CH3)2C6H4']).map(r=>r.label),['甲基碳与甲基碳相隔 3 个键','甲基碳与甲基碳相隔 5 个键']);
+ console.log('同分异构对照 · '+cmpGroups.length+' 组、'+comparisons+' 对正式物质、个人记录去重和未发现条目隔离通过');
  const stripped=stripHydrogens(sample,sample.flat);
  assert.deepEqual(stripped.a,threeC.a);assert.deepEqual(stripped.bonds,threeC.bonds);
  assert.equal(freeIndex([sample],saturate(stripped,7)),0);

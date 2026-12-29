@@ -34,9 +34,17 @@ function newAssay(stage,order,previous){
  const possible=assayOrders(stage.ions);
  const choices=previous?possible.filter(p=>p.some((ion,i)=>ion!==previous[i])):possible;
  return {stage,order:order||choices[Math.floor(Math.random()*choices.length)],possible,
-  notes:[],labels:stage.ions.map(()=>''),won:false};
+  notes:[],labels:stage.ions.map(()=>''),marks:[],won:false};
 }
 const assayNote=(run,row,tool)=>run.notes.find(n=>n.row===row&&n.tool===tool);
+function assayMark(run,row,ion){
+ return run.marks.includes(row+'\u0000'+ion);
+}
+function toggleAssayMark(run,row,ion){
+ if(run.won||!Number.isInteger(row)||row<0||row>=run.labels.length||!run.stage.ions.includes(ion))return;
+ const key=row+'\u0000'+ion,index=run.marks.indexOf(key);
+ if(index===-1)run.marks.push(key);else run.marks.splice(index,1);
+}
 function sampleAssay(run,row,tool){
  const {stage,order,possible,notes}=run;
  if(!Number.isInteger(row)||row<0||row>=order.length||!stage.tests.includes(tool))return null;

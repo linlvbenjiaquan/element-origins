@@ -102,7 +102,7 @@ function orgQuizView(run){
   return '<button class="'+(correct?'correct':missed?'missed':'')+'" data-org="guess" data-value="'+i+'" '+(reveal?'disabled':'')+'><span>'+('ABCD'[i])+(correct?'　✓':missed?'　×':'')+'</span>'+orgDiagram(id)+
    '<b>'+(reveal?DB[id].name+' · '+orgTag(id):'选择此结构')+'</b></button>';
  }).join('')+'</div>'+
- (run.won?orgFinish(run)+'<div class="org-info">'+run.stage.explain+(organicSeeds.includes(run.stage.answer)?' '+orgButton('sample','试试有机转化',run.stage.answer):'')+'</div>':
+ (run.won?orgFinish(run)+'<div class="org-info">'+run.stage.explain+' '+action('对照本题结构','data-compare="quiz"')+(organicSeeds.includes(run.stage.answer)?' '+orgButton('sample','试试有机转化',run.stage.answer):'')+'</div>':
  '<div class="org-info" role="status">'+(run.misses.length?'再试一次。'+DB[run.misses.at(-1)].name+'的结构特征是'+orgTag(run.misses.at(-1))+'。':'候选物的分子式相同。氢标在相连的碳或氧旁，金色双线代表双键。')+'</div>');
 }
 function orgStepLabel(s){
