@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const code=['src/catalog.js','src/expansion.js','src/atlas.js','src/metals.js','src/free.js','src/rules.js','src/relay.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n');
+const code=['src/catalog.js','src/expansion.js','src/atlas.js','src/metals.js','src/assays.js','src/free.js','src/rules.js','src/relay.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n');
 const old=vm.runInNewContext(fs.readFileSync('src/catalog.js','utf8')+';({ids:items.map(m=>m.id),reactions,dual:[...preparable]})');
 const test=()=>{
  const g=fresh();
@@ -147,6 +147,70 @@ const test=()=>{
  medals(p);assert.equal(chapterStats(p,true).gold,51);assert.equal(chapterStats(p,true).rx,54);
  assert(!validSave({...p,observations:['test']}));assert(!validSave({...p,observations:[trials[0].id,trials[0].id]}));
  assert.equal(stars(p).length,items.length);assert.equal(p.medals.length,achievements.length);assert(validSave(p));
+ // 对每种排列，只根据已经显示的现象推荐下一次检验，不能读取真实顺序。
+ const mystery=fresh();beginMetals(mystery);
+ const signatures={
+  K:['无沉淀','无沉淀','无沉淀','无析出','紫色'],
+  Ca:['无沉淀','白色沉淀',null,'无析出','砖红色'],
+  Ag:['白色沉淀','淡黄沉淀','棕褐沉淀','金属析出','无特征色'],
+  Zn:['无沉淀',null,'白色沉淀','金属析出','无特征色'],
+  Mg:['无沉淀',null,'白色沉淀','无析出','无特征色'],
+  Na:['无沉淀',null,null,'无析出','黄色']
+ };
+ let orders=0;
+ for(const stage of assayCases){
+  const choices=assayOrders(stage.ions);
+  assert.equal(new Set(choices.map(arr=>arr.join())).size,choices.length);
+  for(const ion of stage.ions)for(const tool of stage.tests){
+   const expected=signatures[ion][['Cl','CO3','OH','Mg','flame'].indexOf(tool)];
+   assert(expected);assert.equal(assayResult(tool,ion),expected);
+   assert(assayColors[expected]||expected.startsWith('无'));
+  }
+  let min=Infinity,max=0;
+  for(const order of choices){
+   const run=newAssay(stage,order);orders++;
+   assert(!sampleAssay(run,-1,'Cl'));assert(!sampleAssay(run,0,'invalid'));
+   order.forEach((ion,i)=>markAssay(run,i,ion));
+   assert(!solveAssay(mystery,run),'不能凭猜测过关');
+   while(run.possible.length>1){
+    const before=run.possible.length;
+    const hint=assayHint({stage,notes:run.notes,possible:run.possible});
+    assert(hint,stage.name+' 超出次数上限');
+    const {row,tool}=hint;
+    const note=sampleAssay(run,row,tool);
+    assert(note&&run.possible.length<before&&run.possible.length<=hint.worst);
+    assert.equal(note.before,before);assert.equal(note.after,run.possible.length);
+    assert.equal(sampleAssay(run,row,tool),note);
+    assert.equal(run.notes.length,new Set(run.notes.map(n=>n.row+n.tool)).size);
+   }
+   assert.deepEqual(run.possible,[order]);assert.equal(assayHint(run),null);
+   markAssay(run,0,order[1]);assert.equal(run.labels[1],order[0]);assert(!solveAssay(mystery,run));
+   markAssay(run,0,'');assert(!solveAssay(mystery,run));
+   markAssay(run,0,order[0]);markAssay(run,1,order[1]);
+   assert(solveAssay(mystery,run));assert(!solveAssay(mystery,run));
+   min=Math.min(min,run.notes.length);max=Math.max(max,run.notes.length);
+   assert.equal(mystery.assayBest[stage.id],min);assert(validSave(mystery));
+  }
+  assert.equal(max,stage.limit);
+  const shuffled=newAssay(stage,null,choices[0]);
+  assert.notDeepEqual(shuffled.order,choices[0]);assert.equal(shuffled.possible.length,choices.length);
+ }
+ assert.equal(orders,782);
+ const stuck=newAssay(assayCases[1],['Ca','K','Ag']);
+ sampleAssay(stuck,0,'Cl');sampleAssay(stuck,1,'Cl');
+ assert.equal(stuck.possible.length,2);assert(!sampleAssay(stuck,0,'CO3'));assert(!assayHint(stuck));
+ assert(!solveAssay(mystery,stuck));
+ const redundant=newAssay(assayCases[1],['Ag','Ca','K']);
+ sampleAssay(redundant,0,'Cl');const same=sampleAssay(redundant,0,'CO3');
+ assert.equal(same.before,same.after);assert.equal(same.after,2);
+ assert(!validSave({...fresh(),assayBest:{pair:1}}));
+ for(const bad of [null,[],true,{extra:1},{pair:2},{final:0},{final:7.5},{final:9}]){
+  assert(!validSave({...mystery,assayBest:bad}));
+ }
+ assert(validSave(JSON.parse(JSON.stringify(mystery))));
+ const {assayBest,...withoutScores}=mystery;
+ const blank=fresh();beginMetals(blank);assert.deepEqual(withoutScores,blank);
+ console.log('未知溶液 · 6 关共 '+orders+' 种排列均能在限次内唯一确定，证据、重试与存档校验通过');
  // 只为回归测试生长碳树，不把这些结构预先写进游戏。
  let trees=[{a:['C'],bonds:[]}];
  for(const expected of [1,1,2,3,5,9,18,35,75]){

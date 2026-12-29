@@ -158,7 +158,7 @@ function validSave(g){
  if(!set(g.rx,i=>Number.isInteger(i)&&!!reactions[i])||!set(g.medals,i=>Number.isInteger(i)&&!!achievements[i])||!set(g.manual,id=>typeof id==='string'&&Object.hasOwn(DB,id)&&!!g.made[id]))return false;
  if(!validFreeSamples(g))return false;
  if(g.quests!==undefined&&!set(g.quests,id=>typeof id==='string'&&missions.some(m=>m.id===id)))return false;
- if(!validRelay(g))return false;
+ if(!validRelay(g)||!validAssays(g))return false;
  const o=g.settings;
  return ['auto','hand','react'].includes(o.mode)&&[2,3].includes(o.view)&&Number.isInteger(o.rate)&&o.rate>0&&o.rate<=g.levels.rate+1&&typeof o.expanded==='boolean';
 }

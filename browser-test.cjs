@@ -152,6 +152,87 @@ assert.deepEqual(observed.made,started.made);
 await reload();assert.deepEqual(await state(),observed);
 await panel('恒星炉');await click('[data-star="Mg"]');assert((await state()).open.includes('Mg'));
 console.log('Chapter II start, independent samples, retry, observations and unlocks passed');
+// 只读界面上的检验对照表与实际记录，独立推断所有标签。
+{
+const assayButton=cmd=>'[data-assay="'+cmd+'"]';
+const assay=cmd=>click(assayButton(cmd));
+const labelVial=(i,ion)=>p.selectOption('[data-label="'+i+'"]',ion);
+const assayStage=i=>p.selectOption('.assay-stage',String(i));
+const beforeAssay=await state();
+await panel('金属时代');await lab('tab','assay');
+assert.equal(await p.locator('.assay-stage option').count(),6);
+await assayStage(1);
+await click('[data-row="0"][data-tool="Cl"]');const firstNote=await text('.tested');
+await click('.tested');assert.equal(await p.locator('.tested').count(),1);
+await click('[data-row="1"][data-tool="Cl"]');assert(await visible(assayButton('retry')));
+assert.equal(await p.locator('.assay-review li').count(),2);
+assert(!(await text('.assay-review')).includes('⁺'));
+assert(await p.locator('[data-row="0"][data-tool="CO3"]').isDisabled());
+await assay('retry');assert.equal(await p.locator('.tested').count(),0);
+await click('[data-row="0"][data-tool="Cl"]');assert.equal(await text('.tested'),firstNote);
+await lab('tab','swap');await lab('tab','assay');assert.equal(await text('.tested'),firstNote);
+await close();await panel('金属时代');assert.equal(await text('.tested'),firstNote);
+await click('[data-row="1"][data-tool="Cl"]');await assay('retry');
+await assayStage(0);
+const permutations=a=>a.length?a.flatMap(x=>permutations(a.filter(y=>y!==x)).map(b=>[x,...b])):[[]];
+for(let level=0;level<6;level++){
+ assert.equal(await p.inputValue('.assay-stage'),String(level));
+ if(level===5){
+  for(const width of [1280,768,541,490,390,360,320]){
+   await p.setViewportSize({width,height:760});await checkFit('.ol-panel');
+  }
+  await click('.assay-ref summary');await checkFit('.ol-panel');
+  await shot('assay-mobile');await click('.assay-ref summary');
+ }
+ const reference=await p.evaluate(()=>{
+  const ids=Array.from(document.querySelector('[data-label]').options).slice(1).map(o=>o.value);
+  const tools=Array.from(document.querySelectorAll('.assay-grid tbody tr:first-child button'),el=>el.dataset.tool);
+  const table=Array.from(document.querySelectorAll('.assay-ref tbody tr'),r=>Array.from(r.querySelectorAll('td'),td=>td.textContent));
+  return {ids,tools,table};
+ });
+ const {ids,tools,table}=reference;let pool=permutations(ids);
+ while(pool.length>1){
+  assert(await p.locator(assayButton('solve')).isDisabled());
+  await assay('hint');
+  const {row,tool}=await p.locator('.suggested').evaluate(el=>({...el.dataset}));
+  await click('.suggested');
+  const result=await text('.tested.current');
+  const rest=pool.filter(arr=>table[ids.indexOf(arr[row])][tools.indexOf(tool)]===result);
+  assert(rest.length>0&&rest.length<pool.length);pool=rest;
+  if(tool==='flame')assert(await visible('.assay-fire'));
+  else assert(!(await p.locator('.vessel').getAttribute('aria-label')).includes('⁺'));
+  if(level===5)await checkFit('.ol-panel');
+ }
+ const solution=pool[0];
+ for(let i=0;i<ids.length;i++)await labelVial(i,solution[i]);
+ if(level===0){
+  await labelVial(0,solution[1]);await assay('solve');
+  assert((await text('.assay-display')).includes('不符'));assert.deepEqual(await state(),beforeAssay);
+  await labelVial(0,solution[0]);
+ }
+ const count=await p.locator('.tested').count();
+ await assay('solve');assert((await text('.assay-display')).includes('全部鉴别正确'));
+ assert.equal(await p.locator('.assay-review li').count(),count);
+ assert((await text('.assay-review li:last-child')).includes('→ 1 种'));
+ assert.equal(Object.keys((await state()).assayBest).length,level+1);
+ assert.equal(Object.values((await state()).assayBest).at(-1),count);
+ await checkFit('.ol-panel');
+ if(level<5)await assay('next');
+}
+await p.setViewportSize({width:1150,height:780});await shot('assay-solved');await assay('shuffle');
+assert(!await visible('.assay-review'));
+assert.equal(await p.locator('.tested').count(),0);
+const scored=await state(),{assayBest,...restAssay}=scored;
+assert.deepEqual(restAssay,beforeAssay);
+await close();await reload();assert.deepEqual(await state(),scored);
+await panel('金属时代');await lab('tab','assay');assert((await text('.assay-top')).includes('6 / 6'));
+await close();await panel('存档与规则');
+const assayExport=p.waitForEvent('download');await click('[data-export]');const backup=await assayExport;
+await click('[data-restart]');await click('[data-confirm]');assert.equal((await state()).assayBest,undefined);
+await panel('存档与规则');await p.locator('#file-read').setInputFiles(await backup.path());await click('[data-confirm]');
+assert.deepEqual(await state(),scored);
+console.log('Unknown solutions: evidence-only play, all six cases, replay, retry, conflicts, narrow screens and backup passed');
+}
 // 同为 C3H4，累积双键进自由发现，三键的丙炔进正式图鉴。
 const free=cmd=>click('[data-free="'+cmd+'"]');
 const notebook=async()=>{await panel('图鉴');await click('[data-tab="自由发现"]')};

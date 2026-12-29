@@ -5,9 +5,9 @@ const chapterLines=()=>[false,true].map(second=>{
 }).join('<br>');
 const firstTrial=kind=>trials.find(t=>t.id===(kind==='cloud'?'OH-Fe3':'Fe-Cu'));
 let trial=firstTrial('swap'),labTab='swap',answer=null;
-function resetObservatory(){trial=firstTrial('swap');labTab='swap';answer=null}
+function resetObservatory(){trial=firstTrial('swap');labTab='swap';answer=null;resetAssays()}
 const trialTitle=t=>(t.kind==='swap'?t.agent:drops[t.agent][0])+' ＋ '+ionData[t.ion][0];
-function vessel(t,played){
+function vessel(t,played,caption){
  const swap=t.kind==='swap',ion=ionData[t.ion],start=ion[3],changed=played&&t.positive;
  const finish=changed?(swap?ionData[t.agent][3]:'#a2d7f0'):start;
  const fill=k=>k==='#a2d7f0'?.15:.74;
@@ -20,7 +20,7 @@ function vessel(t,played){
   const r=swap?1+(j%9)*.32:2+(j%13)*.43;
   grains+='<circle class="'+(swap?'plate':'settle')+'" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(j%7===0?'#ffffff':solid)+'" opacity="'+(swap?.85:.62)+'" style="animation-delay:'+(j%24)*.037+'s"/>';
  }
- return `<svg class="vessel" viewBox="0 0 320 264" role="img" aria-label="${trialTitle(t)}，${played?t.explanation:'初始溶液'+ion[4]}">
+ return `<svg class="vessel" viewBox="0 0 320 264" role="img" aria-label="${caption??(trialTitle(t)+'，'+(played?t.explanation:'初始溶液'+ion[4]))}">
  <defs>
   <linearGradient id="glass"><stop stop-color="#cdefff" stop-opacity=".29"/><stop offset=".1" stop-color="#7bb4cd" stop-opacity=".06"/><stop offset=".49" stop-color="#95d6fa" stop-opacity=".11"/><stop offset=".94" stop-color="#97bccf" stop-opacity=".03"/><stop offset="1" stop-color="#e7ffff" stop-opacity=".35"/></linearGradient>
   <linearGradient id="bar"><stop stop-color="#8493a2"/><stop offset=".08" stop-color="${steel}"/><stop offset=".26" stop-color="#fff" stop-opacity=".95"/><stop offset=".52" stop-color="${steel}"/><stop offset=".92" stop-color="${steel}"/><stop offset="1" stop-color="#34445e"/></linearGradient>
@@ -50,8 +50,10 @@ function vessel(t,played){
 }
 function labHeader(){
  const total=g.observations.length;
- const tabs=[['swap','金属置换'],['cloud','离子沉淀'],['journal','观察记录']];
- return '<div class="chips book-tabs">'+tabs.map(([key,title])=>action(title,'data-lab="tab" data-key="'+key+'" aria-pressed="'+(labTab===key)+'"')).join('')+'</div>'+
+ const tabs=[['swap','金属置换'],['cloud','离子沉淀'],['journal','观察记录'],['assay','未知溶液']];
+ const nav='<div class="chips book-tabs lab-tabs">'+tabs.map(([key,title])=>action(title,'data-lab="tab" data-key="'+key+'" aria-pressed="'+(labTab===key)+'"')).join('')+'</div>';
+ if(labTab==='assay')return nav;
+ return nav+
  '<div class="lab-score"><span>预测正确　<b>'+total+' / '+trials.length+'</b></span><progress value="'+total+'" max="'+trials.length+'"></progress>'+energyLabel()+'</div>';
 }
 function labNotebook(){
@@ -89,6 +91,7 @@ function labChoices(){
  return html;
 }
 function metalPanel(){
+ if(isSecond(g)&&labTab==='assay'){assayPanel();return}
  const active=isSecond(g),done=answer!==null,t=trial;
  const welcome='<div class="welcome-metal"><small>第二章　/　金属时代</small><h2>铁片遇到蓝色溶液</h2><p>观察金属表面，判断哪些离子会留在溶液里。完成 39 组预测，记录沉淀和颜色的变化。</p>'+
    action('免费开启 · 领取铁和铜','data-lab="start"')+'<p>保留第一章进度。其他六种金属可在恒星炉解锁。</p></div>';
@@ -108,7 +111,7 @@ function labClick(d){
   beginMetals(g);resetObservatory();claimMissions(g);save();refresh();
  }else if(cmd==='furnace'){furnace('Mg');return}
  else if(cmd==='tab'){
-  labTab=k;answer=null;if(k!=='journal')trial=firstTrial(k);
+  labTab=k;answer=null;if(k==='swap'||k==='cloud')trial=firstTrial(k);
  }else if(cmd==='review'){
   trial=trials.find(t=>t.id===k);labTab=trial.kind;answer=null;
  }else if(cmd==='retry'){

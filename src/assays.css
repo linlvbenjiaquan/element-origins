@@ -1,0 +1,79 @@
+#origins-lab .ol-panel:has(.assay){width:min(100%,690px)}
+#origins-lab .assay{color:#c5d9e9;font-size:13px}
+#origins-lab .assay-top,#origins-lab .assay-shelf,#origins-lab .assay-actions{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+#origins-lab .assay select{background:#152c43;color:#daf4ff;border:1px solid #385975;border-radius:8px;font:inherit;min-height:36px;padding:0 8px;cursor:pointer}
+#origins-lab .assay select:focus-visible{outline:2px solid var(--ice)}
+#origins-lab .assay select:disabled{color:var(--ice);opacity:1;cursor:default}
+#origins-lab .assay .assay-stage{font-size:15px;font-weight:600}
+#origins-lab .assay-top span{color:#a3bcd2;font-size:12px}
+#origins-lab .assay-display{display:grid;grid-template-columns:31% 1fr;align-items:center;gap:14px;margin:12px 0 10px;border-radius:14px;border:1px solid #2e4d66;overflow:hidden;background:linear-gradient(115deg,#0c1a2c,#122d43)}
+#origins-lab .assay-figure{display:grid;place-items:center;align-self:stretch;background:radial-gradient(ellipse,#29678a52,transparent 75%),radial-gradient(circle,#284863 1px,transparent 1px) 0 0/17px 17px,#081627}
+#origins-lab .assay-figure svg{display:block;width:100%;height:136px;margin:0}
+#origins-lab .assay-fire{transform-origin:90px 96px;animation:assay-burn .8s ease-in-out infinite alternate}
+@keyframes assay-burn{0%{transform:skewX(2deg) scale(.95,.95)}45%{transform:skewX(-2deg) scale(.97,1.02)}100%{transform:scale(1.03,.9)}}
+@media(prefers-reduced-motion:reduce){#origins-lab .assay-fire{animation:none}}
+#origins-lab .assay-display [role=status]{padding:12px 14px 12px 0}
+#origins-lab .assay-display small{color:#ffd196;font-size:13px}
+#origins-lab .assay-display b{display:block;font-size:18px;margin:5px 0;color:#eafaff}
+#origins-lab .assay p{margin:0;font-size:13px;line-height:1.55;color:#afc9dd}
+#origins-lab .assay-shelf{margin:13px 0 6px}
+#origins-lab .assay-shelf span{color:var(--ice);font-weight:600;font-size:15px}
+#origins-lab .assay-shelf b{font-weight:500;white-space:nowrap}
+#origins-lab .assay table{width:100%;table-layout:fixed;border-spacing:4px;border-collapse:separate}
+#origins-lab .assay th,#origins-lab .assay td{padding:0;text-align:center}
+#origins-lab .assay th{height:22px;color:#9fbdd4;font-size:13px;font-weight:500}
+#origins-lab .assay-grid th:first-child{width:32px}
+#origins-lab .assay-grid th:last-child{width:96px}
+#origins-lab .assay-grid tbody th{font:600 16px Consolas,monospace;color:#e0f1ff}
+#origins-lab .assay-grid button,#origins-lab .assay-grid select{width:100%;height:39px;font-size:13px}
+#origins-lab .assay-grid button{border:1px dashed #3b5b74;background:#10243a;color:#95ccd9;border-radius:8px;font-size:18px;gap:5px}
+#origins-lab .assay-grid button:not(:disabled):hover{border-color:#72c6cf;background:#1d414f}
+#origins-lab .assay-grid .tested{color:#d5eaff;font-size:13px;background:#19374a;border:1px solid #285069}
+#origins-lab .assay-grid .tested[style]::before{content:"";border-radius:50%;width:8px;height:8px;background:var(--spot);box-shadow:0 0 7px var(--spot)}
+#origins-lab .assay-grid .current{border-color:var(--ice)}
+#origins-lab .assay-grid .suggested{color:#ffdc93;border:1px solid #efa85e;background:#50382b}
+#origins-lab .assay-actions{justify-content:flex-end;margin-top:10px}
+#origins-lab .assay-actions .ctl:last-child{background:var(--ice);font-weight:600;color:#082b33;border-color:#8ce2e2}
+#origins-lab .assay-ref{margin:12px 0 0;border-top:1px solid #294159;color:#c8e1ef}
+#origins-lab .assay-ref summary{cursor:pointer;padding:12px 0 4px;color:#94d9dc}
+#origins-lab .assay-ref table{margin:5px 0;background:#0b1829;border-radius:10px;font-size:12px}
+#origins-lab .assay-ref tbody th{color:#96ece1}
+#origins-lab .assay-ref p{font-size:12px}
+#origins-lab .assay-review{margin-top:10px;background:#0b1a2b;border-radius:9px;padding:0 12px;font-size:12px}
+#origins-lab .assay-review summary{cursor:pointer;color:#c7e0f6;padding:10px 0}
+#origins-lab .assay-review ol{list-style:none;margin:0;padding:0 0 6px}
+#origins-lab .assay-review li{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding:6px 0;border-top:1px solid #20384b}
+#origins-lab .assay-review b{font-weight:500;font-variant-numeric:tabular-nums;color:var(--ice)}
+#origins-lab .assay-review .same b{color:#ffcb88}
+@container origins (max-width:540px){
+ #origins-lab .chips.lab-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:10px 0}
+ #origins-lab .chips.lab-tabs button{padding:4px 0;font-size:12px}
+ #origins-lab .assay-display{grid-template-columns:29% 1fr;gap:9px;margin:9px 0}
+ #origins-lab .assay-display [role=status]{padding:8px 7px 8px 0}
+ #origins-lab .assay-figure svg{height:104px}
+ #origins-lab .assay-display b{font-size:15px;margin:3px 0}
+ #origins-lab .assay small,#origins-lab .assay p,#origins-lab .assay th,#origins-lab .assay-shelf b{font-size:12px}
+ #origins-lab .assay-shelf span,#origins-lab .assay .assay-stage{font-size:13px}
+ #origins-lab .assay table{border-spacing:3px}
+ #origins-lab .assay-grid th:first-child{width:17px}
+ #origins-lab .assay-grid th:last-child{width:66px}
+ #origins-lab .assay-grid select{padding:0 1px;font-size:12px}
+ #origins-lab .assay-grid .tested{font-size:12px;gap:3px}
+ #origins-lab .assay-grid .tested[style]::before{width:5px;height:5px}
+ #origins-lab .assay-actions .ctl{flex:1}
+}
+@container origins (max-width:375px){
+ #origins-lab .assay-grid .tested[style]::before{display:none}
+ #origins-lab .assay table{border-spacing:2px}
+ #origins-lab .assay-grid .tested{font-size:11px}
+ #origins-lab .assay-grid th:last-child{width:60px}
+ #origins-lab .assay .assay-stage{padding:0 3px}
+}
+@media(max-height:840px){
+ #origins-lab .lab-tabs:has([data-key=assay][aria-pressed=true]){margin:8px 0}
+ #origins-lab .assay-display{margin:7px 0}
+ #origins-lab .assay-figure svg{height:102px}
+ #origins-lab .assay-display [role=status]{padding-block:7px}
+ #origins-lab .assay-shelf,#origins-lab .assay-ref,#origins-lab .assay-actions{margin-top:6px}
+ #origins-lab .assay-grid button,#origins-lab .assay-grid select{height:36px}
+}

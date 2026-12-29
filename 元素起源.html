@@ -547,6 +547,85 @@ body{margin:0;background:#050e1b}
  #origins-lab .ol-quick.many{gap:3px}
  #origins-lab .chips.book-tabs button{padding:6px 5px}
 }
+#origins-lab .ol-panel:has(.assay){width:min(100%,690px)}
+#origins-lab .assay{color:#c5d9e9;font-size:13px}
+#origins-lab .assay-top,#origins-lab .assay-shelf,#origins-lab .assay-actions{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+#origins-lab .assay select{background:#152c43;color:#daf4ff;border:1px solid #385975;border-radius:8px;font:inherit;min-height:36px;padding:0 8px;cursor:pointer}
+#origins-lab .assay select:focus-visible{outline:2px solid var(--ice)}
+#origins-lab .assay select:disabled{color:var(--ice);opacity:1;cursor:default}
+#origins-lab .assay .assay-stage{font-size:15px;font-weight:600}
+#origins-lab .assay-top span{color:#a3bcd2;font-size:12px}
+#origins-lab .assay-display{display:grid;grid-template-columns:31% 1fr;align-items:center;gap:14px;margin:12px 0 10px;border-radius:14px;border:1px solid #2e4d66;overflow:hidden;background:linear-gradient(115deg,#0c1a2c,#122d43)}
+#origins-lab .assay-figure{display:grid;place-items:center;align-self:stretch;background:radial-gradient(ellipse,#29678a52,transparent 75%),radial-gradient(circle,#284863 1px,transparent 1px) 0 0/17px 17px,#081627}
+#origins-lab .assay-figure svg{display:block;width:100%;height:136px;margin:0}
+#origins-lab .assay-fire{transform-origin:90px 96px;animation:assay-burn .8s ease-in-out infinite alternate}
+@keyframes assay-burn{0%{transform:skewX(2deg) scale(.95,.95)}45%{transform:skewX(-2deg) scale(.97,1.02)}100%{transform:scale(1.03,.9)}}
+@media(prefers-reduced-motion:reduce){#origins-lab .assay-fire{animation:none}}
+#origins-lab .assay-display [role=status]{padding:12px 14px 12px 0}
+#origins-lab .assay-display small{color:#ffd196;font-size:13px}
+#origins-lab .assay-display b{display:block;font-size:18px;margin:5px 0;color:#eafaff}
+#origins-lab .assay p{margin:0;font-size:13px;line-height:1.55;color:#afc9dd}
+#origins-lab .assay-shelf{margin:13px 0 6px}
+#origins-lab .assay-shelf span{color:var(--ice);font-weight:600;font-size:15px}
+#origins-lab .assay-shelf b{font-weight:500;white-space:nowrap}
+#origins-lab .assay table{width:100%;table-layout:fixed;border-spacing:4px;border-collapse:separate}
+#origins-lab .assay th,#origins-lab .assay td{padding:0;text-align:center}
+#origins-lab .assay th{height:22px;color:#9fbdd4;font-size:13px;font-weight:500}
+#origins-lab .assay-grid th:first-child{width:32px}
+#origins-lab .assay-grid th:last-child{width:96px}
+#origins-lab .assay-grid tbody th{font:600 16px Consolas,monospace;color:#e0f1ff}
+#origins-lab .assay-grid button,#origins-lab .assay-grid select{width:100%;height:39px;font-size:13px}
+#origins-lab .assay-grid button{border:1px dashed #3b5b74;background:#10243a;color:#95ccd9;border-radius:8px;font-size:18px;gap:5px}
+#origins-lab .assay-grid button:not(:disabled):hover{border-color:#72c6cf;background:#1d414f}
+#origins-lab .assay-grid .tested{color:#d5eaff;font-size:13px;background:#19374a;border:1px solid #285069}
+#origins-lab .assay-grid .tested[style]::before{content:"";border-radius:50%;width:8px;height:8px;background:var(--spot);box-shadow:0 0 7px var(--spot)}
+#origins-lab .assay-grid .current{border-color:var(--ice)}
+#origins-lab .assay-grid .suggested{color:#ffdc93;border:1px solid #efa85e;background:#50382b}
+#origins-lab .assay-actions{justify-content:flex-end;margin-top:10px}
+#origins-lab .assay-actions .ctl:last-child{background:var(--ice);font-weight:600;color:#082b33;border-color:#8ce2e2}
+#origins-lab .assay-ref{margin:12px 0 0;border-top:1px solid #294159;color:#c8e1ef}
+#origins-lab .assay-ref summary{cursor:pointer;padding:12px 0 4px;color:#94d9dc}
+#origins-lab .assay-ref table{margin:5px 0;background:#0b1829;border-radius:10px;font-size:12px}
+#origins-lab .assay-ref tbody th{color:#96ece1}
+#origins-lab .assay-ref p{font-size:12px}
+#origins-lab .assay-review{margin-top:10px;background:#0b1a2b;border-radius:9px;padding:0 12px;font-size:12px}
+#origins-lab .assay-review summary{cursor:pointer;color:#c7e0f6;padding:10px 0}
+#origins-lab .assay-review ol{list-style:none;margin:0;padding:0 0 6px}
+#origins-lab .assay-review li{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;padding:6px 0;border-top:1px solid #20384b}
+#origins-lab .assay-review b{font-weight:500;font-variant-numeric:tabular-nums;color:var(--ice)}
+#origins-lab .assay-review .same b{color:#ffcb88}
+@container origins (max-width:540px){
+ #origins-lab .chips.lab-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:10px 0}
+ #origins-lab .chips.lab-tabs button{padding:4px 0;font-size:12px}
+ #origins-lab .assay-display{grid-template-columns:29% 1fr;gap:9px;margin:9px 0}
+ #origins-lab .assay-display [role=status]{padding:8px 7px 8px 0}
+ #origins-lab .assay-figure svg{height:104px}
+ #origins-lab .assay-display b{font-size:15px;margin:3px 0}
+ #origins-lab .assay small,#origins-lab .assay p,#origins-lab .assay th,#origins-lab .assay-shelf b{font-size:12px}
+ #origins-lab .assay-shelf span,#origins-lab .assay .assay-stage{font-size:13px}
+ #origins-lab .assay table{border-spacing:3px}
+ #origins-lab .assay-grid th:first-child{width:17px}
+ #origins-lab .assay-grid th:last-child{width:66px}
+ #origins-lab .assay-grid select{padding:0 1px;font-size:12px}
+ #origins-lab .assay-grid .tested{font-size:12px;gap:3px}
+ #origins-lab .assay-grid .tested[style]::before{width:5px;height:5px}
+ #origins-lab .assay-actions .ctl{flex:1}
+}
+@container origins (max-width:375px){
+ #origins-lab .assay-grid .tested[style]::before{display:none}
+ #origins-lab .assay table{border-spacing:2px}
+ #origins-lab .assay-grid .tested{font-size:11px}
+ #origins-lab .assay-grid th:last-child{width:60px}
+ #origins-lab .assay .assay-stage{padding:0 3px}
+}
+@media(max-height:840px){
+ #origins-lab .lab-tabs:has([data-key=assay][aria-pressed=true]){margin:8px 0}
+ #origins-lab .assay-display{margin:7px 0}
+ #origins-lab .assay-figure svg{height:102px}
+ #origins-lab .assay-display [role=status]{padding-block:7px}
+ #origins-lab .assay-shelf,#origins-lab .assay-ref,#origins-lab .assay-actions{margin-top:6px}
+ #origins-lab .assay-grid button,#origins-lab .assay-grid select{height:36px}
+}
 #origins-lab .bonds .add-h{color:#94f2e9;background:#123742}
 #origins-lab .free-guide,#origins-lab .free-art{border:1px solid #2c465f;border-radius:14px;padding:16px;margin-top:14px;background:radial-gradient(ellipse at 45% 48%,#17475c75,transparent 70%),radial-gradient(circle,#21374e 1px,transparent 1px) 0 0/20px 20px,#081629}
 #origins-lab .free-guide b{color:var(--ice);font-size:16px}
@@ -1384,6 +1463,99 @@ function chapterStats(g,second){
   rx:g.rx.filter(i=>(i>=chapterOne.rx)===second).length,total:ch.list.length,required:ch.rx};
 }
 
+// 每种候选离子恰好出现一次。只有屏幕能区分的现象才能作为证据。
+const assayCases=[
+ ['pair','脱落的标签','K Ag','Cl',1],
+ ['clouds','两种沉淀','Ca K Ag','Cl CO3',2],
+ ['coat','银灰色的镀层','Mg Zn Ag','Cl Mg',3],
+ ['fog','白雾重重','K Mg Zn Ag','Cl OH Mg',4],
+ ['flame','夜里的焰色','Na K Ca Ag','Cl flame',3],
+ ['final','六瓶无色溶液','Na K Ca Mg Zn Ag','Cl Mg flame',8]
+].map(([id,name,ions,tests,limit])=>({id,name,ions:ions.split(' '),tests:tests.split(' '),limit}));
+const assayLabel=id=>id==='Na'?'Na⁺':ionData[id][0];
+const assayTools={Cl:drops.Cl[0],CO3:drops.CO3[0],OH:drops.OH[0],Mg:'镁片',flame:'焰色'};
+const assayColors={
+ '白色沉淀':'#eff6fc','淡黄沉淀':'#ffedaa','棕褐沉淀':'#a67662','金属析出':'#bfcddd',
+ '黄色':'#ffd253','紫色':'#c39bff','砖红色':'#ff7961'
+};
+function assayResult(tool,ion){
+ // 只标出本关可辨的三种特征焰色。其余统归一类，不从色差猜出身份。
+ if(tool==='flame')return {Na:'黄色',K:'紫色',Ca:'砖红色'}[ion]||'无特征色';
+ if(tool==='Mg'){
+  // 只看金属析出。镁片不能置换自身、钾、钙或钠，锌和银都记为银灰色。
+  const t=trials.find(t=>t.id==='Mg-'+ion);
+  return t?.positive?'金属析出':'无析出';
+ }
+ if(ion==='Na'&&tool==='Cl')return '无沉淀';
+ const solid=precipitates[tool][ion];
+ if(solid===null)return '无沉淀';
+ return {'白色':'白色沉淀','淡黄色':'淡黄沉淀','棕褐色':'棕褐沉淀'}[solid[1]];
+}
+function assayOrders(ions){
+ if(!ions.length)return [[]];
+ return ions.flatMap(ion=>assayOrders(ions.filter(x=>x!==ion)).map(rest=>[ion,...rest]));
+}
+function newAssay(stage,order,previous){
+ const possible=assayOrders(stage.ions);
+ const choices=previous?possible.filter(p=>p.some((ion,i)=>ion!==previous[i])):possible;
+ return {stage,order:order||choices[Math.floor(Math.random()*choices.length)],possible,
+  notes:[],labels:stage.ions.map(()=>''),won:false};
+}
+const assayNote=(run,row,tool)=>run.notes.find(n=>n.row===row&&n.tool===tool);
+function sampleAssay(run,row,tool){
+ const {stage,order,possible,notes}=run;
+ if(!Number.isInteger(row)||row<0||row>=order.length||!stage.tests.includes(tool))return null;
+ const old=assayNote(run,row,tool);
+ if(old)return old;
+ if(run.won||notes.length>=stage.limit||possible.length===1)return null;
+ const result=assayResult(tool,order[row]);
+ run.possible=possible.filter(p=>assayResult(tool,p[row])===result);
+ const note={row,tool,result,before:possible.length,after:run.possible.length};
+ notes.push(note);
+ return note;
+}
+// 提示只使用尚未被排除的排列，优先让最坏情况下剩余的可能性最少。
+function assayHint(run){
+ if(run.notes.length>=run.stage.limit||run.possible.length<=1)return null;
+ let best=null;
+ for(const tool of run.stage.tests)for(let row=0;row<run.stage.ions.length;row++){
+  const groups=new Map();
+  for(const p of run.possible){
+   const key=assayResult(tool,p[row]);
+   groups.set(key,(groups.get(key)||0)+1);
+  }
+  if(groups.size===1)continue;
+  const counts=[...groups.values()],worst=Math.max(...counts),sum=counts.reduce((s,n)=>s+n*n,0);
+  if(!best||worst<best.worst||worst===best.worst&&sum<best.sum)best={row,tool,worst,sum};
+ }
+ return best;
+}
+function markAssay(run,row,ion){
+ if(run.won||!Number.isInteger(row)||row<0||row>=run.labels.length||ion!==''&&!run.stage.ions.includes(ion))return;
+ const other=ion?run.labels.indexOf(ion):-1;
+ if(other!==-1)run.labels[other]=run.labels[row];
+ run.labels[row]=ion;
+}
+const assayConflict=run=>run.notes.find(n=>assayResult(n.tool,run.labels[n.row])!==n.result);
+function solveAssay(g,run){
+ if(!isSecond(g)||run.won||run.possible.length!==1||!run.labels.every(Boolean))return false;
+ // 用实验记录反驳错误的标签，不在证据不足时用谜底判分。
+ if(assayConflict(run))return false;
+ run.won=true;
+ const best=(g.assayBest??={}),id=run.stage.id;
+ best[id]=Math.min(best[id]??Infinity,run.notes.length);
+ return true;
+}
+function validAssays(g){
+ const best=g.assayBest;
+ if(best===undefined)return true;
+ if(!isSecond(g)||!best||typeof best!=='object'||Array.isArray(best))return false;
+ return Object.entries(best).every(([id,n])=>{
+  const stage=assayCases.find(s=>s.id===id);
+  return stage&&Number.isInteger(n)&&n>=stage.ions.length-1&&n<=stage.limit;
+ });
+}
+
 // 自由发现只检查一套中性、定价的共价结构。正式图鉴始终先按完整键图匹配。
 const freeValence={C:4,H:1,O:2,N:3,Cl:1};
 function inspectSkeleton({a,bonds}){
@@ -1648,7 +1820,7 @@ function validSave(g){
  if(!set(g.rx,i=>Number.isInteger(i)&&!!reactions[i])||!set(g.medals,i=>Number.isInteger(i)&&!!achievements[i])||!set(g.manual,id=>typeof id==='string'&&Object.hasOwn(DB,id)&&!!g.made[id]))return false;
  if(!validFreeSamples(g))return false;
  if(g.quests!==undefined&&!set(g.quests,id=>typeof id==='string'&&missions.some(m=>m.id===id)))return false;
- if(!validRelay(g))return false;
+ if(!validRelay(g)||!validAssays(g))return false;
  const o=g.settings;
  return ['auto','hand','react'].includes(o.mode)&&[2,3].includes(o.view)&&Number.isInteger(o.rate)&&o.rate>0&&o.rate<=g.levels.rate+1&&typeof o.expanded==='boolean';
 }
@@ -2383,6 +2555,7 @@ function settings(){
  item('自由发现','手动连好含碳骨架，点「补氢」再验证。优先识别正式图鉴，其他符合常见价键的 C、H、O、N、Cl 结构可在「图鉴 → 自由发现」回看。独立记录，不计能量和通关进度。','')+
  item('化学反应','每点一次物质加入一份，点已加入物质可减少一份。按最简整数比配料并选择条件。未选条件代表常规条件。','')+
  item('研究','反应接力中只能用本关库存。达到目标得一星，在目标步数内再得一星，同时无失误、无撤回得第三星。星数可以解锁星空背景。临时库存不随存档转移。','')+
+ item('未知溶液','开启金属时代后，选择「未知溶液」。点击表中加号检验试样，按证据给每瓶贴标签。六关独立记录最少检验次数，刷新会重排未完成的试样。','')+
  item('能量与收集','首次构建和首次制备各得 10 能量点，新反应另得 5 点。成就自动发放奖励。无制备路线的物质完成构建即为金色。','')+
  item('章节进度',chapterLines()+'<br>第二章点击「金属时代」开启。试样可自由观察，正式制备需要在化学反应中完成。其余周期表格保留给后续章节。倍率最高 ×5，批量最多 64，实验台最多 100 个原子。','')+
  item('模型边界','3D 为简化球棍示意。离子配对用虚线表示，部分晶体仅展示化学式单位。核合成按游戏进度简化，能量点为游戏奖励。反应只用于知识探索，不可作为实际实验步骤。',''));
@@ -2410,6 +2583,7 @@ details.onclick=e=>{
  const d=b.dataset;
  if(d.free!==undefined){freeClick(d);return}
  if(d.lab!==undefined){labClick(d);return}
+ if(d.assay!==undefined){assayClick(d);return}
  if(d.research!==undefined){researchClick(d);return}
  if(d.star){
   const before=g.energy;
@@ -2553,9 +2727,9 @@ const chapterLines=()=>[false,true].map(second=>{
 }).join('<br>');
 const firstTrial=kind=>trials.find(t=>t.id===(kind==='cloud'?'OH-Fe3':'Fe-Cu'));
 let trial=firstTrial('swap'),labTab='swap',answer=null;
-function resetObservatory(){trial=firstTrial('swap');labTab='swap';answer=null}
+function resetObservatory(){trial=firstTrial('swap');labTab='swap';answer=null;resetAssays()}
 const trialTitle=t=>(t.kind==='swap'?t.agent:drops[t.agent][0])+' ＋ '+ionData[t.ion][0];
-function vessel(t,played){
+function vessel(t,played,caption){
  const swap=t.kind==='swap',ion=ionData[t.ion],start=ion[3],changed=played&&t.positive;
  const finish=changed?(swap?ionData[t.agent][3]:'#a2d7f0'):start;
  const fill=k=>k==='#a2d7f0'?.15:.74;
@@ -2568,7 +2742,7 @@ function vessel(t,played){
   const r=swap?1+(j%9)*.32:2+(j%13)*.43;
   grains+='<circle class="'+(swap?'plate':'settle')+'" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(j%7===0?'#ffffff':solid)+'" opacity="'+(swap?.85:.62)+'" style="animation-delay:'+(j%24)*.037+'s"/>';
  }
- return `<svg class="vessel" viewBox="0 0 320 264" role="img" aria-label="${trialTitle(t)}，${played?t.explanation:'初始溶液'+ion[4]}">
+ return `<svg class="vessel" viewBox="0 0 320 264" role="img" aria-label="${caption??(trialTitle(t)+'，'+(played?t.explanation:'初始溶液'+ion[4]))}">
  <defs>
   <linearGradient id="glass"><stop stop-color="#cdefff" stop-opacity=".29"/><stop offset=".1" stop-color="#7bb4cd" stop-opacity=".06"/><stop offset=".49" stop-color="#95d6fa" stop-opacity=".11"/><stop offset=".94" stop-color="#97bccf" stop-opacity=".03"/><stop offset="1" stop-color="#e7ffff" stop-opacity=".35"/></linearGradient>
   <linearGradient id="bar"><stop stop-color="#8493a2"/><stop offset=".08" stop-color="${steel}"/><stop offset=".26" stop-color="#fff" stop-opacity=".95"/><stop offset=".52" stop-color="${steel}"/><stop offset=".92" stop-color="${steel}"/><stop offset="1" stop-color="#34445e"/></linearGradient>
@@ -2598,8 +2772,10 @@ function vessel(t,played){
 }
 function labHeader(){
  const total=g.observations.length;
- const tabs=[['swap','金属置换'],['cloud','离子沉淀'],['journal','观察记录']];
- return '<div class="chips book-tabs">'+tabs.map(([key,title])=>action(title,'data-lab="tab" data-key="'+key+'" aria-pressed="'+(labTab===key)+'"')).join('')+'</div>'+
+ const tabs=[['swap','金属置换'],['cloud','离子沉淀'],['journal','观察记录'],['assay','未知溶液']];
+ const nav='<div class="chips book-tabs lab-tabs">'+tabs.map(([key,title])=>action(title,'data-lab="tab" data-key="'+key+'" aria-pressed="'+(labTab===key)+'"')).join('')+'</div>';
+ if(labTab==='assay')return nav;
+ return nav+
  '<div class="lab-score"><span>预测正确　<b>'+total+' / '+trials.length+'</b></span><progress value="'+total+'" max="'+trials.length+'"></progress>'+energyLabel()+'</div>';
 }
 function labNotebook(){
@@ -2637,6 +2813,7 @@ function labChoices(){
  return html;
 }
 function metalPanel(){
+ if(isSecond(g)&&labTab==='assay'){assayPanel();return}
  const active=isSecond(g),done=answer!==null,t=trial;
  const welcome='<div class="welcome-metal"><small>第二章　/　金属时代</small><h2>铁片遇到蓝色溶液</h2><p>观察金属表面，判断哪些离子会留在溶液里。完成 39 组预测，记录沉淀和颜色的变化。</p>'+
    action('免费开启 · 领取铁和铜','data-lab="start"')+'<p>保留第一章进度。其他六种金属可在恒星炉解锁。</p></div>';
@@ -2656,7 +2833,7 @@ function labClick(d){
   beginMetals(g);resetObservatory();claimMissions(g);save();refresh();
  }else if(cmd==='furnace'){furnace('Mg');return}
  else if(cmd==='tab'){
-  labTab=k;answer=null;if(k!=='journal')trial=firstTrial(k);
+  labTab=k;answer=null;if(k==='swap'||k==='cloud')trial=firstTrial(k);
  }else if(cmd==='review'){
   trial=trials.find(t=>t.id===k);labTab=trial.kind;answer=null;
  }else if(cmd==='retry'){
@@ -2679,6 +2856,156 @@ function labClick(d){
   labTab=trial.kind;answer=null;
  }
  metalPanel();
+}
+
+// 同一页面中切换关卡或关闭面板可继续推理，存档只保留各关最佳成绩。
+const assayRuns=new Map();
+let assayIndex=0;
+const vialName=row=>'ABCDEF'[row];
+function resetAssays(){assayRuns.clear();assayIndex=0}
+function assayArt(note,count){
+ if(!note)return `<svg class="assay-art" viewBox="0 0 180 130" aria-hidden="true">
+ <defs><linearGradient id="tube-glass"><stop stop-color="#9decff" stop-opacity=".38"/><stop offset=".27" stop-color="#9decff" stop-opacity=".04"/><stop offset="1" stop-color="#9decff" stop-opacity=".29"/></linearGradient></defs>
+ <ellipse cx="90" cy="118" rx="77" ry="9" fill="#04111f" opacity=".7"/>
+ <path d="M21 52H159V111H21Z" fill="#133450" stroke="#4e819e" stroke-width="4"/>
+ ${Array.from({length:count},(_,i)=>`<g transform="translate(${90+(i-(count-1)/2)*Math.min(46,152/count)} 0) scale(${Math.min(1,4/count)} 1)">
+ <path d="M-14 19V88a14 14 0 0 0 28 0V19Z" fill="url(#tube-glass)" stroke="#b6e3ef"/>
+ <path d="M-12 63q12 5 24 0v25a12 12 0 0 1-24 0Z" fill="#67d7ea" opacity=".32"/>
+ <ellipse cy="63" rx="12" ry="2.6" fill="#bfffff" opacity=".7"/>
+ <rect x="-16" y="14" width="32" height="7" rx="3" stroke="#dbf5ff" fill="#275875"/>
+ <path d="M-9 25V88" stroke="#e8feff" opacity=".5" stroke-width="2"/>
+ <path d="M-4 35a4 4 0 1 1 6 3.5Q0 40 0 42M0 46v.3" stroke="#dcfeff" fill="none" stroke-width="2" stroke-linecap="round"/></g>`).join('')}
+ <rect x="13" y="71" width="154" height="9" rx="3" fill="#456f90" stroke="#75a5c2"/>
+ <rect x="12" y="108" width="156" height="9" rx="3" fill="#365c80" stroke="#709dbc"/></svg>`;
+ const {row,tool,result}=note,caption=vialName(row)+' 瓶 · '+assayTools[tool]+' · '+result;
+ const color=assayColors[result];
+ if(tool==='flame'){
+  const glow=color||'#68caff';
+  return `<svg class="assay-art" viewBox="0 0 180 130" role="img" aria-label="${caption}">
+  <defs><radialGradient id="halo"><stop stop-color="${glow}" stop-opacity=".45"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="emission" x2="0" y2="1"><stop stop-color="${glow}" stop-opacity=".5"/><stop offset=".55" stop-color="${glow}"/><stop offset="1" stop-color="#408bff"/></linearGradient></defs>
+  <ellipse cx="90" cy="58" rx="80" ry="73" fill="url(#halo)"/>
+  <g class="assay-fire"><path d="M90 98C49 87 79 42 88 5C89 29 121 52 107 69Q115 64 117 55Q120 93 90 98Z" fill="url(#emission)"/>
+  <path d="M90 97Q66 84 90 44C88 63 116 81 90 97Z" fill="#fff" opacity=".68"/>
+  <path d="M79 96L90 73L101 96" fill="#4f99ff"/></g>
+  <path d="M72 117H108L100 111V94H80V111Z" fill="#6182a0" stroke="#bfd8ed"/>
+  <path d="M87 96V111M69 119H111M78 94H102" stroke="#b5d4e5" stroke-width="3" stroke-linecap="round"/></svg>`;
+ }
+ // 杯中呈现公共现象，不将真实离子、方程式或颜色细微差别放进 DOM。
+ const swap=tool==='Mg';
+ return vessel({kind:swap?'swap':'cloud',agent:tool,ion:'Mg',positive:!!color,solid:color},true,caption);
+}
+function assayReference(stage){
+ const rows=stage.ions.map(ion=>'<tr><th scope="row">'+assayLabel(ion)+'</th>'+
+  stage.tests.map(tool=>'<td>'+assayResult(tool,ion)+'</td>').join('')+'</tr>').join('');
+ let note='每次取独立试样，忽略副反应。';
+ if(stage.tests.includes('Mg'))note+='镁片只观察有无金属析出。';
+ if(stage.tests.includes('flame'))note+='焰色只区分钠、钾、钙的特征色，蓝色为底焰。';
+ return '<details class="assay-ref"><summary>查看检验对照表</summary><table><thead><tr><th>离子</th>'+
+  stage.tests.map(t=>'<th>'+assayTools[t]+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table><p>'+note+'</p></details>';
+}
+function assayGrid(run){
+ const {stage,won,possible,notes,labels,hint}=run;
+ const rows=labels.map((label,i)=>{
+  const name=vialName(i);
+  const cells=stage.tests.map(tool=>{
+   const note=assayNote(run,i,tool),suggest=hint?.row===i&&hint.tool===tool;
+   const dim=!note&&(won||possible.length===1||notes.length===stage.limit);
+   const text=note?note.result:'＋',color=assayColors[text];
+   const desc=name+' 瓶 · '+assayTools[tool]+(note?' · 回放'+text:' · 检验');
+   return `<td><button data-assay="sample" data-row="${i}" data-tool="${tool}" aria-label="${desc}"
+    class="${note?'tested':''}${suggest?' suggested':''}${run.last===note&&note?' current':''}"
+    ${color?'style="--spot:'+color+'"':''} ${dim?'disabled':''}>${text}</button></td>`;
+  }).join('');
+  const options=stage.ions.map(id=>'<option value="'+id+'"'+(label===id?' selected':'')+'>'+assayLabel(id)+'</option>').join('');
+  return `<tr><th scope="row">${name}</th>${cells}<td><select data-label="${i}" aria-label="${name} 瓶标签" ${won?'disabled':''}>
+   <option value="">待定</option>${options}</select></td></tr>`;
+ }).join('');
+ return `<table class="assay-grid" aria-label="点加号检验，点已有记录免费回放">
+  <thead><tr><th>瓶</th>${stage.tests.map(t=>'<th scope="col">'+assayTools[t]+'</th>').join('')}<th>贴标签</th></tr></thead>
+  <tbody>${rows}</tbody></table>`;
+}
+function assayReview(run){
+ const rows=run.notes.map((n,i)=>{
+  const unchanged=n.before===n.after;
+  return `<li class="${unchanged?'same':''}"><span>${i+1}. ${vialName(n.row)} 瓶 · ${assayTools[n.tool]} · ${n.result}</span>
+   <b>${unchanged?'未排除新可能':n.before+' → '+n.after+' 种'}</b></li>`;
+ }).join('');
+ return `<details class="assay-review" open><summary>本局复盘 · 可能的排列</summary><ol>${rows}</ol></details>`;
+}
+function assayMessage(run){
+ const {stage,won,hint,possible,notes,labels}=run;
+ if(won)return ['全部鉴别正确',notes.length+' 次检验锁定 '+stage.ions.length+' 瓶溶液。'+
+  (Object.keys(g.assayBest).length===assayCases.length?'六关全部完成！':'最佳成绩已记录。')];
+ if(possible.length===1){
+  if(run.conflict){
+   const {row,tool,result}=run.conflict;
+   return ['标签与记录不符',vialName(row)+' 瓶用'+assayTools[tool]+'检验得到「'+result+'」，而 '+assayLabel(labels[row])+' 应为「'+assayResult(tool,labels[row])+'」。'];
+  }
+  return ['只剩一种排列',labels.every(Boolean)?'所有瓶子都有标签了，提交鉴定吧。':'证据已足够。用右侧菜单贴上标签，每种离子各用一次。'];
+ }
+ if(notes.length===stage.limit)return ['检验次数已用完','还有 '+possible.length+' 种排列符合现象。重试时瓶序不变，试试另一种检验。'];
+ if(hint)return ['下一步建议','试试 '+vialName(hint.row)+' 瓶的「'+assayTools[hint.tool]+'」，可将范围缩小到最多 '+hint.worst+' 种排列。'];
+ if(notes.length)return ['还有 '+possible.length+' 种排列','每瓶只含一种候选阳离子。试试能区分剩余候选的检验，点记录可免费回放。'];
+ return ['给无色溶液贴回标签','点表格中的 ＋ 检验一份试样。每种离子各有一瓶，证据唯一后提交。'];
+}
+function assayPanel(keep=false){
+ const stage=assayCases[assayIndex];
+ if(!assayRuns.has(stage.id))assayRuns.set(stage.id,newAssay(stage));
+ const run=assayRuns.get(stage.id);
+ const {last,won,notes,labels,possible}=run,best=g.assayBest||{};
+ const left=stage.limit-notes.length,stuck=!left&&possible.length>1;
+ const [title,tip]=assayMessage(run);
+ const choices=assayCases.map((s,i)=>`<option value="${i}" ${s===stage?'selected':''}>${i+1} · ${s.name}${best[s.id]?' ✓':''}</option>`).join('');
+ const focus=document.activeElement,scroll=details.scrollTop,expanded=keep&&q('.assay-ref')?.open;
+ const reviewOpen=!keep||q('.assay-review')?.open!==false;
+ const controls=won?action('换一组','data-assay="shuffle"')+action(assayIndex===assayCases.length-1?'回到首关':'下一关','data-assay="next"'):
+  stuck?action('重试本组','data-assay="retry"'):
+  (possible.length>1?action('提示','data-assay="hint"'):'')+action('提交鉴定','data-assay="solve"',possible.length>1||!labels.every(Boolean));
+ setPanel('第二章 · 金属时代',labHeader()+`<div class="assay">
+  <div class="assay-top"><select aria-label="选择未知溶液关卡" class="assay-stage">${choices}</select>
+   <span>完成 ${Object.keys(best).length} / ${assayCases.length}${best[stage.id]?' · 最佳 '+best[stage.id]+' 次':''}</span></div>
+  <div class="assay-display">
+   <div class="assay-figure">${assayArt(last,stage.ions.length)}</div>
+   <div role="status"><small>${last?vialName(last.row)+' 瓶 · '+assayTools[last.tool]+' · '+last.result:'未知溶液　/　'+stage.ions.length+' 瓶'}</small>
+    <b>${title}</b><p>${tip}</p></div>
+  </div>
+  <div class="assay-shelf"><span>${stage.ions.map(assayLabel).join('　')}</span><b>剩余 ${left} / ${stage.limit} 次</b></div>
+  ${assayGrid(run)}
+  <div class="assay-actions">${controls}</div>
+  ${won||stuck?assayReview(run):''}
+  ${assayReference(stage)}
+ </div>`);
+ q('.assay-stage').onchange=e=>{assayIndex=Number(e.target.value);assayPanel();q('.assay-stage').focus({preventScroll:true})};
+ for(const field of all('.assay [data-label]'))field.onchange=()=>{
+  markAssay(run,Number(field.dataset.label),field.value);run.conflict=null;assayPanel(true);
+ };
+ if(keep){
+  q('.assay-ref').open=expanded;
+  if(!reviewOpen&&q('.assay-review'))q('.assay-review').open=false;
+  details.scrollTop=scroll;
+  const d=focus?.dataset;
+  if(d?.label!==undefined)q('[data-label="'+d.label+'"]')?.focus({preventScroll:true});
+  if(d?.assay==='sample')q('[data-row="'+d.row+'"][data-tool="'+d.tool+'"]')?.focus({preventScroll:true});
+ }
+}
+function assayClick(d){
+ const stage=assayCases[assayIndex],run=assayRuns.get(stage.id);
+ if(!run||labTab!=='assay')return;
+ if(d.assay==='sample'){
+  const note=sampleAssay(run,Number(d.row),d.tool);
+  if(!note)return;
+  run.last=note;run.hint=null;
+ }else if(d.assay==='hint')run.hint=assayHint(run);
+ else if(d.assay==='solve'){
+  if(solveAssay(g,run))save();
+  else if(run.possible.length===1&&run.labels.every(Boolean)){
+   run.conflict=assayConflict(run);
+  }
+ }else if(d.assay==='retry')assayRuns.set(stage.id,newAssay(stage,run.order));
+ else if(d.assay==='shuffle')assayRuns.set(stage.id,newAssay(stage,null,run.order));
+ else if(d.assay==='next')assayIndex=(assayIndex+1)%assayCases.length;
+ assayPanel(d.assay==='sample'||d.assay==='hint');
 }
 
 // 保存的是可继续编辑的二维连线图，旋转视角与窗口尺寸不参与识别。
