@@ -1,0 +1,319 @@
+// 可选浏览器回归测试。将 PLAYWRIGHT_PATH 指向本机 Playwright 安装。
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path'),fs=require('node:fs'),vm=require('node:vm');
+const {pathToFileURL}=require('node:url');
+const url=pathToFileURL(path.join(__dirname,'元素起源.html')).href;
+(async()=>{
+const browser=await chromium.launch({headless:true,executablePath:process.env.EDGE_PATH||undefined});
+const err=[];
+try{
+const p=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});p.setDefaultTimeout(4300);
+p.on('pageerror',e=>{err.push(e);console.log(e.message,e.stack?.slice(0,500))});
+const click=s=>p.locator(s).first().click(),text=s=>p.locator(s).first().innerText();
+const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('origins.lab.chapter1.v1')));
+const energy=async()=>(await state()).energy;
+const capacity=()=>text('.ol-count'),panel=key=>click('[data-panel="'+key+'"]');
+const clear=()=>click('.clear'),go=()=>click('.go'),close=()=>click('.ol-close');
+const atom=async s=>click('.ol-quick button[aria-label$=" '+s+'"]');
+const board=async(...list)=>{if(await p.locator('.clear').isEnabled())await clear();for(const s of list)await atom(s)};
+const build=async(...list)=>{await board(...list);await go()};
+const mode=key=>click('[data-mode="'+key+'"]');
+const add=key=>click('[data-add="'+key+'"]');
+const visible=async s=>p.locator(s).first().isVisible();
+const open=async()=>{await p.goto(url,{waitUntil:'commit'});await p.waitForSelector('.ol-quick .live')};
+const shot=async s=>{if(process.env.LAB_SHOTS)await p.screenshot({path:path.join(process.env.LAB_SHOTS,s+'.png')})};
+const checkFit=async loc=>{
+ const overflow=await p.evaluate(s=>[document.querySelector(s),...document.querySelectorAll(s+' *')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1).map(el=>[el.className,el.clientWidth,el.scrollWidth]),loc);
+ assert.deepEqual(overflow,[],loc+' '+JSON.stringify(overflow));
+};
+await open();console.log('home',await p.title(),await capacity(),await energy());await shot('start');
+assert.equal(await capacity(),'1 / 6');assert.equal(await p.locator('#ol-elements .ol-el:not(.ol-fgroup)').count(),118);
+await click('.ol-fold');await shot('table');await click('.ol-fold');
+await atom('H');await go();assert((await state()).made.H2);const first=await energy();await go();assert.equal(await energy(),first);
+await build('O','O');await build('H','H','O');await shot('water');
+assert((await state()).made.H2O);await click('[data-view="3"]');await p.mouse.move(640,350);await p.mouse.down();await p.mouse.move(735,390);await p.mouse.up();await click('[data-view="2"]');
+await panel('设备');await click('[data-up="heat"]');await close();
+await mode('react');await add('H2');await add('H2');await add('O2');assert.equal(await capacity(),'6 / 6');
+await add('O2');assert.equal(await capacity(),'6 / 6');await click('[data-condition="点燃"]');await go();
+assert.equal((await state()).rx.length,1);assert((await state()).prepared.H2O);await shot('reacted');await go();
+await panel('恒星炉');await click('[data-star="N"]');assert((await state()).open.includes('N'));
+await mode('hand');await board('H','H');const dim=await p.locator('.ol-mol').boundingBox();
+const x=dim.x+dim.width/2,y=dim.y+(dim.height+18)/2;
+await p.mouse.click(x-174,y);await p.mouse.click(x+174,y);await go();
+assert((await state()).manual.includes('H2'),'manual H2');console.log('reaction + hand',await energy());
+await mode('auto');await build('N','N');await build('N','H','H','H');
+await panel('恒星炉');await click('[data-star="C"]');await build('C','O','O');await build('C','O');await build('C','H','H','H','H');
+await panel('设备');await click('[data-up="cap"]');await click('[data-up="batch"]');await close();
+await clear();await panel('批量投放');await click('[data-plus="N"]');await click('[data-plus="O"]');await click('[data-pour]');await go();assert((await state()).made.NO);
+await build('C','C','O','H','H','H','H','H','H');await click('[data-structure="C2H5OH"]');await go();await click('[data-structure="CH3OCH3"]');assert((await state()).made.CH3OCH3);await shot('isomer');
+await panel('图鉴');await click('[data-entry="H2O"]');assert((await text('.ol-details')).includes('100%'));await close();
+const old=await state();await p.reload({waitUntil:'commit'});await p.waitForSelector('.ol-quick button');assert.deepEqual(await state(),old);await panel('存档与规则');
+const dl=p.waitForEvent('download');await click('[data-export]');const file=await dl;
+await click('[data-restart]');await click('[data-confirm]');assert.equal(await energy(),0);
+await panel('存档与规则');await p.locator('#file-read').setInputFiles(await file.path());await click('[data-confirm]');assert.deepEqual(await state(),old);
+console.log('progress, offline save, backup and restore passed');
+const full={...old,open:['H','O','C','N','S','Na','P','Cl'],energy:340,levels:{...old.levels,cap:2,rate:4,batch:2}};
+await p.evaluate(s=>localStorage.setItem('origins.lab.chapter1.v1',JSON.stringify(s)),full);
+await open();await p.reload({waitUntil:'commit'});await p.waitForSelector('.ol-quick button');
+await build('P','O','O','O','O','H','H','H');assert((await state()).made.H3PO4);
+await shot('phosphate');
+// 手动连线，区分四面体的 6 条边与三角锥中心的 3 条键。
+await mode('hand');
+const scale=Math.min(138,(dim.height-202)/3.12,dim.width*.91/3.48);
+const hitAtom=i=>p.mouse.click(x+Math.cos(i*Math.PI/2)*1.26*scale,y+Math.sin(i*Math.PI/2)*1.08*scale);
+for(const [id,a,bonds] of [
+ ['P4',['P','P','P','P'],[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]],
+ ['HN3',['H','N','N','N'],[[0,1,1],[1,2,1],[2,3,3]]],
+ ['NaN3',['Na','N','N','N'],[[0,1,4],[1,2,2],[2,3,2]]],
+ ['NCl3',['N','Cl','Cl','Cl'],[[0,1],[0,2],[0,3]]]
+]){
+ await board(...a);
+ for(const [i,j,k=1] of bonds){await click('[data-bond="'+k+'"]');await hitAtom(i);await hitAtom(j)}
+ await go();assert((await state()).manual.includes(id),'hand '+id);
+ await click('[data-view="3"]');await shot(id);await click('[data-view="2"]');
+}
+assert((await state()).quests.includes('hands-5'));
+await mode('auto');await panel('图鉴');
+for(const term of ['NCl3','NCl₃','三氯化氮','三氯胺']){
+ await p.fill('#book-query',term);assert(await visible('[data-entry="NCl3"]'));
+}
+await p.fill('#book-query','N₂O₅');assert.equal(await p.locator('.collection button:visible').count(),0);
+await close();await build('P','O','O','O','O','H','H','H');
+for(const w of [1440,930,768,672,540,490,400,360,320]){
+ await p.setViewportSize({width:w,height:830});await p.waitForTimeout(60);
+ for(let i=0;i<2;i++){
+  const report=await p.evaluate(()=>{
+   const r=s=>document.querySelector(s).getBoundingClientRect();
+   const intersect=(s,t)=>{const a=r(s),b=r(t);return a.right>b.left&&b.right>a.left&&a.bottom>b.top&&b.bottom>a.top};
+   const overflow=Array.from(document.querySelectorAll('.ol-frame *')).filter(a=>a.clientWidth>1&&a.scrollWidth>a.clientWidth+1&&!a.closest('.ol-overlay')).map(a=>a.className);
+   return {overflow,overlap:intersect('.actions','.ol-cap')||intersect('.modes','.ol-switch'),scene:r('.ol-scene').height}
+  });
+  assert(!report.overflow.length&&!report.overlap,'layout '+w+' '+i+' '+JSON.stringify(report));
+  if(w===360)await shot('small'+i);
+  await click('.ol-fold');
+ }
+}
+await p.setViewportSize({width:1150,height:780});await clear();for(let i=0;i<4;i++)await click('.ol-mult');await atom('P');assert.equal(await capacity(),'5 / 16');await click('.ol-undo');assert.equal(await capacity(),'0 / 16');
+// 对全图鉴逐项点击。使用独立浏览器上下文准备好设备，断言经过真实界面后的两个发现状态。
+const content=vm.runInNewContext(['catalog','expansion','atlas','metals'].map(name=>fs.readFileSync(path.join(__dirname,'src',name+'.js'),'utf8')).join('\n')+';({items,reactions,gear,trials,metalKeys})');
+const preset={...full,energy:0,levels:Object.fromEntries(Object.entries(content.gear).map(([k,v])=>[k,v[1].length])),made:{},prepared:{},manual:[],rx:[],medals:[],settings:{expanded:false,rate:1,mode:'auto',view:2}};
+// 从只发现原料与目标的旧档开始，在接力里首次完成反应，再检查刷新与正式实验台。
+const key='origins.lab.chapter1.v1';
+const oldSave={...preset,made:{NO:1,O2:1,N2O4:1},prepared:{},rx:[]};
+delete oldSave.quests;delete oldSave.relay;
+await p.evaluate(({key,oldSave})=>localStorage.setItem(key,JSON.stringify(oldSave)),{key,oldSave});
+const reload=async()=>{await p.reload({waitUntil:'commit'});await p.waitForSelector('[data-mode][aria-pressed=true]')};
+await reload();
+const researchButton=(cmd,id)=>'[data-research="'+cmd+'"]'+(id?'[data-id="'+id+'"]':'');
+const rclick=(cmd,id)=>click(researchButton(cmd,id));
+const turn=async i=>{
+ const rx=content.reactions[i];
+ for(const id of rx.inputs)await rclick('add',id);
+ for(const c of rx.conditions)await rclick('condition',c);
+ await rclick('turn');
+};
+await panel('研究');assert(await p.locator(researchButton('enter','spark')).isDisabled());
+assert(!(await text('.stage-list')).includes('H₂O'));
+await rclick('enter','haze');await rclick('add','NO');await rclick('turn');
+assert(await visible('.run-notice.warn'));assert.equal((await state()).rx.length,0);
+await rclick('remove','NO');await turn(5);
+assert((await state()).prepared.NO2);const afterNO2=await energy();
+await close();assert.equal(await capacity(),'1 / 100');
+await panel('研究');await rclick('enter','haze');
+await rclick('undo');await turn(5);assert.equal(await energy(),afterNO2);
+await turn(6);assert.equal((await state()).relay.haze.stars,2);const afterWin=await energy();
+await rclick('restart');await turn(5);await turn(6);assert.equal((await state()).relay.haze.stars,3);assert.equal(await energy(),afterWin);
+await rclick('tab','skies');await click('[data-research="sky"][data-index="1"]');await close();
+await reload();assert.equal((await state()).settings.sky,1);assert.equal((await state()).relay.haze.stars,3);
+assert.equal(await energy(),afterWin);assert.equal(await capacity(),'1 / 100');
+console.log('Relay discovery, mistakes, undo, session inventory, best scores and background passed');
+// 从原来的第一章存档开启第二章，不预置金属或观察记录。
+const lab=(cmd,k)=>click('[data-lab="'+cmd+'"]'+(k?'[data-key="'+k+'"]':''));
+await mode('react');await panel('金属时代');await shot('welcome');
+assert.equal((await state()).observations,undefined);
+await lab('start');await shot('before');
+const started=await state();
+assert.deepEqual(started.open.slice(-2),['Fe','Cu']);assert.deepEqual(started.observations,[]);
+assert.equal(started.energy,afterWin);assert.deepEqual(started.made,oldSave.made);
+assert((await text('.shelf-title')).includes('251'));
+await lab('no');assert((await text('.lab-answer')).includes('再想一想'));
+assert.equal(await energy(),started.energy);
+await lab('retry');await lab('yes');await shot('copper');
+assert.deepEqual((await state()).observations,['Fe-Cu']);assert.equal(await energy(),started.energy+5);
+await lab('replay');await lab('retry');await lab('yes');assert.equal(await energy(),started.energy+5);
+await lab('tab','journal');assert((await text('.lab-order')).includes('1 / 10'));
+await lab('review','Cu-Fe');await lab('no');assert((await text('.lab-answer')).includes('未发生金属置换'));
+await lab('tab','cloud');await lab('yes');assert((await text('.lab-answer')).includes('红褐色'));await shot('iron');
+await lab('agent','Cl');await lab('ion','Ag');await lab('yes');assert((await text('.lab-answer')).includes('AgCl↓'));
+await lab('next');assert(!await visible('.lab-answer'));await close();
+const observed=await state();assert.deepEqual(observed.rx,started.rx);assert.deepEqual(observed.prepared,started.prepared);
+assert.deepEqual(observed.made,started.made);
+await reload();assert.deepEqual(await state(),observed);
+await panel('恒星炉');await click('[data-star="Mg"]');assert((await state()).open.includes('Mg'));
+console.log('Chapter II start, independent samples, retry, observations and unlocks passed');
+// 同为 C3H4，累积双键进自由发现，三键的丙炔进正式图鉴。
+const free=cmd=>click('[data-free="'+cmd+'"]');
+const notebook=async()=>{await panel('图鉴');await click('[data-tab="自由发现"]')};
+const demo=async()=>{
+ await notebook();await free('demo');
+ const box=await p.locator('.ol-mol').boundingBox();
+ const scale=Math.min(138,box.width*.91/3.76,(box.height-202)/.96);
+ return i=>p.mouse.click(box.x+box.width/2+(i-1)*1.4*scale,box.y+(box.height+18)/2);
+};
+const startFree=await state();
+let tap=await demo();
+await click('.add-h');assert((await text('.ol-toast')).includes('片段'));
+await tap(0);await tap(1);await tap(1);await tap(2);
+await go();assert((await text('.ol-toast')).includes('4 个价键空位'));await shot('skeleton');
+await click('.add-h');assert.equal(await capacity(),'7 / 100');
+await click('.ol-undo');assert.equal(await capacity(),'3 / 100');
+await click('.add-h');await go();assert((await text('.free-art')).includes('未经验证'));
+assert((await text('.free-art')).includes('C₃H₄'));assert((await text('.free-art')).includes('碳碳双键 ×2'));
+const sampleSave=await state();assert.equal(sampleSave.free.length,1);assert.equal(sampleSave.energy,startFree.energy);
+for(const key of ['made','prepared','rx','manual','medals','quests'])assert.deepEqual(sampleSave[key],startFree[key]);
+await shot('free');await free('close');await go();
+assert((await text('.free-art')).includes('已记录相同'));assert.equal((await state()).free.length,1);await close();
+await reload();await mode('react');assert.equal(await p.locator('[data-add="C3H4"]').count(),0);
+await notebook();await free('detail');await free('load');assert.equal(await capacity(),'7 / 100');
+assert.equal(await text('.add-h'),'去氢');await click('.add-h');assert.equal(await capacity(),'3 / 100');
+assert.equal(await text('.add-h'),'补氢');await click('.add-h');assert.equal(await capacity(),'7 / 100');
+await click('[data-view="3"]');await go();await close();assert.equal((await state()).free.length,1);
+await click('[data-view="2"]');
+for(const width of [540,401,360,320]){
+ await p.setViewportSize({width,height:740});await checkFit('.bonds');await checkFit('.ol-scene');
+ await notebook();await checkFit('.ol-panel');await free('detail');await checkFit('.ol-panel');
+ if(width===360)await shot('free-mobile');
+ await close();
+}
+await p.setViewportSize({width:1150,height:780});
+await panel('存档与规则');const backup=p.waitForEvent('download');await click('[data-export]');const archive=await backup;await close();
+await notebook();await free('detail');await free('ask');await free('delete');
+assert.equal((await state()).free.length,0);await close();
+await panel('存档与规则');await p.locator('#file-read').setInputFiles(await archive.path());await click('[data-confirm]');
+assert.deepEqual((await state()).free,sampleSave.free);
+await notebook();await free('detail');await free('load');await click('.add-h');
+await click('[data-bond="3"]');await tap(0);await tap(1);await click('[data-bond="1"]');await tap(1);await tap(2);
+await click('.add-h');await go();const propyne=await state();
+assert(propyne.made.C3H4);assert(propyne.manual.includes('C3H4'));assert.equal(propyne.free.length,1);
+console.log('Free structures, hydrogen placement, undo, recall, independent save, backup and classic isomer priority passed');
+await p.evaluate(s=>localStorage.setItem('origins.lab.chapter1.v1',JSON.stringify(s)),{...preset,open:[...preset.open,...content.metalKeys],observations:[]});
+await p.reload({waitUntil:'commit'});await p.waitForSelector('.ol-quick button');
+const allResult=await p.evaluate(({items,reactions})=>{
+ const q=s=>document.querySelector(s),save=()=>JSON.parse(localStorage.getItem('origins.lab.chapter1.v1'));
+ const hit=s=>{const el=q(s);if(!el||el.disabled)throw Error(s);el.click()};
+ for(const m of items){
+  hit('.clear');
+  for(const a of m.a)hit('.ol-quick button[aria-label$=" '+a+'"]');
+  hit('.go');if(!q('.ol-overlay').hidden)hit('[data-structure="'+m.id+'"]');
+  if(!save().made[m.id])throw Error('Missing '+m.id);
+  hit('[data-view="3"]');hit('[data-view="2"]');
+ }
+ hit('[data-mode="react"]');
+ for(const [i,r] of reactions.entries()){
+  for(const id of r.inputs)hit('[data-add="'+id+'"]');
+  for(const name of r.conditions)hit('[data-condition="'+name+'"]');
+  hit('.go');if(!save().rx.includes(i))throw Error('Missing reaction '+i);hit('.go');
+ }
+ hit('[data-panel="图鉴"]');
+ return [document.querySelectorAll('.collection .gold').length,save().rx.length,save().medals.includes(12)];
+},{items:content.items,reactions:content.reactions});
+assert.deepEqual(allResult,[content.items.length,content.reactions.length,true]);console.log('Browser completion',allResult);
+for(const id of ['P4','S8','HNO2','N2O3','N2O5','HClO2','HClO3','HClO4','NCl3','(NH4)2SO4','HN3','NaN3','(CH2)6','Fe','Ag2O','Fe(OH)3','CuSO4','Al(NO3)3']){
+ const m=content.items.find(t=>t.id===id);
+ await p.fill('#book-query',id);
+ const card='[data-entry="'+id+'"]';
+ assert(await visible(card));await click(card);
+ assert((await text('#ol-name')).includes(m.name),id);
+ assert((await text('.ol-details')).includes('100%'),id);
+ await click('[data-back]');
+}
+console.log('manual P4 / NCl3 / HN3 / NaN3, discovery filters and gold entries passed');
+await p.selectOption('#book-filter','第二章');await p.fill('#book-query','');
+assert.equal(await p.locator('.collection button:visible').count(),51);
+await p.selectOption('#book-filter','第一章');assert.equal(await p.locator('.collection button:visible').count(),200);
+await click('[data-tab="反应"]');await click('[data-replay="107"]');await go();await click('[data-watch="Fe-Cu"]');
+assert((await text('.lab-answer')).includes('实验回放'));assert.deepEqual((await state()).observations,[]);
+assert(!(await state()).medals.includes(23));
+const beforeTrials=await energy();
+await p.evaluate(trials=>{
+ const hit=(cmd,k)=>document.querySelector('[data-lab="'+cmd+'"]'+(k?'[data-key="'+k+'"]':'')).click();
+ for(const t of trials){
+  hit('tab','journal');hit('review',t.id);hit(t.positive?'yes':'no');
+  if(!document.querySelector('.lab-answer').textContent.includes(t.eq))throw Error(t.id);
+ }
+},content.trials);
+const completed=await state();assert.equal(completed.observations.length,39);
+assert([12,20,21,23].every(i=>completed.medals.includes(i)));assert.equal(completed.energy,beforeTrials+39*5+20+20+60);
+await lab('tab','journal');assert.equal(await p.locator('.lab-ranks b').count(),5);await shot('journal');
+await close();
+await mode('auto');await reload();assert.deepEqual((await state()).observations,completed.observations);
+// 本轮全部由自动合成完成。手动结构委托只应在上一轮达成。
+assert.equal((await state()).quests.length,11);assert(!(await state()).quests.includes('hands-5'));
+await panel('研究');await rclick('tab','goals');assert.equal(await p.locator('.research-card').count(),12);
+assert.equal(await p.locator('.research-card.done').count(),11);
+await rclick('tab','relay');await shot('relay');
+await rclick('enter','cross');
+await rclick('add','Na2O2');await rclick('add','Na2O2');await shot('relay-game');
+await close();
+for(const w of [1440,1280,1101,901,768,671,541,481,400,360,320]){
+ await p.setViewportSize({width:w,height:760});
+ await checkFit('.ol-header');await checkFit('.ol-drawer');await checkFit('.status');
+ if(w===1280)await shot('metals');
+ await panel('金属时代');await lab('tab','swap');await checkFit('.ol-panel');
+ await lab('yes');await checkFit('.ol-panel');
+ if(w===360)await shot('copper-mobile');
+ await lab('tab','journal');await checkFit('.ol-panel');await close();
+}
+await panel('研究');await rclick('enter','cross');
+for(const w of [1440,770,741,671,480,360,320]){
+ await p.setViewportSize({width:w,height:720});await checkFit('.ol-panel');await checkFit('.ol-header');
+ if(w===360)await shot('relay-small');
+}
+await rclick('clear');await rclick('tab','relay');await checkFit('.ol-panel');await rclick('tab','skies');await checkFit('.ol-panel');
+await rclick('tab','relay');await rclick('enter','spark');await turn(0);assert.equal((await state()).relay.spark.stars,3);await checkFit('.ol-panel');
+await p.setViewportSize({width:1280,height:800});
+const routes={haze:[5,6],rain:[12,35],orbit:[2,0],soda:[17,20,20],cloud:[4,38,38],balance:[68,68,69],aroma:[14,71],bridge:[17,54,54,92],twins:[5,29,46,47],carbon:[79,18,19,71,71],cross:[40,5,68,29,46,47],reuse:[14,71,35],patina:[107,112],lime:[144,18]};
+const relayEnergy=await energy();
+await p.evaluate(({routes,reactions})=>{
+ function hit(cmd,id){
+  const button=document.querySelector('[data-research="'+cmd+'"]'+(id?'[data-id="'+id+'"]':''));
+  if(!button||button.disabled)throw Error('missing '+cmd+' '+id);
+  button.click();
+ }
+ for(const [stage,plan] of Object.entries(routes)){
+  hit('tab','relay');hit('enter',stage);
+  for(const i of plan){
+   const r=reactions[i];
+   for(const id of r.inputs)hit('add',id);
+   for(const c of r.conditions)hit('condition',c);
+   hit('turn');
+  }
+  if(!document.querySelector('.relay-finish'))throw Error('incomplete '+stage);
+ }
+},{routes,reactions:content.reactions});
+const runSave=await state();
+assert.equal(Object.keys(runSave.relay).length,15);assert(Object.values(runSave.relay).every(r=>r.stars===3));assert.equal(runSave.energy,relayEnergy);
+await shot('win');await rclick('tab','skies');await click('[data-research="sky"][data-index="3"]');await close();await reload();
+assert.equal((await state()).settings.sky,3);
+await panel('研究');await rclick('enter','cross');await rclick('add','Na2O2');await close();
+await panel('存档与规则');await click('[data-restart]');await click('[data-confirm]');await panel('研究');
+assert(await p.locator(researchButton('enter','cross')).isDisabled());assert.deepEqual((await state()).relay,{});
+console.log('All 15 relay stages, 45 stars, missions, sky unlocks, small viewports and reset passed');
+// 实际动画在非减弱动态效果下仍须落在正确的最终状态。
+await close();await p.emulateMedia({reducedMotion:'no-preference'});await panel('金属时代');await lab('start');
+assert(await visible('.vessel .raised'));await lab('yes');
+assert.equal(await p.locator('.vessel .plate').count(),115);
+await lab('tab','cloud');await lab('yes');
+assert.equal(await p.locator('.vessel .settle').count(),178);
+await p.locator('.vessel').evaluate(async el=>{
+ const animations=el.getAnimations({subtree:true});
+ if(animations.length<178)throw Error('missing animations');
+ await Promise.all(animations.map(a=>a.finished));
+});
+assert.equal(await p.locator('.fade-liquid').evaluate(el=>getComputedStyle(el).opacity),'0');
+assert((await text('.lab-answer')).includes('Fe(OH)₃↓'));
+console.log('Observation animations passed');
+assert.equal(err.length,0);console.log('UI smoke tests passed');
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,52 @@
+<div class="ol-frame">
+ <div class="ol-header">
+  <svg class="ol-logo" viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="21" cy="21" rx="19" ry="7" transform="rotate(-32 21 21)"/><ellipse cx="21" cy="21" rx="19" ry="7" transform="rotate(28 21 21)"/><ellipse cx="21" cy="21" rx="19" ry="7" transform="rotate(88 21 21)"/></g><circle cx="21" cy="21" r="3.4" fill="currentColor"/><circle cx="36.8" cy="11" r="2.8" fill="#fff"/></svg>
+  <div><div class="ol-title">元素起源</div><div class="ol-en">ORIGINS</div></div>
+  <button class="metal-door" data-panel="金属时代" title="第二章 · 金属时代" aria-label="第二章 金属时代"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg><span>金属时代</span></button>
+  <button type="button" class="core" data-panel="恒星炉" aria-label="恒星炉"><i></i>恒星炉</button>
+  <div class="ol-energy" aria-label="能量点"><svg width="17" height="21" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true"><path d="M10 1 1.4 12.4a.8.8 0 0 0 .7 1.3h5.2l-1.4 6.6c-.2.9.9 1.3 1.4.6l9.3-12.1a.8.8 0 0 0-.6-1.3h-5.7l1.2-5.9c.2-.8-.9-1.3-1.5-.6Z"/></svg><span>0</span></div>
+  <div class="ol-nav">
+   <button type="button" data-panel="图鉴" aria-label="图鉴"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg><span>图鉴</span></button>
+   <button type="button" data-panel="设备" aria-label="设备"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M9 3v7l-6 9q-1 2 2 2h14q3 0 2-2l-6-9V3M7 14h10"/></svg><span>设备</span></button>
+   <button type="button" data-panel="成就" aria-label="成就"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5q0 7-6 7T6 8V3ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-5 1h10"/></svg><span>成就</span></button>
+   <button type="button" data-panel="研究" aria-label="研究委托"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>研究</span></button>
+  </div>
+ </div>
+ <div class="ol-scene">
+  <canvas class="ol-sky" aria-hidden="true"></canvas>
+  <canvas class="ol-mol" role="img" aria-label="实验台"></canvas>
+  <div class="reactor" hidden></div>
+  <div class="ol-topline">
+   <div class="modes" role="group" aria-label="实验模式"><button data-mode="auto">自动合成</button><button data-mode="hand">手动构建</button><button data-mode="react">化学反应</button></div>
+   <div class="ol-switch" role="group" aria-label="模型视角"><button type="button" data-view="2" aria-pressed="true">2D</button><button type="button" data-view="3" aria-pressed="false">3D</button></div>
+  </div>
+  <div class="ol-footline">
+   <div class="readout"><div class="ol-formula">H</div><div class="ol-caption">氢</div></div>
+   <div class="actions"><button class="clear">清空</button><button class="go">合成</button></div>
+   <div class="ol-cap"><div class="ol-reading"><div class="ol-meter-title">原子容量<span class="ol-count" aria-live="polite">8 / 16</span></div><div class="ol-meter" aria-hidden="true"></div></div>
+   <button type="button" class="ol-undo" aria-label="撤回上一次投放" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-6 6 6 6m-6-6h12a7 7 0 0 1 7 7v3"/></svg></button></div>
+  </div>
+  <div class="bonds" hidden></div>
+  <div class="ol-toast" role="status" hidden></div>
+ </div>
+ <div class="ol-drawer">
+  <div class="ol-row">
+   <div class="ol-heading">元素周期表 <span>8 / 118</span></div>
+   <button class="ol-control ol-mult" type="button" aria-label="原子投放倍率，当前 1 倍">×1</button>
+   <button class="ol-control batch" aria-label="批量投放" data-panel="批量投放">批量</button>
+   <div class="ol-quick" aria-label="已解锁的元素"></div>
+   <button type="button" class="ol-control ol-fold" aria-expanded="false" aria-controls="ol-elements">
+    <svg class="ol-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="2"/><path d="M7 2v16m6-16v16M2 7h16M2 13h16"/></svg>
+    <span>展开周期表</span><svg class="ol-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg>
+   </button>
+  </div>
+  <div class="ol-grid" id="ol-elements" aria-label="元素周期表" hidden></div>
+ </div>
+ <div class="status"><button data-panel="图鉴" id="progress"></button><span id="saved"></span><button data-panel="存档与规则">存档与规则</button></div>
+ <div class="ol-overlay" hidden>
+  <section class="ol-panel" role="dialog" aria-modal="true" aria-labelledby="ol-name">
+   <div class="ol-panel-head"><span id="ol-name"></span><button type="button" aria-label="关闭" class="ol-close"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button></div>
+   <div class="ol-details"></div>
+  </section>
+ </div>
+</div>

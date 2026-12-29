@@ -1,0 +1,27 @@
+#origins-lab .bonds .add-h{color:#94f2e9;background:#123742}
+#origins-lab .free-guide,#origins-lab .free-art{border:1px solid #2c465f;border-radius:14px;padding:16px;margin-top:14px;background:radial-gradient(ellipse at 45% 48%,#17475c75,transparent 70%),radial-gradient(circle,#21374e 1px,transparent 1px) 0 0/20px 20px,#081629}
+#origins-lab .free-guide b{color:var(--ice);font-size:16px}
+#origins-lab .free-guide p{line-height:1.85;color:#c4d8ec;font-size:13px}
+#origins-lab [data-free=demo],#origins-lab [data-free=load],#origins-lab [data-free=close]{background:#1a464c;border-color:#328488;color:#aafff6}
+#origins-lab [data-free=delete]{background:#502c34;border-color:#9b505d;color:#ffe2dd}
+#origins-lab .free-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#origins-lab .free-list button{min-width:0;border-radius:12px;background:#0b182b;border:1px solid #25425d;padding:10px;flex-direction:column;white-space:normal;overflow-wrap:anywhere}
+#origins-lab .free-list button:hover{border-color:#4bafab;background:#142e42}
+#origins-lab .free-list canvas{width:100%;height:auto}
+#origins-lab .free-list b{color:#abfff7;font-size:18px;max-width:100%}
+#origins-lab .free-list small{color:var(--alt);font-size:12px}
+#origins-lab .free-art>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ice);font-size:13px}
+#origins-lab .free-art em{font-style:normal;color:#ffcd93;background:#382b24;padding:4px 8px;border-radius:5px;white-space:nowrap;font-size:12px}
+#origins-lab .free-art .sketch{margin:4px auto 0}
+#origins-lab .free-art strong{display:block;text-align:center;font:600 24px "Segoe UI",sans-serif;overflow-wrap:anywhere}
+#origins-lab .free-tags{margin-top:10px;display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+#origins-lab .free-tags span{font-size:12px;padding:4px 9px;color:#aaf2eb;background:#153b48;border-radius:6px}
+@container origins (max-width:455px){
+ #origins-lab .bonds button{font-size:11px;padding:0 5px}
+ #origins-lab .book-tabs{gap:5px}
+ #origins-lab .book-tabs button{padding:6px}
+ #origins-lab .free-art{padding:10px}
+}
+@container origins (max-width:350px){
+ #origins-lab .bonds button{padding:0 4px}
+}

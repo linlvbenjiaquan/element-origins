@@ -1,0 +1,141 @@
+#origins-lab{container:origins / inline-size;isolation:isolate;background:#070f1e;color:#ecf5ff;color-scheme:dark;font:14px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.01em;--ice:#83ebe7;--line:#22334a;--p:#ff00ff;border-radius:15px;overflow:hidden}
+#origins-lab *{box-sizing:border-box}
+#origins-lab [hidden]{display:none!important}
+#origins-lab button{appearance:none;color:inherit;font:inherit;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+#origins-lab button:disabled{opacity:.45;cursor:default}
+#origins-lab button:focus-visible{outline:2px solid var(--ice);outline-offset:-2px}
+#origins-lab svg{display:block;flex:none}
+#origins-lab .ol-frame{position:relative;display:flex;flex-direction:column;height:clamp(642px,71cqw,732px)}
+#origins-lab .ol-header,#origins-lab .ol-row,#origins-lab .ol-nav,#origins-lab .ol-energy,#origins-lab .ol-mode,#origins-lab .ol-heading,#origins-lab .ol-cap,#origins-lab .ol-item,#origins-lab .ol-quick{display:flex;align-items:center}
+#origins-lab .ol-header{height:66px;flex:none;padding:0 2.6%;border-bottom:1px solid #233547;background:#0b1525;gap:11px}
+#origins-lab .ol-logo{width:36px;color:var(--ice)}
+#origins-lab .ol-title{font-weight:650;font-size:18px;letter-spacing:.13em;line-height:1.1}
+#origins-lab .ol-en{font:500 9px/1.1 "Segoe UI",sans-serif;letter-spacing:.54em;margin-top:5px;color:#87a4bc}
+#origins-lab .ol-energy{margin-left:auto;color:#ffda93;gap:6px;font:600 16px/1.2 "Consolas",monospace;letter-spacing:.03em}
+#origins-lab .ol-energy svg{color:#ffbc4a;filter:drop-shadow(0 0 6px #ffad3f80)}
+#origins-lab .ol-nav{margin-left:10px;gap:4px;padding-left:16px;border-left:1px solid #283749}
+#origins-lab .ol-nav button,#origins-lab .ol-close{height:36px;color:#c6d7e7;font-weight:500;font-size:13px;padding:0 10px;border-radius:8px}
+#origins-lab .ol-nav button:hover,#origins-lab .ol-close:hover,#origins-lab .ol-control:hover,#origins-lab .ol-undo:hover:not([disabled]){background:#1a3045;color:var(--ice)}
+#origins-lab .ol-scene{min-height:0;position:relative;flex:1;overflow:hidden;background:#060d1d}
+#origins-lab .ol-sky,#origins-lab .ol-mol{position:absolute;width:100%;height:100%;top:0;left:0;display:block}
+#origins-lab .ol-mol[data-d="3"]{touch-action:none;cursor:grab}
+#origins-lab .ol-mol[data-d="3"]:active{cursor:grabbing}
+#origins-lab .ol-topline,#origins-lab .ol-footline{position:absolute;left:3%;right:3%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#origins-lab .ol-topline{top:18px}
+#origins-lab .ol-footline{bottom:22px;align-items:end}
+#origins-lab .ol-mode{gap:8px;font-size:13px;color:#b6cddd;letter-spacing:.08em;font-weight:500}
+#origins-lab .ol-mode svg{color:var(--ice)}
+#origins-lab .ol-switch{display:flex;gap:2px;background:#0b1729;border:1px solid #2a4058;border-radius:9px;padding:3px;pointer-events:auto}
+#origins-lab .ol-switch button{font:600 13px/1.2 Consolas,monospace;letter-spacing:.03em;width:44px;height:28px;border-radius:6px;color:#9ab1c9}
+#origins-lab .ol-switch button[aria-pressed=true]{color:#acfff5;background:#1b414b}
+#origins-lab .ol-switch button:hover{color:#e0fffa}
+#origins-lab .ol-formula{font-size:clamp(24px,3.3cqw,36px);font-weight:550;line-height:1.1;letter-spacing:.035em}
+#origins-lab .ol-caption{font-size:12px;color:#adc4d9;letter-spacing:.13em;margin-top:7px}
+#origins-lab .ol-cap{gap:15px}
+#origins-lab .ol-reading{min-width:112px}
+#origins-lab .ol-meter-title{display:flex;align-items:center;justify-content:space-between;color:#adc4d9;gap:14px;font-size:12px}
+#origins-lab .ol-count{font:500 13px/1.3 Consolas,monospace;color:#e1f9ff}
+#origins-lab .ol-meter{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin-top:8px}
+#origins-lab .ol-meter b{border-radius:1px;background:#2a4055;height:7px}
+#origins-lab .ol-meter b.on{background:var(--ice)}
+#origins-lab .ol-undo{pointer-events:auto;width:36px;height:36px;border:1px solid #37526d;border-radius:9px;background:#0c1b2d;color:#bdd2e3}
+#origins-lab .ol-toast{position:absolute;left:50%;top:15px;transform:translateX(-50%);background:#23354d;color:#ffdfab;font-size:12px;padding:7px 12px;border-radius:7px;white-space:nowrap;pointer-events:none}
+#origins-lab .ol-drawer{flex:none;background:linear-gradient(140deg,#101f33,#0a1424 80%);border-top:1px solid #2a415a;padding:15px 2.6% 17px}
+#origins-lab .ol-row{gap:clamp(9px,1.65cqw,18px);justify-content:space-between}
+#origins-lab .ol-heading{display:none;gap:10px;color:#e7f1ff;font-size:14px;font-weight:550;letter-spacing:.08em;flex:1}
+#origins-lab .ol-heading span{font:12px/1.1 Consolas,monospace;color:#9cb3ca;letter-spacing:.02em}
+#origins-lab .ol-quick{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));flex:1;gap:clamp(4px,.7cqw,8px)}
+#origins-lab .ol-el{position:relative;display:flex;align-items:center;justify-content:center;gap:1px;background:#142438;border-radius:5px;line-height:1;font-family:"Segoe UI",Arial,sans-serif;font-weight:500;min-width:0}
+#origins-lab .ol-el.live{background:color-mix(in srgb,var(--t) 9%,#101d30);border:1px solid color-mix(in srgb,var(--t) 39%,#1d2e43);color:var(--t)}
+#origins-lab .ol-quick .ol-el{height:55px;border-radius:9px;font-size:21px;font-weight:600;flex-direction:column;gap:2px;line-height:1.1}
+#origins-lab .ol-el small{font:400 11px/1.2 "Microsoft YaHei",sans-serif;color:#b9cde0}
+#origins-lab .ol-el i{position:absolute;top:5px;left:6px;color:#a2b6cc;font:10px/1 Consolas,monospace;font-style:normal}
+#origins-lab .ol-el.live:hover{background:color-mix(in srgb,var(--t) 21%,#101d30);border-color:var(--t)}
+#origins-lab .ol-el.live:active{transform:translateY(1px)}
+#origins-lab .ol-control{font-size:13px;font-weight:500;height:44px;padding:0 14px;gap:8px;color:#d9eafa;background:#142339;border:1px solid #31465e;border-radius:9px}
+#origins-lab .ol-mult{min-width:54px;letter-spacing:.025em;font:600 16px/1.1 Consolas,monospace;color:var(--ice);padding:0 10px}
+#origins-lab .ol-fold[aria-expanded=true] .ol-arrow{transform:rotate(180deg)}
+#origins-lab .ol-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,1fr) 5px repeat(2,1fr);gap:3px;height:clamp(238px,27.5cqw,285px);margin-top:12px}
+#origins-lab .ol-grid .ol-el{grid-row:var(--r);grid-column:var(--c);font:500 clamp(11px,1.48cqw,15px)/1 "Segoe UI",sans-serif}
+#origins-lab .ol-grid .off{color:#91a4bb;background:#19283c}
+#origins-lab .ol-grid .live{font-weight:650}
+#origins-lab .ol-grid .ol-fgroup{font-size:10px;color:#8297b1;background:transparent}
+#origins-lab .ol-gkey{grid-row:1 / 4;grid-column:3 / 13;display:flex;justify-content:center;align-items:center;gap:20px;font-size:12px;color:#a7bdd3}
+#origins-lab .ol-gkey span{display:inline-flex;align-items:center;gap:6px}
+#origins-lab .ol-gkey i{width:9px;height:9px;background:var(--ice);border-radius:3px}
+#origins-lab .ol-gkey span+span i{background:#486078}
+#origins-lab .ol-open .ol-quick{display:none}
+#origins-lab .ol-open .ol-heading{display:flex}
+#origins-lab .ol-open .ol-drawer{padding-top:10px;padding-bottom:12px}
+#origins-lab .ol-open .ol-control{height:36px}
+#origins-lab .ol-open .ol-footline{bottom:14px}
+#origins-lab .ol-open .ol-topline{top:12px}
+#origins-lab .ol-overlay{position:absolute;inset:0;background:#010917b0;display:grid;place-items:center;padding:14px;z-index:3;backdrop-filter:blur(5px)}
+#origins-lab .ol-panel{background:#0f1c2e;border:1px solid #36516c;border-radius:17px;padding:20px 22px 12px;width:min(100%,390px);box-shadow:0 22px 70px #0008}
+#origins-lab .ol-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #2a4159;padding-bottom:13px;font-size:17px;font-weight:550}
+#origins-lab .ol-close{width:36px}
+#origins-lab .ol-item{padding:16px 0;justify-content:space-between;gap:10px;font-size:14px}
+#origins-lab .ol-item+.ol-item{border-top:1px solid #20344a}
+#origins-lab .ol-item span{color:#b6c9dd;font-size:13px}
+#origins-lab .ol-item .ol-lit{color:var(--ice)}
+#origins-lab .ol-item strong{font-size:22px;font-weight:500}
+@container origins (max-width:760px){
+ #origins-lab .ol-el i{display:none}
+ #origins-lab .ol-control{padding:0 10px}
+ #origins-lab .ol-nav{padding-left:8px;margin-left:4px;gap:0}
+ #origins-lab .ol-quick .ol-el{font-size:18px;height:51px}
+ #origins-lab .ol-grid .ol-fgroup{font-size:0}
+ #origins-lab .ol-grid .ol-fgroup:before{content:"••";font-size:10px}
+ #origins-lab .ol-quick{gap:4px}
+ #origins-lab .ol-nav button{padding:0 8px}
+}
+@container origins (max-width:590px){
+ #origins-lab .ol-header{height:58px;gap:7px}
+ #origins-lab .ol-logo{width:29px}
+ #origins-lab .ol-title{font-size:15px}
+ #origins-lab .ol-en{font-size:8px;letter-spacing:.46em}
+ #origins-lab .ol-nav button{padding:0;width:36px}
+ #origins-lab .ol-nav span,#origins-lab .ol-fold .ol-icon{display:none}
+ #origins-lab .ol-energy{font-size:14px;gap:4px}
+ #origins-lab .ol-cap{gap:8px}
+ #origins-lab .ol-reading{min-width:98px}
+ #origins-lab .ol-caption{margin-top:4px;font-size:11px}
+ #origins-lab .ol-open .ol-formula{font-size:20px}
+ #origins-lab .ol-quick .ol-el{height:44px;font-size:16px}
+ #origins-lab .ol-quick .ol-el small{display:none}
+ #origins-lab .ol-heading{font-size:13px;gap:6px;letter-spacing:0}
+ #origins-lab .ol-heading span{font-size:11px}
+ #origins-lab .ol-grid{gap:2px}
+ #origins-lab .ol-grid .ol-el{font-size:11px}
+ #origins-lab .ol-fold{font-size:12px;gap:4px}
+ #origins-lab .ol-mult{min-width:46px}
+ #origins-lab .ol-toast{top:58px}
+}
+@container origins (max-width:480px){
+ #origins-lab .ol-frame{height:668px}
+ #origins-lab .ol-header{gap:5px}
+ #origins-lab .ol-nav{margin-left:2px;padding-left:3px}
+ #origins-lab .ol-drawer{padding:10px 3% 12px}
+ #origins-lab .ol-row{flex-wrap:wrap;gap:8px}
+ #origins-lab .ol-quick{order:2;flex-basis:100%;grid-template-columns:repeat(4,1fr);gap:5px}
+ #origins-lab .ol-quick .ol-el{flex-direction:row;gap:7px;border-radius:7px}
+ #origins-lab .ol-quick .ol-el small{display:inline}
+ #origins-lab .ol-heading{display:flex}
+ #origins-lab .ol-grid{grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(14,1fr);height:298px}
+ #origins-lab .ol-grid .ol-el{grid-column:auto;grid-row:auto}
+ #origins-lab .ol-grid .ol-fgroup,#origins-lab .ol-gkey{display:none}
+ #origins-lab .ol-grid .ol-el:nth-child(9n+1){grid-column:1}
+ #origins-lab .ol-control{height:36px}
+ #origins-lab .ol-quick .ol-el{height:38px}
+ #origins-lab .ol-mode{font-size:12px;gap:5px}
+ #origins-lab .ol-switch button{width:39px}
+}
+@container origins (max-width:350px){
+ #origins-lab .ol-logo{width:24px}
+ #origins-lab .ol-nav button{width:32px}
+ #origins-lab .ol-heading span{display:none}
+ #origins-lab .ol-heading{font-size:12px}
+ #origins-lab .ol-title{letter-spacing:.04em}
+ #origins-lab .ol-en{letter-spacing:.35em}
+}
+@media(prefers-reduced-motion:reduce){#origins-lab button{transition:none}}

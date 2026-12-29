@@ -1,0 +1,14 @@
+# 开发交接含本机路径，存档与浏览器测试截图只在本地使用。
+/开发进度.md
+/记忆.md
+*.json
+*.log
+*.png
+/node_modules/
+/test-results/
+/playwright-report/
+/.env*
+/.vscode/
+/.idea/
+Thumbs.db
+.DS_Store

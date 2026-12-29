@@ -1,0 +1,2828 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#091423"><title>元素起源 · 金属时代</title>
+<style>
+#origins-lab{container:origins / inline-size;isolation:isolate;background:#070f1e;color:#ecf5ff;color-scheme:dark;font:14px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.01em;--ice:#83ebe7;--line:#22334a;--p:#ff00ff;border-radius:15px;overflow:hidden}
+#origins-lab *{box-sizing:border-box}
+#origins-lab [hidden]{display:none!important}
+#origins-lab button{appearance:none;color:inherit;font:inherit;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+#origins-lab button:disabled{opacity:.45;cursor:default}
+#origins-lab button:focus-visible{outline:2px solid var(--ice);outline-offset:-2px}
+#origins-lab svg{display:block;flex:none}
+#origins-lab .ol-frame{position:relative;display:flex;flex-direction:column;height:clamp(642px,71cqw,732px)}
+#origins-lab .ol-header,#origins-lab .ol-row,#origins-lab .ol-nav,#origins-lab .ol-energy,#origins-lab .ol-mode,#origins-lab .ol-heading,#origins-lab .ol-cap,#origins-lab .ol-item,#origins-lab .ol-quick{display:flex;align-items:center}
+#origins-lab .ol-header{height:66px;flex:none;padding:0 2.6%;border-bottom:1px solid #233547;background:#0b1525;gap:11px}
+#origins-lab .ol-logo{width:36px;color:var(--ice)}
+#origins-lab .ol-title{font-weight:650;font-size:18px;letter-spacing:.13em;line-height:1.1}
+#origins-lab .ol-en{font:500 9px/1.1 "Segoe UI",sans-serif;letter-spacing:.54em;margin-top:5px;color:#87a4bc}
+#origins-lab .ol-energy{margin-left:auto;color:#ffda93;gap:6px;font:600 16px/1.2 "Consolas",monospace;letter-spacing:.03em}
+#origins-lab .ol-energy svg{color:#ffbc4a;filter:drop-shadow(0 0 6px #ffad3f80)}
+#origins-lab .ol-nav{margin-left:10px;gap:4px;padding-left:16px;border-left:1px solid #283749}
+#origins-lab .ol-nav button,#origins-lab .ol-close{height:36px;color:#c6d7e7;font-weight:500;font-size:13px;padding:0 10px;border-radius:8px}
+#origins-lab .ol-nav button:hover,#origins-lab .ol-close:hover,#origins-lab .ol-control:hover,#origins-lab .ol-undo:hover:not([disabled]){background:#1a3045;color:var(--ice)}
+#origins-lab .ol-scene{min-height:0;position:relative;flex:1;overflow:hidden;background:#060d1d}
+#origins-lab .ol-sky,#origins-lab .ol-mol{position:absolute;width:100%;height:100%;top:0;left:0;display:block}
+#origins-lab .ol-mol[data-d="3"]{touch-action:none;cursor:grab}
+#origins-lab .ol-mol[data-d="3"]:active{cursor:grabbing}
+#origins-lab .ol-topline,#origins-lab .ol-footline{position:absolute;left:3%;right:3%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#origins-lab .ol-topline{top:18px}
+#origins-lab .ol-footline{bottom:22px;align-items:end}
+#origins-lab .ol-mode{gap:8px;font-size:13px;color:#b6cddd;letter-spacing:.08em;font-weight:500}
+#origins-lab .ol-mode svg{color:var(--ice)}
+#origins-lab .ol-switch{display:flex;gap:2px;background:#0b1729;border:1px solid #2a4058;border-radius:9px;padding:3px;pointer-events:auto}
+#origins-lab .ol-switch button{font:600 13px/1.2 Consolas,monospace;letter-spacing:.03em;width:44px;height:28px;border-radius:6px;color:#9ab1c9}
+#origins-lab .ol-switch button[aria-pressed=true]{color:#acfff5;background:#1b414b}
+#origins-lab .ol-switch button:hover{color:#e0fffa}
+#origins-lab .ol-formula{font-size:clamp(24px,3.3cqw,36px);font-weight:550;line-height:1.1;letter-spacing:.035em}
+#origins-lab .ol-caption{font-size:12px;color:#adc4d9;letter-spacing:.13em;margin-top:7px}
+#origins-lab .ol-cap{gap:15px}
+#origins-lab .ol-reading{min-width:112px}
+#origins-lab .ol-meter-title{display:flex;align-items:center;justify-content:space-between;color:#adc4d9;gap:14px;font-size:12px}
+#origins-lab .ol-count{font:500 13px/1.3 Consolas,monospace;color:#e1f9ff}
+#origins-lab .ol-meter{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;margin-top:8px}
+#origins-lab .ol-meter b{border-radius:1px;background:#2a4055;height:7px}
+#origins-lab .ol-meter b.on{background:var(--ice)}
+#origins-lab .ol-undo{pointer-events:auto;width:36px;height:36px;border:1px solid #37526d;border-radius:9px;background:#0c1b2d;color:#bdd2e3}
+#origins-lab .ol-toast{position:absolute;left:50%;top:15px;transform:translateX(-50%);background:#23354d;color:#ffdfab;font-size:12px;padding:7px 12px;border-radius:7px;white-space:nowrap;pointer-events:none}
+#origins-lab .ol-drawer{flex:none;background:linear-gradient(140deg,#101f33,#0a1424 80%);border-top:1px solid #2a415a;padding:15px 2.6% 17px}
+#origins-lab .ol-row{gap:clamp(9px,1.65cqw,18px);justify-content:space-between}
+#origins-lab .ol-heading{display:none;gap:10px;color:#e7f1ff;font-size:14px;font-weight:550;letter-spacing:.08em;flex:1}
+#origins-lab .ol-heading span{font:12px/1.1 Consolas,monospace;color:#9cb3ca;letter-spacing:.02em}
+#origins-lab .ol-quick{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));flex:1;gap:clamp(4px,.7cqw,8px)}
+#origins-lab .ol-el{position:relative;display:flex;align-items:center;justify-content:center;gap:1px;background:#142438;border-radius:5px;line-height:1;font-family:"Segoe UI",Arial,sans-serif;font-weight:500;min-width:0}
+#origins-lab .ol-el.live{background:color-mix(in srgb,var(--t) 9%,#101d30);border:1px solid color-mix(in srgb,var(--t) 39%,#1d2e43);color:var(--t)}
+#origins-lab .ol-quick .ol-el{height:55px;border-radius:9px;font-size:21px;font-weight:600;flex-direction:column;gap:2px;line-height:1.1}
+#origins-lab .ol-el small{font:400 11px/1.2 "Microsoft YaHei",sans-serif;color:#b9cde0}
+#origins-lab .ol-el i{position:absolute;top:5px;left:6px;color:#a2b6cc;font:10px/1 Consolas,monospace;font-style:normal}
+#origins-lab .ol-el.live:hover{background:color-mix(in srgb,var(--t) 21%,#101d30);border-color:var(--t)}
+#origins-lab .ol-el.live:active{transform:translateY(1px)}
+#origins-lab .ol-control{font-size:13px;font-weight:500;height:44px;padding:0 14px;gap:8px;color:#d9eafa;background:#142339;border:1px solid #31465e;border-radius:9px}
+#origins-lab .ol-mult{min-width:54px;letter-spacing:.025em;font:600 16px/1.1 Consolas,monospace;color:var(--ice);padding:0 10px}
+#origins-lab .ol-fold[aria-expanded=true] .ol-arrow{transform:rotate(180deg)}
+#origins-lab .ol-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,1fr) 5px repeat(2,1fr);gap:3px;height:clamp(238px,27.5cqw,285px);margin-top:12px}
+#origins-lab .ol-grid .ol-el{grid-row:var(--r);grid-column:var(--c);font:500 clamp(11px,1.48cqw,15px)/1 "Segoe UI",sans-serif}
+#origins-lab .ol-grid .off{color:#91a4bb;background:#19283c}
+#origins-lab .ol-grid .live{font-weight:650}
+#origins-lab .ol-grid .ol-fgroup{font-size:10px;color:#8297b1;background:transparent}
+#origins-lab .ol-gkey{grid-row:1 / 4;grid-column:3 / 13;display:flex;justify-content:center;align-items:center;gap:20px;font-size:12px;color:#a7bdd3}
+#origins-lab .ol-gkey span{display:inline-flex;align-items:center;gap:6px}
+#origins-lab .ol-gkey i{width:9px;height:9px;background:var(--ice);border-radius:3px}
+#origins-lab .ol-gkey span+span i{background:#486078}
+#origins-lab .ol-open .ol-quick{display:none}
+#origins-lab .ol-open .ol-heading{display:flex}
+#origins-lab .ol-open .ol-drawer{padding-top:10px;padding-bottom:12px}
+#origins-lab .ol-open .ol-control{height:36px}
+#origins-lab .ol-open .ol-footline{bottom:14px}
+#origins-lab .ol-open .ol-topline{top:12px}
+#origins-lab .ol-overlay{position:absolute;inset:0;background:#010917b0;display:grid;place-items:center;padding:14px;z-index:3;backdrop-filter:blur(5px)}
+#origins-lab .ol-panel{background:#0f1c2e;border:1px solid #36516c;border-radius:17px;padding:20px 22px 12px;width:min(100%,390px);box-shadow:0 22px 70px #0008}
+#origins-lab .ol-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #2a4159;padding-bottom:13px;font-size:17px;font-weight:550}
+#origins-lab .ol-close{width:36px}
+#origins-lab .ol-item{padding:16px 0;justify-content:space-between;gap:10px;font-size:14px}
+#origins-lab .ol-item+.ol-item{border-top:1px solid #20344a}
+#origins-lab .ol-item span{color:#b6c9dd;font-size:13px}
+#origins-lab .ol-item .ol-lit{color:var(--ice)}
+#origins-lab .ol-item strong{font-size:22px;font-weight:500}
+@container origins (max-width:760px){
+ #origins-lab .ol-el i{display:none}
+ #origins-lab .ol-control{padding:0 10px}
+ #origins-lab .ol-nav{padding-left:8px;margin-left:4px;gap:0}
+ #origins-lab .ol-quick .ol-el{font-size:18px;height:51px}
+ #origins-lab .ol-grid .ol-fgroup{font-size:0}
+ #origins-lab .ol-grid .ol-fgroup:before{content:"••";font-size:10px}
+ #origins-lab .ol-quick{gap:4px}
+ #origins-lab .ol-nav button{padding:0 8px}
+}
+@container origins (max-width:590px){
+ #origins-lab .ol-header{height:58px;gap:7px}
+ #origins-lab .ol-logo{width:29px}
+ #origins-lab .ol-title{font-size:15px}
+ #origins-lab .ol-en{font-size:8px;letter-spacing:.46em}
+ #origins-lab .ol-nav button{padding:0;width:36px}
+ #origins-lab .ol-nav span,#origins-lab .ol-fold .ol-icon{display:none}
+ #origins-lab .ol-energy{font-size:14px;gap:4px}
+ #origins-lab .ol-cap{gap:8px}
+ #origins-lab .ol-reading{min-width:98px}
+ #origins-lab .ol-caption{margin-top:4px;font-size:11px}
+ #origins-lab .ol-open .ol-formula{font-size:20px}
+ #origins-lab .ol-quick .ol-el{height:44px;font-size:16px}
+ #origins-lab .ol-quick .ol-el small{display:none}
+ #origins-lab .ol-heading{font-size:13px;gap:6px;letter-spacing:0}
+ #origins-lab .ol-heading span{font-size:11px}
+ #origins-lab .ol-grid{gap:2px}
+ #origins-lab .ol-grid .ol-el{font-size:11px}
+ #origins-lab .ol-fold{font-size:12px;gap:4px}
+ #origins-lab .ol-mult{min-width:46px}
+ #origins-lab .ol-toast{top:58px}
+}
+@container origins (max-width:480px){
+ #origins-lab .ol-frame{height:668px}
+ #origins-lab .ol-header{gap:5px}
+ #origins-lab .ol-nav{margin-left:2px;padding-left:3px}
+ #origins-lab .ol-drawer{padding:10px 3% 12px}
+ #origins-lab .ol-row{flex-wrap:wrap;gap:8px}
+ #origins-lab .ol-quick{order:2;flex-basis:100%;grid-template-columns:repeat(4,1fr);gap:5px}
+ #origins-lab .ol-quick .ol-el{flex-direction:row;gap:7px;border-radius:7px}
+ #origins-lab .ol-quick .ol-el small{display:inline}
+ #origins-lab .ol-heading{display:flex}
+ #origins-lab .ol-grid{grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(14,1fr);height:298px}
+ #origins-lab .ol-grid .ol-el{grid-column:auto;grid-row:auto}
+ #origins-lab .ol-grid .ol-fgroup,#origins-lab .ol-gkey{display:none}
+ #origins-lab .ol-grid .ol-el:nth-child(9n+1){grid-column:1}
+ #origins-lab .ol-control{height:36px}
+ #origins-lab .ol-quick .ol-el{height:38px}
+ #origins-lab .ol-mode{font-size:12px;gap:5px}
+ #origins-lab .ol-switch button{width:39px}
+}
+@container origins (max-width:350px){
+ #origins-lab .ol-logo{width:24px}
+ #origins-lab .ol-nav button{width:32px}
+ #origins-lab .ol-heading span{display:none}
+ #origins-lab .ol-heading{font-size:12px}
+ #origins-lab .ol-title{letter-spacing:.04em}
+ #origins-lab .ol-en{letter-spacing:.35em}
+}
+@media(prefers-reduced-motion:reduce){#origins-lab button{transition:none}}
+*{box-sizing:border-box}
+body{margin:0;background:#050e1b}
+#origins-lab{border-radius:0;--alt:#a5bdd4;--gold:#ffd989}
+#origins-lab .ol-frame{height:100vh;height:100dvh;min-height:565px}
+#origins-lab .ol-frame.ol-open{min-height:710px}
+#origins-lab .ol-frame.manual.ol-open{min-height:760px}
+#origins-lab .ol-header{padding:0 clamp(16px,3%,62px)}
+#origins-lab .core{margin-left:auto;border-radius:20px;background:#281e1b;color:#ffe0a1;font-size:14px;gap:9px;padding:8px 15px;border:1px solid #493830}
+#origins-lab .core.active,#origins-lab .core:hover{background:#453028;border-color:#db975a}
+#origins-lab .core i,.sun{border-radius:50%;display:block;width:19px;height:19px;background:radial-gradient(circle at 30% 28%,#fffce7,#ffe192 32%,#ff942a 68%,#ce4b21);box-shadow:0 0 12px #ff7e2596,inset -2px -3px 4px #e44825a8}
+#origins-lab .ol-energy{margin:0 12px}
+#origins-lab .ol-nav button{font-size:14px}
+#origins-lab .ol-topline{left:2.6%;right:2.6%;top:20px}
+#origins-lab .ol-mol{touch-action:none}
+#origins-lab .manual .ol-mol{cursor:crosshair}
+#origins-lab .modes,#origins-lab .bonds{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:4px;background:#091628ec;border:1px solid #283f56;border-radius:11px}
+#origins-lab .modes button,#origins-lab .bonds button{font-size:14px;font-weight:500;color:#b1c9df;padding:0 17px;min-height:32px;border-radius:7px}
+#origins-lab .modes button[aria-pressed=true],#origins-lab .bonds button[aria-pressed=true],#origins-lab .chips button[aria-pressed=true]{color:#aefff7;background:#1b414b}
+#origins-lab .bonds{position:absolute;top:69px;left:2.6%;background:#0c1a2dce;gap:2px}
+#origins-lab .bonds button{font-size:13px;padding:0 11px;min-height:27px}
+#origins-lab .ol-open .bonds{top:60px}
+#origins-lab .ol-footline{align-items:center;bottom:22px;left:2.6%;right:2.6%}
+#origins-lab .actions{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto}
+#origins-lab .actions button{font-size:14px;letter-spacing:.07em;border-radius:11px;height:46px}
+#origins-lab .actions .go{min-width:152px;font-weight:650;color:#062932;background:linear-gradient(130deg,#a6fff1,#6bdcde);box-shadow:0 3px 21px #4aeade2b}
+#origins-lab .actions .go:hover{filter:brightness(1.1);box-shadow:0 3px 28px #4aeade55}
+#origins-lab .actions .go:active{transform:translateY(1px)}
+#origins-lab .actions .clear{padding:0 20px;background:#102033;border:1px solid #385068;color:#ccdaed}
+#origins-lab .actions .clear:hover{background:#21354d}
+#origins-lab .ol-formula{font-size:clamp(21px,2.2cqw,32px);max-width:27cqw;overflow-wrap:anywhere}
+#origins-lab .ol-caption{letter-spacing:.06em}
+#origins-lab .ol-toast{top:22%;z-index:2;font-size:14px;color:#ffdfac;padding:10px 19px;border-radius:22px;background:#1b283d;box-shadow:0 3px 15px #03081275;text-align:center;white-space:normal;min-width:min(250px,90%);max-width:90%;width:max-content}
+#origins-lab .ol-toast.reward{color:#a1fff0;border:1px solid #377d82;background:#10313f}
+#origins-lab .manual .ol-toast{top:32%}
+#origins-lab .ol-drawer{padding:16px 3%;box-shadow:0 -10px 30px #00000022}
+#origins-lab .ol-row{max-width:1320px;margin:auto}
+#origins-lab .ol-quick{grid-template-columns:repeat(var(--slots),minmax(0,1fr));max-width:calc(var(--slots)*128px)}
+#origins-lab .ol-frame:not(.ol-open) .ol-row{justify-content:center}
+#origins-lab .ol-quick .ol-el{height:60px}
+#origins-lab .ol-heading{flex:1}
+#origins-lab .ol-grid{max-width:1320px;margin:12px auto 0;height:clamp(238px,min(28cqw,35dvh),400px)}
+#origins-lab .ol-grid .locked{color:#ffdc95;border:1px dashed #977247;background:#2b2a2e}
+#origins-lab .ol-grid .locked.ready,#origins-lab .ol-grid .locked:hover{background:#4c3920;border-color:#ffb84c}
+#origins-lab .ol-gkey span:nth-child(2) i{background:#ffcd79}
+#origins-lab .ol-grid .off{color:#8096ae;background:#182739}
+#origins-lab .ol-mult{min-width:60px}
+#origins-lab .status{display:flex;align-items:center;justify-content:space-between;background:#0a1423;gap:18px;min-height:33px;padding:0 3%;border-top:1px solid #202e41;color:#9cb4c9;font-size:12px}
+#origins-lab .status button{min-height:32px}
+#origins-lab .status button:hover{color:var(--ice)}
+#origins-lab #saved{margin-left:auto;color:#8fa4bb}
+#origins-lab .spark{pointer-events:none;position:absolute;top:0;left:0;width:4px;height:4px;background:#ffd99d;border-radius:50%;box-shadow:0 0 10px 3px #ffa45696}
+#origins-lab .ol-overlay{position:fixed;inset:0;z-index:10;overflow:auto}
+#origins-lab .ol-panel{width:min(100%,568px);padding:0;max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;overflow:hidden}
+#origins-lab .ol-panel-head{padding:14px 18px 14px 23px}
+#origins-lab .ol-details{overflow:auto;scrollbar-color:#3e6279 #101b2e;min-height:0;padding:0 23px 18px;overscroll-behavior:contain}
+#origins-lab .ol-details section+section{border-top:1px solid #24374d}
+#origins-lab .ol-item{padding:14px 0;font-size:14px}
+#origins-lab .ol-item small,#origins-lab .stellar small{display:block;color:#a4bdd3;font-weight:400;font-size:12px;line-height:1.7;margin-top:4px}
+#origins-lab .ol-item span{white-space:nowrap;font-size:13px}
+#origins-lab .ol-item strong{font:500 17px Consolas,monospace}
+#origins-lab .ol-item b{font-size:16px}
+#origins-lab .intro{color:#b6cbdf;line-height:1.8;font-size:13px;margin:13px 0;background:#152940;padding:11px 14px;border-radius:8px}
+#origins-lab .energy{color:var(--gold);font:600 16px Consolas,monospace;margin-left:auto}
+#origins-lab .gear-buttons,#origins-lab .panel-actions{display:flex;gap:9px;align-items:center;justify-content:center}
+#origins-lab .panel-actions{flex-wrap:wrap;margin:15px 0 8px}
+#origins-lab .ctl,#origins-lab .chips button{font-size:13px;min-height:36px;border-radius:8px;padding:6px 13px;background:#162e43;border:1px solid #375675;color:#d3e2f3}
+#origins-lab .ctl[data-up],#origins-lab .ctl[data-star],#origins-lab [data-pour],#origins-lab [data-load]{background:#153d46;color:#a1fff5;border-color:#30767b}
+#origins-lab .ctl:not(:disabled):hover,#origins-lab .chips button:hover,#origins-lab .modes button:hover,#origins-lab .bonds button:hover,#origins-lab .collection button:hover,#origins-lab .isomers button:hover{background:#245161;border-color:#4f9c9c;color:#e5fffc}
+#origins-lab .focusrow{background:#173146;padding:0 10px;border-radius:8px}
+#origins-lab .stellar{display:flex;gap:22px;align-items:center;min-height:95px;padding:18px 20px;margin-top:15px;background:radial-gradient(ellipse at left,#472931,#171f34 65%);border-radius:12px;font-weight:600}
+#origins-lab .sun{width:52px;height:52px;box-shadow:0 0 26px 3px #ff8f3388,inset -6px -9px 14px #c23712a8}
+#origins-lab .isomers{display:flex;gap:10px;padding:15px 0}
+#origins-lab .isomers button{flex-direction:column;gap:12px;width:49%;border:1px solid #244867;background:#091625;border-radius:12px;padding:10px}
+#origins-lab .isomers canvas,#origins-lab .sketch{width:100%;height:auto}
+#origins-lab .sketch{display:block;max-width:378px;margin:14px auto 0}
+#origins-lab .chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+#origins-lab .book-tabs{margin:15px 0}
+#origins-lab .book-tabs button{flex:1}
+#origins-lab .collection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#origins-lab .collection>*{background:#132338;border:1px solid #243951;border-radius:11px;display:grid;place-items:center;min-height:92px;color:#617d97}
+#origins-lab .collection button{display:flex;flex-direction:column;gap:4px;color:#b1fff1;background:#153044}
+#origins-lab .collection .gold{color:#ffdd89;background:linear-gradient(145deg,#433728,#312d2c);border-color:#745737}
+#origins-lab .collection em{font-size:11px;font-style:normal}
+#origins-lab .collection small{color:#e4ecf5}
+#origins-lab .collection b{font-size:17px;font-weight:550}
+#origins-lab .panelNote{position:sticky;top:0;background:#493730;color:#ffdf9a;text-align:center;padding:10px;z-index:1}
+#origins-lab .research-card{padding:13px 0;border-bottom:1px solid #20344a}
+#origins-lab .research-card.done{color:#dcefdc}
+#origins-lab .research-top,#origins-lab .research-progress{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#origins-lab .research-top b{font-weight:550;color:#dce9f7}
+#origins-lab .research-card.done .research-top b{color:var(--ice)}
+#origins-lab .research-top span{color:#ffdc8c;font:12px Consolas,monospace}
+#origins-lab .research-card small{display:block;color:#a9bfd2;margin-top:5px}
+#origins-lab .research-track{height:6px;margin-top:11px;border-radius:99px;background:#1b2d42;overflow:hidden}
+#origins-lab .research-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#62cfd1,#b1fff1)}
+#origins-lab .research-progress{margin-top:5px;color:#8fa8bf;font:11px Consolas,monospace}
+#origins-lab .research-progress em{font-style:normal;color:#7893ad}
+#origins-lab .react-shelf{padding:15px 3% 20px;background:#0f1d31;border-top:1px solid #28415f;max-height:29dvh;overflow:auto}
+#origins-lab .shelf-title{font-size:13px;letter-spacing:.05em;color:#a6c1db;margin-bottom:10px}
+#origins-lab .react-shelf .chips{justify-content:flex-start;font-size:13px;color:var(--alt)}
+#origins-lab .reactor{position:absolute;inset:72px 0 95px;display:flex;align-items:safe center;justify-content:center;overflow:auto;padding:10px 3%}
+#origins-lab .react-content,#origins-lab .reaction-result{text-align:center;width:min(620px,100%);background:#0c1a2dd9;border:1px solid #28445b;border-radius:18px;padding:24px}
+#origins-lab .reactor small{display:block;font-size:13px;color:var(--alt);margin-bottom:12px;letter-spacing:.14em}
+#origins-lab .mix{min-height:84px;margin:10px 0 22px;border-radius:10px;background:#071323;padding:10px;color:#9db3c7}
+#origins-lab .mix button{font-size:18px;color:var(--ice)}
+#origins-lab .conditions .need{background:#122136;color:#97aabe;border-color:#26394e}
+#origins-lab .reaction-result strong{color:var(--ice);font-weight:500;font-size:clamp(18px,3cqw,27px);overflow-wrap:anywhere}
+#origins-lab .reaction-result p{color:#c9dcef}
+@container origins (max-width:850px){
+ #origins-lab .ol-el i{display:none}
+ #origins-lab .ol-row{gap:8px}
+ #origins-lab .ol-quick .ol-el{height:52px}
+ #origins-lab .ol-energy{margin:0 2px}
+ #origins-lab .ol-control{padding:0 9px}
+ #origins-lab .ol-mult{min-width:46px}
+ #origins-lab .ol-quick{max-width:calc(var(--slots)*105px)}
+ #origins-lab .ol-gkey{gap:10px;font-size:11px}
+}
+@container origins (max-width:670px){
+ #origins-lab .ol-grid .ol-el.ol-fgroup{font-size:0}
+ #origins-lab .ol-nav span,#origins-lab #saved,#origins-lab .ol-quick .ol-el small,#origins-lab .ol-gkey{display:none}
+ #origins-lab .ol-nav button{padding:0;width:34px}
+ #origins-lab .ol-header{padding:0 2.5%;gap:7px}
+ #origins-lab .ol-fold .ol-icon{display:none}
+ #origins-lab .ol-control{font-size:12px;gap:3px}
+ #origins-lab .ol-quick .ol-el{font-size:15px;height:42px;border-radius:6px}
+ #origins-lab .core{font-size:12px;padding:6px 8px;gap:6px}
+ #origins-lab .core i{width:14px;height:14px}
+ #origins-lab .ol-energy{font-size:13px}
+ #origins-lab .modes button,#origins-lab .bonds button{min-height:30px;padding:0 9px;font-size:12px}
+ #origins-lab .ol-formula{font-size:21px}
+ #origins-lab .actions{gap:6px}
+ #origins-lab .actions button{height:39px;font-size:13px}
+ #origins-lab .actions .go{min-width:104px}
+ #origins-lab .actions .clear{padding:0 14px}
+ #origins-lab .ol-cap{gap:6px}
+ #origins-lab .ol-reading{min-width:92px}
+ #origins-lab .ol-meter-title{gap:5px}
+ #origins-lab .ol-count{font-size:12px}
+ #origins-lab .status{font-size:11px}
+}
+@container origins (max-width:540px){
+ #origins-lab .actions{top:calc(100% + 8px);width:100%}
+ #origins-lab .actions .go{flex:1}
+ #origins-lab .actions .clear{min-width:27%}
+ #origins-lab .ol-footline,#origins-lab .ol-open .ol-footline{bottom:58px}
+ #origins-lab .ol-formula{max-width:50cqw;font-size:19px}
+ #origins-lab .ol-caption{margin-top:2px}
+ #origins-lab .ol-header{gap:5px}
+ #origins-lab .ol-nav{padding-left:3px}
+ #origins-lab .ol-panel{max-height:94dvh}
+ #origins-lab .ol-details{padding:0 14px 15px}
+ #origins-lab .ol-panel-head{padding:9px 14px}
+ #origins-lab .ol-item{font-size:13px}
+ #origins-lab .collection{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #origins-lab .ol-switch button{width:34px}
+ #origins-lab .ol-topline{top:12px}
+ #origins-lab .bonds{top:57px}
+ #origins-lab .ol-frame.ol-open{min-height:735px}
+ #origins-lab .ol-frame.manual.ol-open{min-height:790px}
+ #origins-lab .ol-quick{max-width:none}
+ #origins-lab .ol-grid{height:265px}
+ #origins-lab .ol-grid .live,#origins-lab .ol-grid .locked{font-size:11px}
+ #origins-lab .reactor{inset:56px 0 107px}
+ #origins-lab .react-content,#origins-lab .reaction-result{padding:13px}
+ #origins-lab .mix{min-height:48px;margin-bottom:12px}
+ #origins-lab .ctl,#origins-lab .chips button{font-size:12px;padding:6px 9px}
+ #origins-lab .sun{width:38px;height:38px}
+ #origins-lab .stellar{padding:12px;gap:12px}
+ #origins-lab .gear-buttons{gap:4px}
+}
+@container origins (max-width:480px){
+ #origins-lab .ol-frame:not(.ol-open) .ol-row{justify-content:space-between}
+ #origins-lab .ol-drawer{padding:10px 3% 12px}
+ #origins-lab .ol-quick{grid-template-columns:repeat(var(--row),minmax(0,1fr))}
+ #origins-lab .ol-quick .ol-el small{display:inline}
+ #origins-lab .ol-quick .ol-el{height:38px}
+ #origins-lab .ol-heading span{display:none}
+ #origins-lab .ol-grid{height:314px}
+ #origins-lab .ol-logo{width:25px}
+ #origins-lab .ol-title{font-size:14px;letter-spacing:.06em}
+ #origins-lab .ol-en{letter-spacing:.35em}
+ #origins-lab .ol-frame.ol-open{min-height:784px}
+ #origins-lab .ol-frame.manual.ol-open{min-height:818px}
+}
+@container origins (max-width:400px){
+ #origins-lab .ol-logo,#origins-lab .core i{display:none}
+ #origins-lab .ol-nav button{width:30px}
+ #origins-lab .ol-nav{margin:0;border:none;padding:0}
+ #origins-lab .ol-energy{font-size:12px}
+ #origins-lab .core{font-size:12px;padding:5px 7px}
+ #origins-lab .modes button,#origins-lab .bonds button{font-size:11px;padding:0 5px}
+ #origins-lab .ol-header{gap:4px}
+ #origins-lab .ol-control{padding:0 6px}
+ #origins-lab .ol-mult{min-width:36px}
+ #origins-lab .ol-heading{font-size:11px}
+ #origins-lab .ol-fold{font-size:11px}
+ #origins-lab .ol-switch button{width:30px}
+ #origins-lab .status{gap:4px;font-size:10px}
+ #origins-lab .collection b{font-size:14px}
+ #origins-lab .ol-formula{font-size:17px}
+}
+@media(max-height:660px){
+ #origins-lab .ol-frame.reaction{min-height:660px}
+ #origins-lab .ol-grid{height:232px}
+}
+@media(prefers-reduced-motion:reduce){#origins-lab *{animation:none!important;transition:none!important}}
+#origins-lab .book-search,#origins-lab .shelf-title{display:flex;position:sticky;z-index:2;align-items:center;justify-content:space-between;gap:10px;top:0;background:#0f1c2e;padding:10px 0}
+#origins-lab .book-search{margin:-6px 0 4px}
+#origins-lab .react-shelf{padding-top:0;scrollbar-color:#3e6279 #101b2e}
+#origins-lab .shelf-title{background:#0f1d31;margin-bottom:4px}
+#origins-lab input[type=search],#origins-lab .book-search select{min-width:0;height:36px;font:inherit;font-size:13px;padding:0 11px;border:1px solid #375675;border-radius:9px;background:#0a182a;color:#dbecff}
+#origins-lab input[type=search]::placeholder{color:#92a8bf}
+#origins-lab .book-search input{flex:1}
+#origins-lab .shelf-title input{width:min(52%,300px)}
+#origins-lab .empty-book{padding:32px 0;text-align:center;color:var(--alt)}
+#origins-lab .isomers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#origins-lab .isomers button{width:100%;min-width:0}
+#origins-lab .isomers button:last-child:nth-child(odd){grid-column:1 / -1;width:50%;justify-self:center}
+#origins-lab .collection button{white-space:normal;overflow-wrap:anywhere;padding:5px}
+#origins-lab .collection b{max-width:100%}
+#origins-lab .ol-item>div:first-child{min-width:0;overflow-wrap:anywhere}
+#origins-lab .panelNote{z-index:3}
+@container origins (max-width:455px){
+ #origins-lab .book-search input{font-size:12px}
+ #origins-lab .isomers{grid-template-columns:1fr}
+ #origins-lab .isomers button:last-child:nth-child(odd){width:100%}
+ #origins-lab .isomers canvas{max-width:260px}
+ #origins-lab .ol-panel-head{font-size:15px}
+}
+/* 研究中心 */
+#origins-lab .relay-intro,#origins-lab .run-summary,#origins-lab .relay-finish{border-radius:14px;padding:16px 18px;border:1px solid #2e5568;background:radial-gradient(ellipse at 90% 100%,#25545f77,transparent 68%),linear-gradient(110deg,#142b43,#112339)}
+#origins-lab .relay-intro{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px}
+#origins-lab .relay-intro strong,#origins-lab .relay-stars{color:var(--gold);font-weight:500}
+#origins-lab .relay-stars{letter-spacing:.12em}
+#origins-lab .relay-stars i{font-style:normal;color:#728da9}
+#origins-lab .relay-intro small{grid-column:1/-1;color:#bbd3e8;line-height:1.65}
+#origins-lab .stage-list{display:grid;gap:8px;margin-top:14px}
+#origins-lab .stage-card{background:#112439;border:1px solid #28435e;padding:11px 13px;border-radius:10px;gap:13px;text-align:left;white-space:normal}
+#origins-lab .stage-card:disabled{opacity:.78;background:#111f31;border-color:#1e334a}
+#origins-lab .stage-card:not(:disabled):hover,#origins-lab .sky-cards button:not(:disabled):hover{background:#19354b;border-color:#4c8c99}
+#origins-lab .stage-number{padding:8px;border-radius:9px;background:#194350;color:var(--ice);font:16px Consolas,monospace}
+#origins-lab .stage-card:disabled .stage-number{color:#b7c9dc;background:#1c2e44}
+#origins-lab .stage-name{flex:1;overflow-wrap:anywhere}
+#origins-lab .stage-name b{font-weight:550}
+#origins-lab .stage-card small,#origins-lab .run-summary small,#origins-lab .relay-finish small{display:block;color:#aec6dd;margin-top:4px;font-size:12px}
+#origins-lab .stage-result{text-align:right;white-space:nowrap}
+#origins-lab .run-nav,#origins-lab .run-label,#origins-lab .run-summary{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#origins-lab .run-summary{padding:12px 15px;align-items:flex-start}
+#origins-lab .run-summary>div:last-child{text-align:right;flex:none}
+#origins-lab .run-summary small{margin:0 0 5px}
+#origins-lab .run-summary b{font:16px Consolas,monospace;color:var(--gold)}
+#origins-lab .run-goals{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:16px}
+#origins-lab .run-goals b{font-size:13px;color:#c3daee}
+#origins-lab .run-goals .complete,#origins-lab .run-goals .complete b{color:var(--ice)}
+#origins-lab .run-nav button{background:none;border:none;padding:6px 0;color:#a7cadf}
+#origins-lab .run-nav{margin:4px 0}
+#origins-lab .run-label{font-size:12px;margin:15px 0 7px;color:#b6cde1}
+#origins-lab .run-label span{font:12px Consolas,monospace}
+#origins-lab .run-stock,#origins-lab .run-tools{justify-content:flex-start;gap:6px}
+#origins-lab .run-stock button{display:grid;grid-template-columns:1fr auto;text-align:left;gap:4px 10px;padding:8px 12px}
+#origins-lab .stock b{color:var(--ice);font-size:16px;font-weight:500}
+#origins-lab .stock em{font:14px Consolas,monospace;color:#d5eaff}
+#origins-lab .stock small{grid-column:1/-1;color:#b3cbe0}
+#origins-lab .run-mix{min-height:52px;color:#8faec8;background:#081629;border-radius:10px;padding:8px;font-size:13px}
+#origins-lab .run-mix button{min-height:32px}
+#origins-lab .run-tools button{padding:6px 10px;min-height:32px}
+#origins-lab .run-tools button[aria-pressed=true]{border-color:#4e999d}
+#origins-lab [data-research=turn],#origins-lab .panel-actions [data-research=enter]{background:var(--ice);color:#082231;font-weight:650;flex:1}
+#origins-lab .run-tip{font-size:12px;line-height:1.6;color:#9fbcd4;text-align:center;margin:10px auto 16px}
+#origins-lab .run-notice:not(:empty){text-align:center;color:#a1fff0;padding:9px 12px;border-radius:8px;margin:0 0 10px;background:#163844;overflow-wrap:anywhere;line-height:1.6;font-size:13px}
+#origins-lab .run-notice.warn{color:#ffdda1;background:#42322b}
+#origins-lab .run-log{display:flex;gap:12px;border-top:1px solid #243750;padding:10px 0;align-items:center;color:#d0e0f1;font-size:13px}
+#origins-lab .run-log b,#origins-lab .run-log small{font-weight:400;color:#90b6d2}
+#origins-lab .run-log span{flex:1;overflow-wrap:anywhere}
+#origins-lab .run-log small{max-width:30%;text-align:right}
+#origins-lab .relay-finish{text-align:center;padding:24px 10px;line-height:1.75;font-size:13px}
+#origins-lab .relay-finish .relay-stars{font-size:34px;letter-spacing:.18em}
+#origins-lab .relay-finish h3{font-size:21px;margin:0 0 12px}
+#origins-lab .sky-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#origins-lab .sky-cards button{display:grid;grid-template-columns:1fr auto;text-align:left;padding:10px 12px;gap:10px 5px;background:#0b182a;border-radius:12px;border:1px solid #2a4761}
+#origins-lab .sky-cards button[aria-pressed=true]{border-color:var(--ice);color:var(--ice)}
+#origins-lab .sky-cards small{color:var(--alt)}
+#origins-lab .sky-art{height:90px;border-radius:8px;grid-column:1/-1;background:radial-gradient(ellipse 105% 138% at 15% 174%,#071122 71%,var(--tone) 72%,transparent 79%),radial-gradient(ellipse at 60% 50%,color-mix(in srgb,var(--tone) 27%,transparent),transparent 72%),radial-gradient(circle at 76% 30%,white 1px,transparent 2px),radial-gradient(1px 1px at 16% 35%,#cee5ff,transparent) 0 0/33px 23px,radial-gradient(1px 1px at 45% 60%,#add6f9,transparent) 0 0/51px 31px,#050e20}
+@container origins (max-width:740px){
+ #origins-lab .ol-nav span{display:none}
+ #origins-lab .ol-nav button{padding:0;width:32px}
+}
+@container origins (max-width:400px){
+ #origins-lab .ol-nav button{width:27px}
+ #origins-lab .ol-energy{gap:3px}
+ #origins-lab .run-tools,#origins-lab .panel-actions{gap:5px}
+ #origins-lab .stage-card{padding:10px 8px;gap:8px}
+ #origins-lab .sky-cards button{padding:7px;font-size:12px}
+ #origins-lab .run-summary{gap:5px;padding:10px}
+ #origins-lab .run-label{font-size:11px}
+}
+#origins-lab .metal-door{color:#ffbd90;background:linear-gradient(105deg,#392824,#281f26);border:1px solid #754932;border-radius:10px;height:36px;font-size:13px;padding:0 13px}
+#origins-lab .metal-door:hover{background:#583625;color:#ffe1c3}
+#origins-lab .ol-panel:has(.metal-bench,.trial-list){width:min(100%,765px)}
+#origins-lab .lab-score,#origins-lab .lab-footer{display:flex;gap:14px;align-items:center;font-size:12px;color:#b8ccdc}
+#origins-lab .lab-score b{color:#92e7df;font:14px Consolas,monospace}
+#origins-lab .lab-score progress{flex:1;height:6px;min-width:0;width:20px;accent-color:#77e4db;border:none;background:#23334a;border-radius:6px;overflow:hidden}
+#origins-lab .lab-score progress::-webkit-progress-bar{background:#23334a}
+#origins-lab .lab-score progress::-webkit-progress-value{background:#77e4db}
+#origins-lab .metal-bench{display:grid;grid-template-columns:44% 1fr;gap:20px;align-items:center;margin-top:18px}
+#origins-lab .metal-scene{border:1px solid #243d57;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;background:radial-gradient(ellipse at 50% 68%,#1d4767a1,transparent 68%),radial-gradient(circle,#24405c 1px,transparent 1px) 0 0/22px 22px,#071526;padding:18px 0;overflow:hidden}
+#origins-lab .lab-sample{letter-spacing:.04em;font-size:20px;font-weight:600}
+#origins-lab .metal-scene>span{font-size:13px;color:#b4d7f3}
+#origins-lab .vessel{width:100%;max-height:278px;display:block;margin:9px auto;overflow:hidden}
+#origins-lab .metal-controls{min-width:0}
+#origins-lab .metal-controls .panel-actions{justify-content:flex-start;gap:8px}
+#origins-lab .metal-controls .panel-actions button{flex:1}
+#origins-lab .metal-controls .panel-actions button:last-child,#origins-lab [data-lab=start]{background:#82ebe2;color:#06282e;border-color:#89f6e9;font-weight:600}
+#origins-lab .lab-options{display:flex;flex-wrap:wrap;gap:6px}
+#origins-lab .lab-options button{font-size:13px;min-width:50px;padding:8px 10px;background:#12263b;border:1px solid #324c64;border-radius:9px;color:#bcd4ed}
+#origins-lab .lab-options button:hover{border-color:#7194ad}
+#origins-lab .lab-options button[aria-pressed=true]{color:#b0fff5;background:#1b414b;border-color:#51ada8}
+#origins-lab .lab-label{color:#a8c4db;font-size:12px;margin:13px 0 7px}
+#origins-lab .lab-label:first-child{margin-top:0}
+#origins-lab .lab-question{font-size:15px;margin-top:18px;padding-top:15px;border-top:1px solid #223a52}
+#origins-lab .lab-mini{color:#a5bdd4;font-size:12px}
+#origins-lab .lab-answer{background:#112d3b;margin-top:12px;padding:12px 14px;border-radius:12px;line-height:1.6;color:#c9deed;font-size:13px;overflow-wrap:anywhere}
+#origins-lab .lab-answer small{font-size:12px;color:#ffdc93}
+#origins-lab .lab-answer b{font-size:16px;color:#9effee;font-weight:550;display:block;margin:5px 0}
+#origins-lab .lab-comparison{margin-top:5px;color:#ffcc9a}
+#origins-lab .lab-order{background:linear-gradient(110deg,#152c41,#112338);border:1px solid #2a485e;border-radius:12px;padding:14px}
+#origins-lab .lab-order div{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#origins-lab .lab-order small{color:#b6d1e6;font-size:12px;line-height:1.6}
+#origins-lab .lab-ranks{margin:14px 0;color:#6384a0}
+#origins-lab .lab-ranks b,#origins-lab .lab-ranks i{flex:1;text-align:center;border-radius:7px;font:600 17px/36px Consolas,monospace}
+#origins-lab .lab-ranks b{background:#1a444d;color:var(--ice)}
+#origins-lab .lab-ranks i{background:#0b1d30}
+#origins-lab .lab-footer{margin-top:16px;justify-content:space-between}
+#origins-lab .welcome-metal{padding:8px;line-height:1.75}
+#origins-lab .welcome-metal h2{font-size:22px;margin:6px 0}
+#origins-lab .welcome-metal small{color:#ffbc8d;letter-spacing:.12em}
+#origins-lab .welcome-metal p{color:#b8cfe4;margin:8px 0 18px}
+#origins-lab .welcome-metal p:last-child{font-size:12px;margin:12px 0}
+#origins-lab .trial-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#origins-lab .trial-list button{background:#132940;border:1px solid #28455e;border-radius:10px;padding:12px 3px;flex-direction:column;gap:4px}
+#origins-lab .trial-list button:hover{background:#1b414b}
+#origins-lab .trial-list small{color:var(--ice);font-size:12px}
+#origins-lab .trial-list b{font-weight:500}
+#origins-lab .vessel .raised{transform:translateY(-96px)}
+#origins-lab .vessel .dip{animation:dip-metal .55s ease-out}
+#origins-lab .vessel .settle{animation:fall-grain 2.6s cubic-bezier(.27,.12,.16,1) backwards}
+#origins-lab .vessel .plate{animation:coat 1.4s ease-out backwards}
+#origins-lab .vessel .drip{animation:fall-drop .6s ease-in 2}
+#origins-lab .vessel .fade-liquid{animation:clear-tint 2s ease-in forwards}
+@keyframes dip-metal{from{transform:translateY(-96px)}}
+@keyframes fall-grain{0%,20%{opacity:0;transform:translateY(-80px)}40%{opacity:.97}100%{transform:translateY(0)}}
+@keyframes coat{0%,35%{opacity:0;r:.1px}}
+@keyframes fall-drop{to{transform:translateY(58px);opacity:.4}}
+@keyframes clear-tint{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#origins-lab .vessel .fade-liquid{display:none}}
+@container origins (max-width:1360px){
+ #origins-lab .ol-quick.many{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #origins-lab .ol-quick.many .ol-el{height:42px;flex-direction:row;gap:5px;font-size:16px}
+ #origins-lab .ol-quick.many .ol-el i{display:none}
+}
+@container origins (max-width:900px){
+ #origins-lab .ol-nav span{display:none}
+ #origins-lab .ol-nav button{padding:0;width:33px}
+ #origins-lab .ol-quick.many .ol-el small{display:none}
+}
+@container origins (max-width:660px){
+ #origins-lab .metal-bench{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:12px}
+ #origins-lab .metal-scene{padding:8px 0}
+ #origins-lab .lab-sample{font-size:16px}
+ #origins-lab .vessel{max-height:150px;margin:2px 0}
+ #origins-lab .trial-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #origins-lab .lab-options button{min-width:42px;font-size:12px;padding:7px 9px}
+ #origins-lab .lab-options{gap:5px}
+ #origins-lab .metal-door{padding:0 8px;gap:4px;font-size:12px}
+ #origins-lab .ol-quick.many .ol-el{height:33px;font-size:14px}
+}
+@container origins (max-width:540px){
+ #origins-lab .ol-logo,#origins-lab .metal-door svg{display:none}
+ #origins-lab .ol-nav button{width:28px}
+ #origins-lab .ol-quick.many .ol-el{height:32px}
+ #origins-lab .ol-frame:has(.many):not(.ol-open){min-height:630px}
+}
+@container origins (max-width:480px){
+ #origins-lab .lab-order{padding:10px}
+ #origins-lab .lab-order div{gap:3px}
+ #origins-lab .lab-ranks b,#origins-lab .lab-ranks i{font-size:14px}
+ #origins-lab .ol-title,#origins-lab .ol-en{display:none}
+ #origins-lab .metal-door{font-size:12px;line-height:1.1;height:32px}
+ #origins-lab .ol-header{gap:3px}
+ #origins-lab .ol-nav{padding:0;margin:0;border:none}
+ #origins-lab .trial-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #origins-lab .lab-score{gap:7px}
+ #origins-lab .lab-score .energy{font-size:13px}
+ #origins-lab .ol-login{display:none}
+}
+@container origins (max-width:370px){
+ #origins-lab .ol-nav button{width:25px}
+ #origins-lab .ol-nav{gap:0}
+ #origins-lab .ol-energy svg{width:12px}
+ #origins-lab .core{font-size:11px;padding:6px 4px}
+ #origins-lab .metal-door{padding:0 6px}
+ #origins-lab .ol-quick.many{gap:3px}
+ #origins-lab .chips.book-tabs button{padding:6px 5px}
+}
+#origins-lab .bonds .add-h{color:#94f2e9;background:#123742}
+#origins-lab .free-guide,#origins-lab .free-art{border:1px solid #2c465f;border-radius:14px;padding:16px;margin-top:14px;background:radial-gradient(ellipse at 45% 48%,#17475c75,transparent 70%),radial-gradient(circle,#21374e 1px,transparent 1px) 0 0/20px 20px,#081629}
+#origins-lab .free-guide b{color:var(--ice);font-size:16px}
+#origins-lab .free-guide p{line-height:1.85;color:#c4d8ec;font-size:13px}
+#origins-lab [data-free=demo],#origins-lab [data-free=load],#origins-lab [data-free=close]{background:#1a464c;border-color:#328488;color:#aafff6}
+#origins-lab [data-free=delete]{background:#502c34;border-color:#9b505d;color:#ffe2dd}
+#origins-lab .free-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#origins-lab .free-list button{min-width:0;border-radius:12px;background:#0b182b;border:1px solid #25425d;padding:10px;flex-direction:column;white-space:normal;overflow-wrap:anywhere}
+#origins-lab .free-list button:hover{border-color:#4bafab;background:#142e42}
+#origins-lab .free-list canvas{width:100%;height:auto}
+#origins-lab .free-list b{color:#abfff7;font-size:18px;max-width:100%}
+#origins-lab .free-list small{color:var(--alt);font-size:12px}
+#origins-lab .free-art>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--ice);font-size:13px}
+#origins-lab .free-art em{font-style:normal;color:#ffcd93;background:#382b24;padding:4px 8px;border-radius:5px;white-space:nowrap;font-size:12px}
+#origins-lab .free-art .sketch{margin:4px auto 0}
+#origins-lab .free-art strong{display:block;text-align:center;font:600 24px "Segoe UI",sans-serif;overflow-wrap:anywhere}
+#origins-lab .free-tags{margin-top:10px;display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+#origins-lab .free-tags span{font-size:12px;padding:4px 9px;color:#aaf2eb;background:#153b48;border-radius:6px}
+@container origins (max-width:455px){
+ #origins-lab .bonds button{font-size:11px;padding:0 5px}
+ #origins-lab .book-tabs{gap:5px}
+ #origins-lab .book-tabs button{padding:6px}
+ #origins-lab .free-art{padding:10px}
+}
+@container origins (max-width:350px){
+ #origins-lab .bonds button{padding:0 4px}
+}
+</style></head>
+<body><main id="origins-lab" aria-label="元素起源">
+<div class="ol-frame">
+ <div class="ol-header">
+  <svg class="ol-logo" viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="21" cy="21" rx="19" ry="7" transform="rotate(-32 21 21)"/><ellipse cx="21" cy="21" rx="19" ry="7" transform="rotate(28 21 21)"/><ellipse cx="21" cy="21" rx="19" ry="7" transform="rotate(88 21 21)"/></g><circle cx="21" cy="21" r="3.4" fill="currentColor"/><circle cx="36.8" cy="11" r="2.8" fill="#fff"/></svg>
+  <div><div class="ol-title">元素起源</div><div class="ol-en">ORIGINS</div></div>
+  <button class="metal-door" data-panel="金属时代" title="第二章 · 金属时代" aria-label="第二章 金属时代"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg><span>金属时代</span></button>
+  <button type="button" class="core" data-panel="恒星炉" aria-label="恒星炉"><i></i>恒星炉</button>
+  <div class="ol-energy" aria-label="能量点"><svg width="17" height="21" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true"><path d="M10 1 1.4 12.4a.8.8 0 0 0 .7 1.3h5.2l-1.4 6.6c-.2.9.9 1.3 1.4.6l9.3-12.1a.8.8 0 0 0-.6-1.3h-5.7l1.2-5.9c.2-.8-.9-1.3-1.5-.6Z"/></svg><span>0</span></div>
+  <div class="ol-nav">
+   <button type="button" data-panel="图鉴" aria-label="图鉴"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg><span>图鉴</span></button>
+   <button type="button" data-panel="设备" aria-label="设备"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M9 3v7l-6 9q-1 2 2 2h14q3 0 2-2l-6-9V3M7 14h10"/></svg><span>设备</span></button>
+   <button type="button" data-panel="成就" aria-label="成就"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v5q0 7-6 7T6 8V3ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-5 1h10"/></svg><span>成就</span></button>
+   <button type="button" data-panel="研究" aria-label="研究委托"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>研究</span></button>
+  </div>
+ </div>
+ <div class="ol-scene">
+  <canvas class="ol-sky" aria-hidden="true"></canvas>
+  <canvas class="ol-mol" role="img" aria-label="实验台"></canvas>
+  <div class="reactor" hidden></div>
+  <div class="ol-topline">
+   <div class="modes" role="group" aria-label="实验模式"><button data-mode="auto">自动合成</button><button data-mode="hand">手动构建</button><button data-mode="react">化学反应</button></div>
+   <div class="ol-switch" role="group" aria-label="模型视角"><button type="button" data-view="2" aria-pressed="true">2D</button><button type="button" data-view="3" aria-pressed="false">3D</button></div>
+  </div>
+  <div class="ol-footline">
+   <div class="readout"><div class="ol-formula">H</div><div class="ol-caption">氢</div></div>
+   <div class="actions"><button class="clear">清空</button><button class="go">合成</button></div>
+   <div class="ol-cap"><div class="ol-reading"><div class="ol-meter-title">原子容量<span class="ol-count" aria-live="polite">8 / 16</span></div><div class="ol-meter" aria-hidden="true"></div></div>
+   <button type="button" class="ol-undo" aria-label="撤回上一次投放" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-6 6 6 6m-6-6h12a7 7 0 0 1 7 7v3"/></svg></button></div>
+  </div>
+  <div class="bonds" hidden></div>
+  <div class="ol-toast" role="status" hidden></div>
+ </div>
+ <div class="ol-drawer">
+  <div class="ol-row">
+   <div class="ol-heading">元素周期表 <span>8 / 118</span></div>
+   <button class="ol-control ol-mult" type="button" aria-label="原子投放倍率，当前 1 倍">×1</button>
+   <button class="ol-control batch" aria-label="批量投放" data-panel="批量投放">批量</button>
+   <div class="ol-quick" aria-label="已解锁的元素"></div>
+   <button type="button" class="ol-control ol-fold" aria-expanded="false" aria-controls="ol-elements">
+    <svg class="ol-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17" rx="2"/><path d="M7 2v16m6-16v16M2 7h16M2 13h16"/></svg>
+    <span>展开周期表</span><svg class="ol-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg>
+   </button>
+  </div>
+  <div class="ol-grid" id="ol-elements" aria-label="元素周期表" hidden></div>
+ </div>
+ <div class="status"><button data-panel="图鉴" id="progress"></button><span id="saved"></span><button data-panel="存档与规则">存档与规则</button></div>
+ <div class="ol-overlay" hidden>
+  <section class="ol-panel" role="dialog" aria-modal="true" aria-labelledby="ol-name">
+   <div class="ol-panel-head"><span id="ol-name"></span><button type="button" aria-label="关闭" class="ol-close"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button></div>
+   <div class="ol-details"></div>
+  </section>
+ </div>
+</div>
+</main><script>
+(()=>{
+"use strict";
+// 第一章数据。坐标只用于球棍示意，图匹配不依赖原子的屏幕位置。
+const elements={
+  H:[1,'氢','Hydrogen',1.008,'1','+1、−1',0,0,'星际气体'],
+  O:[8,'氧','Oxygen',15.999,'2, 6','−2、−1',0,0,'初始星尘'],
+  N:[7,'氮','Nitrogen',14.007,'2, 5','−3、+3、+5',30,2,'氢燃烧 · 碳氮氧循环'],
+  Cl:[17,'氯','Chlorine',35.45,'2, 8, 7','−1、+1、+5、+7',30,2,'大质量恒星 · 爆发性燃烧'],
+  C:[6,'碳','Carbon',12.011,'2, 4','−4、+2、+4',30,3,'氦燃烧 · 三氦过程'],
+  Na:[11,'钠','Sodium',22.990,'2, 8, 1','+1',30,3,'大质量恒星 · 碳燃烧'],
+  S:[16,'硫','Sulfur',32.06,'2, 8, 6','−2、+4、+6',35,4,'大质量恒星 · 氧燃烧'],
+  P:[15,'磷','Phosphorus',30.974,'2, 8, 5','−3、+3、+5',35,4,'大质量恒星 · 氖燃烧']
+};
+const caps=[6,10,16,24,36,48,64,100];
+const batchSizes=[0,8,16,32,64];
+const gear={
+  rate:['原子发生器',[10,15,20,25],n=>'点击倍率 ×'+(n+1)],
+  cap:['实验台扩容',[15,20,25,30,35,40,45],n=>caps[n]+' 个原子'],
+  batch:['批量投放器',[15,15,20,25],n=>n?'单次 '+batchSizes[n]+' 个':'同时投放多种元素'],
+  heat:['加热装置',[10],()=> '加热与点燃'],
+  light:['光照装置',[10],()=> '光照'],
+  electro:['电解装置',[15],()=> '通电'],
+  cat:['催化装置',[15],()=> '催化剂'],
+  press:['高压反应器',[20],()=> '加压'],
+  cold:['冷却装置',[10],()=> '冷却']
+};
+const conditions={点燃:'heat',加热:'heat',光照:'light',通电:'electro',催化:'cat',加压:'press',冷却:'cold'};
+const DB={},items=[],preparable=new Set();
+const parseAtoms=s=>s.match(/[A-Z][a-z]?/g)||[];
+const signature=a=>a.slice().sort().join('.');
+// 原子量最多三位小数。先用整数累加，再保留两位，避免投放顺序影响末位。
+function relativeMass(a){
+ const milli=a.reduce((n,s)=>n+Math.round(elements[s][3]*1000),0);
+ return (Math.round(milli/10)/100).toFixed(2);
+}
+const points=s=>s.split(' ').map(pair=>pair.split(',').map(Number));
+const line=(n,step=1)=>Array.from({length:n},(_,i)=>[step*i,0]);
+function molecule(id,name,seq,links,xy,note,xyz,formula=id){
+  if(Object.hasOwn(DB,id))throw Error('重复的物质编号 '+id);
+  const a=parseAtoms(seq);
+  // 编号从 1 开始。冒号后是键级，i 表示离子配对而非共价键。
+  const bonds=(links?links.split(' '):[]).map(e=>{
+    const [ij,k='1']=e.split(':');const [i,j]=ij.split('-').map(Number);
+    return [i-1,j-1,k==='i'?4:+k];
+  });
+  const flat=typeof xy==='string'?points(xy):xy;
+  const space=xyz?(typeof xyz==='string'?points(xyz):xyz):flat.map(([x,y])=>[x,y,0]);
+  const center=p=>p[0].map((_,i)=>(Math.min(...p.map(v=>v[i]))+Math.max(...p.map(v=>v[i])))/2);
+  const mid=center(space);
+  DB[id]={id,name,a,bonds,flat,space:space.map(v=>v.map((n,i)=>n-mid[i])),formula,note,sig:signature(a),
+    mass:relativeMass(a),ionic:bonds.some(b=>b[2]===4)};
+  items.push(DB[id]);
+  return DB[id];
+}
+const v='0,0 -.79,.61 .79,.61';
+const angle='0,0 -.87,.5 .87,.5';
+const tri='0,0 0,-1 -.87,.5 .87,.5';
+const tetra='0,0 0,-1 -1,0 1,0 0,1';
+const tetra3='0,0,0 0,-1,0 -.817,.333,-.471 .817,.333,-.471 0,.333,.943';
+const pyramid='0,0,0 -.81,.41,-.47 .81,.41,-.47 0,.41,.94';
+const oh='1-2 1-3';
+const four='1-2 1-3 1-4 1-5';
+const three='1-2 1-3 1-4';
+molecule('H2','氢气','HH','1-2',line(2),'最轻的气体分子，由两个氢原子共用一对电子。');
+molecule('O2','氧气','OO','1-2:2',line(2),'空气中的氧气约占总体积的五分之一。');
+molecule('O3','臭氧','OOO','1-2 1-3:2',angle,'氧的同素异形体。这里画出一个共振式，实际两条氧氧键等价。');
+molecule('H2O','水','OHH',oh,v,'弯曲的极性分子，气相键角约为 104.5°。');
+molecule('H2O2','过氧化氢','HOOH','1-2 2-3 3-4','-.85,-.7 -.5,0 .5,0 .85,.7','具有氧氧单键，两个羟基在空间中呈扭转构型。','-.65,-.76,0 -.5,0,0 .5,0,0 .65,.27,.71');
+molecule('N2','氮气','NN','1-2:3',line(2),'氮氮三键很强，是空气中含量最高的气体。');
+molecule('NH3','氨','NHHH',three,tri,'三角锥形的极性分子，是氮肥工业的重要原料。',pyramid);
+molecule('NO','一氧化氮','NO','1-2:2',line(2),'含有未成对电子。图中只表示简化的连接关系。');
+molecule('NO2','二氧化氮','NOO','1-2:2 1-3',angle,'红棕色的弯曲分子，图示为一种简化共振式。');
+molecule('N2O','一氧化二氮','NNO','1-2:3 2-3',line(3),'线形分子，图示为常用共振式，省略形式电荷。');
+molecule('N2O4','四氧化二氮','NNOOOO','1-2 1-3 1-4:2 2-5 2-6:2','-.55,0 .55,0 -1.05,-.87 -1.05,.87 1.05,.87 1.05,-.87','与二氧化氮存在可逆平衡，降温时平衡偏向二聚体。');
+molecule('HNO3','硝酸','NOOOH','1-2:2 1-3 1-4 4-5',tri+' 1.49,-.04','常见强酸。非羟基氧之间存在电子离域，图示为一种共振式。');
+molecule('Cl2','氯气','ClCl','1-2',line(2),'呈黄绿色，氯原子之间形成单键。');
+molecule('HCl','氯化氢','HCl','1-2',line(2),'极性分子，其水溶液俗称盐酸。');
+molecule('HClO','次氯酸','OHCl',oh,v,'弱酸，氢和氯分别连接在中心氧原子上。');
+molecule('CO','一氧化碳','CO','1-2:3',line(2),'具有很强的碳氧键。无色、有毒，图中省略形式电荷。');
+molecule('CO2','二氧化碳','OCO','1-2:2 2-3:2',line(3),'线形分子。两个碳氧键的偶极矩相互抵消。');
+molecule('CH4','甲烷','CHHHH',four,tetra,'正四面体分子，四条碳氢键等价。',tetra3);
+molecule('C2H2','乙炔','HCCH','1-2 2-3:3 3-4',line(4),'两个碳原子以三键连接，四个原子共线。');
+molecule('C2H4','乙烯','CCHHHH','1-2:2 1-3 1-4 2-5 2-6','-.5,0 .5,0 -1,-.87 -1,.87 1,-.87 1,.87','含有碳碳双键，六个原子共面。');
+const ethane='-.6,0 .6,0 -1.4,0 -.6,-.8 -.6,.8 .6,-.8 .6,.8 1.4,0';
+const ethane3='-.6,0,0 .6,0,0 -.88,0,.78 -.88,-.68,-.39 -.88,.68,-.39 .88,-.68,.39 .88,.68,.39 .88,0,-.78';
+molecule('C2H6','乙烷','CCHHHHHH','1-2 1-3 1-4 1-5 2-6 2-7 2-8',ethane,'每个碳都形成四条单键。碳碳单键可以旋转。',ethane3);
+molecule('CH2O','甲醛','COHH','1-2:2 1-3 1-4',tri,'最简单的醛，具有平面结构。');
+molecule('CH3OH','甲醇','COHHHH','1-2 1-3 1-4 1-5 2-6','0,0 1,0 -.8,0 0,-.8 0,.8 1.38,-.68','最简单的醇，含有一个羟基。','0,0,0 1,0,0 -.28,0,.77 -.28,-.67,-.39 -.28,.67,-.39 1.25,-.61,0');
+molecule('C2H5OH','乙醇','CCHHHHHOH','1-2 1-3 1-4 1-5 2-6 2-7 2-8 8-9',ethane+' 1.83,-.65','与甲醚的分子式相同，原子的连接方式不同。',ethane3+' 1.46,-.07,-.96','C2H6O');
+molecule('CH3OCH3','甲醚','COCHHHHHH','1-2 2-3 1-4 1-5 1-6 3-7 3-8 3-9','-1,0 0,-.45 1,0 -1.8,0 -1,-.8 -1,.8 1.8,0 1,-.8 1,.8','又称二甲醚，氧原子连接两个甲基。','-.9,.3,0 0,-.32,0 .9,.3,0 -1.52,-.2,0 -.9,.75,.69 -.9,.75,-.69 1.52,-.2,0 .9,.75,.69 .9,.75,-.69','C2H6O');
+molecule('CH3COOH','乙酸','CCHHHOOH','1-2 1-3 1-4 1-5 2-6:2 2-7 7-8','-.6,0 .6,0 -1.4,0 -.6,-.8 -.6,.8 1.1,-.86 1.1,.86 1.86,.86','食醋的主要酸性成分，含有羧基。','-.6,0,0 .6,0,0 -.88,0,.78 -.88,-.68,-.39 -.88,.68,-.39 1.1,-.86,0 1.1,.86,0 1.86,.86,0');
+const ring=[1,1.8].flatMap(r=>Array.from({length:6},(_,i)=>[r*Math.cos(i*Math.PI/3),r*Math.sin(i*Math.PI/3)]));
+molecule('C6H6','苯','CCCCCCHHHHHH','1-2:2 2-3 3-4:2 4-5 5-6:2 6-1 1-7 2-8 3-9 4-10 5-11 6-12',ring,'平面芳香环。单双键交替是一种画法，真实的六条碳碳键等价。');
+molecule('CCl4','四氯化碳','CClClClCl',four,tetra,'四面体结构，分子的总偶极矩为零。',tetra3);
+molecule('NaH','氢化钠','NaH','1-2:i',line(2),'离子晶体，氢以负一价的氢离子存在。');
+molecule('Na2O','氧化钠','ONaNa','1-2:i 1-3:i','0,0 -1,0 1,0','由钠离子和氧离子组成，图示为一个化学式单位。');
+molecule('NaOH','氢氧化钠','NaOH','1-2:i 2-3',line(3),'钠离子和氢氧根离子组成的强碱。');
+molecule('NaCl','氯化钠','NaCl','1-2:i',line(2),'食盐的主要成分。晶体中每个离子有六个最近邻异号离子。');
+molecule('Na2CO3','碳酸钠','COOONaNa','1-2:2 1-3 1-4 3-5:i 4-6:i',tri+' -1.85,.55 1.85,.55','俗称纯碱，含有平面三角形的碳酸根。');
+molecule('NaHCO3','碳酸氢钠','COOONaH','1-2:2 1-3 1-4 3-5:i 4-6',tri+' -1.85,.55 1.5,-.05','俗称小苏打，碳酸氢根可与酸反应放出二氧化碳。');
+molecule('H2S','硫化氢','SHH',oh,'0,0 -.72,.70 .72,.70','弯曲构型，键角比水小。');
+molecule('SO2','二氧化硫','SOO','1-2:2 1-3:2',angle,'弯曲的极性分子，两条硫氧键等价。');
+molecule('SO3','三氧化硫','SOOO','1-2:2 1-3:2 1-4:2',tri,'单体具有平面三角形结构。');
+molecule('H2SO4','硫酸','SOOOOHH','1-2:2 1-3:2 1-4 1-5 4-6 5-7',tetra+' 1.45,-.6 .6,1.4','中心硫原子周围有四个氧原子，呈四面体排列。',tetra3+' 1.3,-.2,-.65 .57,.06,1.3');
+molecule('CS2','二硫化碳','SCS','1-2:2 2-3:2',line(3),'线形分子，与二氧化碳具有相似的骨架。');
+molecule('PH3','磷化氢','PHHH',three,tri,'三角锥形分子，磷原子带有一对孤电子。','0,0,0 -.73,.56,-.41 .73,.56,-.41 0,.56,.82');
+molecule('PCl3','三氯化磷','PClClCl',three,tri,'三个氯原子和中心磷原子组成三角锥。',pyramid);
+molecule('H3PO4','磷酸','POOOOHHH','1-2:2 1-3 1-4 1-5 3-6 4-7 5-8',tetra+' -1.48,-.56 1.48,-.56 .6,1.34','三元酸。四个氧原子围绕磷原子，三个羟基可以逐级解离。',tetra3+' -1.31,-.19,-.65 1.31,-.19,-.65 .57,.06,1.3');
+molecule('PCl5','五氯化磷','PClClClClCl','1-2 1-3 1-4 1-5 1-6','0,0 0,-1 -.96,-.31 -.59,.81 .59,.81 .96,-.31','气相单体呈三角双锥形，二维只画连接关系。','0,0,0 0,-1,0 -.86,0,-.5 0,1,0 0,0,1 .86,0,-.5');
+const reactions=[];
+function reaction(inputs,conditions,outputs,observation){
+ const parts=s=>s?s.split(' '):[];
+ reactions.push({inputs:parts(inputs),conditions:parts(conditions),outputs:parts(outputs),observation});
+ for(const id of parts(outputs))preparable.add(id);
+}
+// 使用最简整数系数。只记录反应条件类别，不模拟产率、速率或副反应。
+reaction('H2 H2 O2','点燃','H2O H2O','释放能量，生成水蒸气。');
+reaction('H2O H2O','通电','H2 H2 O2','产生两种气体，体积比约为 2∶1。');
+reaction('H2O2 H2O2','催化','H2O H2O O2','出现气泡，生成氧气。');
+reaction('O3 O3','加热','O2 O2 O2','臭氧分解，生成氧气。');
+reaction('N2 H2 H2 H2','加热 加压 催化','NH3 NH3','合成氨是可逆反应，图中记录正向变化。');
+reaction('NO NO O2','','NO2 NO2','无色气体转为红棕色。');
+reaction('NO2 NO2','冷却','N2O4','二聚平衡向右移动，颜色变浅。');
+reaction('N2O4','加热','NO2 NO2','颜色逐渐加深，可逆平衡向二氧化氮移动。');
+reaction('NO2 NO2 NO2 H2O','','HNO3 HNO3 NO','二氧化氮和水反应生成硝酸和一氧化氮。');
+reaction('H2 Cl2','光照','HCl HCl','生成氯化氢。');
+reaction('Cl2 H2O','','HCl HClO','氯气与水发生可逆反应，图示为正向变化。');
+reaction('CO CO O2','点燃','CO2 CO2','一氧化碳被氧化为二氧化碳。');
+reaction('CH4 O2 O2','点燃','CO2 H2O H2O','完全燃烧，生成二氧化碳和水。');
+reaction('C2H4 H2','加热 催化','C2H6','碳碳双键发生加成，生成乙烷。');
+reaction('C2H4 H2O','加热 加压 催化','C2H5OH','水加成到双键上，生成乙醇。');
+reaction('CH3OH CH3OH','加热 催化','CH3OCH3 H2O','两分子甲醇发生分子间脱水。');
+reaction('NaOH HCl','','NaCl H2O','水溶液中发生酸碱中和。');
+reaction('Na2O H2O','','NaOH NaOH','碱性氧化物与水反应形成碱。');
+reaction('NaOH NaOH CO2','','Na2CO3 H2O','碱充足时，生成碳酸钠。');
+reaction('Na2CO3 H2O CO2','','NaHCO3 NaHCO3','继续吸收二氧化碳，形成碳酸氢钠。');
+reaction('NaOH CO2','','NaHCO3','按一比一的配比，得到碳酸氢钠。');
+reaction('NaHCO3 NaHCO3','加热','Na2CO3 H2O CO2','碳酸氢钠受热分解并产生气体。');
+reaction('SO2 SO2 O2','加热 催化','SO3 SO3','二氧化硫被进一步氧化，反应可逆。');
+reaction('SO3 H2O','','H2SO4','模型中的形式化合反应，释放大量热。');
+reaction('PCl3 Cl2','','PCl5','磷的氧化态由 +3 升至 +5。');
+reaction('PCl5 H2O H2O H2O H2O','','H3PO4 HCl HCl HCl HCl HCl','完全水解的总反应。');
+const subs=s=>s.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[+d]);
+const formula=id=>subs(DB[id].formula);
+const countAtoms=ids=>ids.reduce((n,id)=>n+DB[id].a.length,0);
+const displayID=id=>subs(DB[id].short||id);
+const composition=ids=>[...new Set(ids)].map(id=>{const n=ids.filter(k=>k===id).length;return(n===1?'':n)+displayID(id)}).join(' + ');
+const equation=r=>composition(r.inputs)+' → '+composition(r.outputs);
+
+// 只追加图鉴和反应。旧版存档使用化学式编号和原有的反应序号。
+const sodiumSalt=(()=>{
+ const pflat=[[0,-1.68],[-1.46,.84],[1.46,.84],[0,0]];
+ const pspace=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(p=>p.map(t=>t*.45));
+ const edges4=[[1,2],[2,3],[3,1],[1,4],[2,4],[3,4]];
+ const cycle=(n,r)=>Array.from({length:n},(_,i)=>[Math.sin(2*Math.PI*i/n)*r,-Math.cos(2*Math.PI*i/n)*r]);
+ const cycleBonds=n=>Array.from({length:n},(_,i)=>(i+1)+'-'+(i===n-1?1:i+2)).join(' ');
+ molecule('P4','白磷','PPPP',edges4.map(pair=>pair.join('-')).join(' '),pflat,
+  '四个磷原子占据正四面体的四个顶点。每个磷连接另外三个磷，一共有六条 P—P 单键。',pspace);
+ const oct=cycle(8,1.28);
+ molecule('S8','环八硫','SSSSSSSS',cycleBonds(8),oct,
+  '常温下常见的硫单质由八元环分子组成。相邻硫原子交替位于环的平均平面上下，形成冠状结构。',
+  oct.map(([x,y],i)=>[x,y,i%2?.269:-.269]));
+ molecule('N2O3','三氧化二氮','NNOOO','1-2 1-3:2 2-4:2 2-5',
+  '-.79,0 .79,0 -1.16,-.91 1.28,-.86 1.28,.86',
+  '这里采用气相不对称结构 ON—NO₂。两个氮之间有一条较长的弱键，图中省略形式电荷。');
+ molecule('N2O5','五氧化二氮','ONNOOOO','1-2 1-3 2-4:2 2-5 3-6:2 3-7',
+  '0,-.54 -1,0 1,0 -1.85,-.48 -1,1 1.85,-.48 1,1',
+  '气相中两个 NO₂ 基团由一个桥氧连接。固态通常由硝酰阳离子和硝酸根离子组成。',
+  '0,-.54,0 -1,0,0 1,0,0 -1.82,-.42,.36 -1.04,.95,-.36 1.82,-.42,-.36 1.04,.95,.36');
+ molecule('HNO2','亚硝酸','NOOH','1-2:2 1-3 3-4','0,0 -.84,.56 .84,.56 1.47,.09',
+  '一元弱酸。氮为 +3 价，氢连接在氧上。图中展示一种平面构象。');
+ molecule('HClO2','亚氯酸','ClOOH','1-2:2 1-3 3-4','0,0 -.78,.62 .78,.62 1.44,.21',
+  '氯为 +3 价。两个氧中有一个与氢相连。');
+ molecule('HClO3','氯酸','ClOOOH','1-2:2 1-3:2 1-4 4-5',tri+' 1.47,-.03',
+  '氯为 +5 价。中心氯周围三个氧呈三角锥形排列。',pyramid+' .68,.15,1.21');
+ molecule('HClO4','高氯酸','ClOOOOH','1-2:2 1-3:2 1-4:2 1-5 5-6',tetra+' .62,1.42',
+  '又名过氯酸。氯为 +7 价，四个氧围绕氯近似呈四面体排列。',tetra3+' .61,.12,1.29');
+ molecule('Cl2O','一氧化二氯','OClCl',oh,angle,'氧位于两个氯原子之间，是次氯酸的酸酐。');
+ molecule('ClO2','二氧化氯','ClOO','1-2:2 1-3:2',angle,'弯曲的自由基分子，图中仅示意连接关系，两个氯氧键等价。');
+ molecule('NH2OH','羟胺','NOHHH','1-2 1-3 1-4 2-5','-.5,0 .5,0 -1,-.63 -1,.63 .91,-.6',
+  '氨分子中的一个氢被羟基取代。','-.5,0,0 .5,0,0 -.8,-.65,.36 -.8,.65,.36 .83,-.2,-.64');
+ molecule('N2H4','肼','NNHHHH','1-2 1-3 1-4 2-5 2-6','-.5,0 .5,0 -1,-.65 -1,.65 1,-.65 1,.65',
+  '又称联氨。氮氮单键两侧的氨基在空间中呈扭转构型。','-.5,0,0 .5,0,0 -.8,-.63,.34 -.8,.63,.34 .8,.34,-.63 .8,.34,.63');
+ molecule('H2CO3','碳酸','COOOHH','1-2:2 1-3 1-4 3-5 4-6',tri+' -1.49,-.04 1.49,-.04',
+  '二元弱酸。溶于水的二氧化碳只有一小部分水合为碳酸。');
+ molecule('H2SO3','亚硫酸','SOOOHH','1-2:2 1-3 1-4 3-5 4-6',tri+' -1.49,-.04 1.49,-.04',
+  '中学化学中常用这个化学式表示二氧化硫与水形成的酸性体系。水溶液中的微粒种类更复杂。',pyramid+' 1.35,-.15,-.53 .65,.15,1.25');
+ molecule('H3PO3','亚磷酸','PHOOOHH','1-2 1-3:2 1-4 1-5 4-6 5-7',tetra+' 1.45,-.56 .61,1.4',
+  '含一个 P—H 键和两个羟基，在水中表现为二元酸。',tetra3+' 1.31,-.19,-.65 .57,.06,1.3');
+ molecule('H3PO2','次磷酸','PHHOOH','1-2 1-3 1-4:2 1-5 5-6',tetra+' .61,1.4',
+  '仅一个氢与氧相连，是一元酸。另两个氢直接连接磷。',tetra3+' .57,.06,1.3');
+ // 磷氧笼：六条 P—P 边分别替换成 P—O—P，再按需增加四个端氧。
+ for(const ten of [false,true]){
+  const a=pspace.map(p=>p.map(x=>x*1.36)),b=pflat.map(p=>p.map(x=>x*1.84)),links=[];
+  edges4.forEach(([u,v],i)=>{
+   const mid=(p,t)=>p[u-1].map((x,k)=>(x+p[v-1][k])*t/2);
+   b.push(mid(b,1));a.push(mid(a,1.51));links.push(u+'-'+(i+5),v+'-'+(i+5));
+  });
+  if(ten)for(let i=0;i<4;i++){
+   links.push((i+1)+'-'+(11+i)+':2');a.push(a[i].map(x=>x*1.84));
+   b.push(i===3?[0,.79]:b[i].map(x=>x*1.34));
+  }
+  molecule(ten?'P4O10':'P4O6',ten?'十氧化四磷':'六氧化四磷','PPPP'+'O'.repeat(ten?10:6),links.join(' '),b,
+   ten?'常称五氧化二磷，P₂O₅ 是最简式。笼状分子含六个桥氧和四个端氧。':'常称三氧化二磷。六个氧分别桥连四面体的六对磷原子。',a);
+ }
+ molecule('Na2O2','过氧化钠','NaOONa','1-2:i 2-3 3-4:i',line(4),'含过氧根，两个氧的平均氧化数均为 −1。');
+ molecule('Na2S','硫化钠','NaSNa','1-2:i 2-3:i',line(3),'两个钠离子和一个硫离子构成一个化学式单位。');
+ molecule('NaHS','硫氢化钠','NaSH','1-2:i 2-3',line(3),'由钠离子和硫氢根离子组成。');
+ molecule('NH4Cl','氯化铵','NHHHHCl',four+' 1-6:i',tetra+' 1.21,-1.21',
+  '铵根为四面体。虚线表示整个铵根和氯离子的配对，氮上没有第五条共价键。',tetra3+' 1.62,-.53,.55');
+ // 从已经定义的酸构造钠盐，保留酸根的共价骨架和三维构象。
+ function sodium(id,name,acid,n,note){
+  const src=DB[acid],a=src.a.slice(),flat=src.flat.map(p=>[...p]),xyz=src.space.map(p=>[...p]);
+  const bonds=src.bonds.map(([u,v,k])=>{
+   if(n&&a[u]==='O'&&a[v]==='H'){
+    n--;a[v]='Na';k=4;
+    for(const coords of [flat,xyz])coords[v]=coords[v].map((x,j)=>coords[u][j]+(x-coords[u][j])*1.39);
+   }
+   return (u+1)+'-'+(v+1)+(k===1?'':k===4?':i':':'+k);
+  });
+  if(n)throw Error('缺少羟基 '+id);
+  molecule(id,name,a.join(''),bonds.join(' '),flat,note||'由钠离子与相应的酸根离子组成。虚线仅表示离子配对。',xyz);
+ }
+ // 次氯酸在原库里按 O、H、Cl 的次序记载。
+ for(const [id,name,acid,n=1] of [
+  ['NaNO2','亚硝酸钠','HNO2'],['NaNO3','硝酸钠','HNO3'],
+  ['NaClO','次氯酸钠','HClO'],['NaClO2','亚氯酸钠','HClO2'],['NaClO3','氯酸钠','HClO3'],['NaClO4','高氯酸钠','HClO4'],
+  ['NaHSO3','亚硫酸氢钠','H2SO3'],['Na2SO3','亚硫酸钠','H2SO3',2],
+  ['NaHSO4','硫酸氢钠','H2SO4'],['Na2SO4','硫酸钠','H2SO4',2],
+  ['NaH2PO4','磷酸二氢钠','H3PO4'],['Na2HPO4','磷酸氢二钠','H3PO4',2],['Na3PO4','磷酸钠','H3PO4',3],
+  ['CH3COONa','乙酸钠','CH3COOH']
+ ])sodium(id,name,acid,n);
+ return sodium;
+})();
+// 仅对指定的有机物骨架补全氢原子，避免把任意配比误记为发现。
+// skeleton 使用一基下标。未指定骨架键时按直链连接。所有单键取代基显式列出。
+const organicTools=(()=>{
+ const tau=2*Math.PI, valence={C:4,O:2,N:3,Cl:1,S:2};
+ const pathBonds=(n,first=1)=>Array.from({length:n-1},(_,i)=>[i+1,i+2,i===0?first:1]);
+ const zig=n=>Array.from({length:n},(_,i)=>[i*1.23,i%2?.74:0]);
+ function skeleton(id,name,seq,note,positions,links,formula=id,short){
+  const a=parseAtoms(seq),n=a.length;
+  const flat=positions||zig(n),space=flat.map(([x,y])=>[x,y,0]);
+  const b=links||pathBonds(n),edges=b.map(([i,j,k=1])=>i+'-'+j+(k===1?'':':'+k));
+  for(let i=0;i<n;i++){
+   const near=b.filter(([u,v])=>u===i+1||v===i+1);
+   const h=valence[a[i]]-near.reduce((s,[,,k=1])=>s+k,0);
+   if(!Number.isInteger(h)||h<0)throw Error('化合价错误 '+id);
+   if(!h)continue;
+   const [x,y]=flat[i];
+   const angles=near.map(([u,v])=>{const pt=flat[u+v-i-2];return Math.atan2(pt[1]-y,pt[0]-x)}).sort((u,v)=>u-v);
+   const gaps=angles.map((a,j)=>(j===angles.length-1?angles[0]+tau:angles[j+1])-a);
+   const j=gaps.indexOf(Math.max(...gaps)),mid=angles[j]+gaps[j]/2;
+   let dirs=Array.from({length:h},(_,k)=>angles[j]+gaps[j]*(k+1)/(h+1));
+   if(h===1&&near.length===1&&['O','S'].includes(a[i])){
+    const score=t=>Math.min(...flat.map(([px,py],j)=>i===j?Infinity:Math.hypot(x+.83*Math.cos(t)-px,y+.83*Math.sin(t)-py)));
+    dirs=[score(mid-1.22)>score(mid+1.22)?mid-1.22:mid+1.22];
+   }
+   for(const [k,angle] of dirs.entries()){
+    const l=a[i]==='O'?.79:.86;
+    const pos=[x+l*Math.cos(angle),y+l*Math.sin(angle)];
+    flat.push(pos);a.push('H');edges.push((i+1)+'-'+a.length);
+    let point=[...pos,0];
+    if(h===3){
+     const t=k*tau/3+.25,perp=Math.sqrt(8/9)*Math.cos(t);
+     point=[x+l*(Math.cos(mid)/3-Math.sin(mid)*perp),y+l*(Math.sin(mid)/3+Math.cos(mid)*perp),l*Math.sqrt(8/9)*Math.sin(t)];
+    }else if(h===2&&near.length===2){
+     point=[x+l*Math.cos(mid)/Math.sqrt(3),y+l*Math.sin(mid)/Math.sqrt(3),(k?1:-1)*l*Math.sqrt(2/3)];
+    }else if(h===1&&near.length===3&&a[i]==='C'){
+     point=[x+.23*Math.cos(mid),y+.23*Math.sin(mid),.85*(i%2?1:-1)];
+    }
+    space.push(point);
+   }
+  }
+  const m=molecule(id,name,a.join(''),edges.join(' '),flat,note,space,formula);
+  if(short)m.short=short;
+  return m;
+ }
+ const stems='〇甲乙丙丁戊己庚辛壬癸';
+ for(let n=3;n<=10;n++){
+  const cs='C'.repeat(n),label=stems[n];
+  skeleton('C'+n+'H'+(2*n+2),(n===3?'':'正')+label+'烷',cs,'含 '+n+' 个碳原子的直链烷烃，碳链在空间中呈锯齿形。');
+  if(n>6)continue;
+  const stem=n===3?label:'1-'+label;
+  skeleton('C'+n+'H'+(2*n),stem+'烯',cs,'双键位于碳链端部。双键两端的碳及其直接连接的原子共面。',zig(n),pathBonds(n,2));
+  const linear=zig(n);linear[0]=[0,0];linear[1]=[1.23,0];
+  skeleton('C'+n+'H'+(2*n-2),stem+'炔',cs,'末端含有一个碳碳三键，三键两端的碳采用 sp 杂化。',linear,pathBonds(n,3));
+  skeleton('C'+n+'H'+(2*n+1)+'OH','1-'+label+'醇','O'+cs,'羟基位于未支化碳链的末端，属于伯醇。',null,null,'C'+n+'H'+(2*n+2)+'O');
+  skeleton('C'+(n-1)+'H'+(2*n-1)+'CHO',label+'醛','O'+cs,'含末端醛基，醛基中的碳直接连接一个氢。',zig(n+1),pathBonds(n+1,2),'C'+n+'H'+(2*n)+'O');
+  const acid=zig(n+1);acid.push([1.23,2]);
+  skeleton('C'+(n-1)+'H'+(2*n-1)+'COOH',label+'酸','O'+cs+'O','含有一个羧基，是饱和一元羧酸。',acid,[...pathBonds(n+1,2),[2,n+2]],'C'+n+'H'+(2*n)+'O2');
+ }
+ skeleton('CH3CHCH3CH3','异丁烷','CCCC','又名 2-甲基丙烷。中心碳连接三个甲基。',[[0,0],[1.28,.74],[2.56,0],[1.28,2.2]],[[1,2],[2,3],[2,4]],'C4H10','(CH3)3CH');
+ skeleton('CH3CHCH3CH2CH3','异戊烷','CCCCC','又名 2-甲基丁烷，碳链上有一个甲基支链。',[...zig(4),[1.23,2.22]],[...pathBonds(4),[2,5]],'C5H12','(CH3)2CHCH2CH3');
+ const neo=skeleton('CCH3CH3CH3CH3','新戊烷','CCCCC','中心碳与四个甲基相连，分子具有高度对称性。',[[0,0],[1.58,0],[-1.58,0],[0,1.58],[0,-1.58]],[[1,2],[1,3],[1,4],[1,5]],'C5H12','C(CH3)4');
+ // 四面体中心向四个顶点延伸四个甲基。
+ neo.space=[[0,0,0],...[1,2,3,4].map(i=>points(tetra3)[i].map(t=>t*1.55))];
+ for(let i=1;i<=4;i++){
+  const axis=neo.space[i].map(t=>t/1.55);
+  for(let j=1;j<=4;j++)if(j!==i)neo.space.push(axis.map((t,k)=>t*1.55-neo.space[j][k]*.55));
+ }
+ skeleton('CH3CHCHCH3','2-丁烯','CCCC','双键位于碳链中部。本章按连接方式收录，顺反异构不另计。',zig(4),[[1,2],[2,3,2],[3,4]],'C4H8','CH3CH=CHCH3');
+ skeleton('CH3CCCH3','2-丁炔','CCCC','碳碳三键位于中间，四个碳共线。',line(4,1.36),[[1,2],[2,3,3],[3,4]],'C4H6','CH3C≡CCH3');
+ skeleton('CH3CHO','乙醛','OCC','最简单的带有甲基的醛。',zig(3),pathBonds(3,2),'C2H4O');
+ skeleton('HCOOH','甲酸','OCO','又称蚁酸，是最简单的羧酸。',zig(3),pathBonds(3,2),'CH2O2');
+ skeleton('CH3COCH3','丙酮','CCCO','最简单的酮。羰基碳连接两个甲基。',[...zig(3),[1.23,2]],[[1,2],[2,3],[2,4,2]],'C3H6O');
+ skeleton('CH3CHOHCH3','2-丙醇','CCCO','又称异丙醇，羟基位于中间的碳原子上。',[...zig(3),[1.23,2.16]],[[1,2],[2,3],[2,4]],'C3H8O','(CH3)2CHOH');
+ skeleton('CH3OC2H5','甲乙醚','COCC','氧两端分别连接甲基和乙基。',null,null,'C3H8O');
+ skeleton('C2H5OC2H5','乙醚','CCOCC','氧两端分别连接一个乙基。',null,null,'C4H10O');
+ skeleton('HCOOCH3','甲酸甲酯','OCOC','与乙酸互为官能团异构体。',zig(4),pathBonds(4,2),'C2H4O2');
+ skeleton('CH3COOCH3','乙酸甲酯','CCOCO','酯基两侧各连一个甲基。',[...zig(4),[1.23,2.05]],[...pathBonds(4),[2,5,2]],'C3H6O2');
+ skeleton('CH3COOC2H5','乙酸乙酯','CCOCCO','乙酸和乙醇对应的酯，含有酯基。',[...zig(5),[1.23,2.05]],[...pathBonds(5),[2,6,2]],'C4H8O2');
+ skeleton('C2H6O2','乙二醇','OCCO','两个相邻的碳原子各连接一个羟基。');
+ skeleton('C3H8O3','甘油','OCCCOO','又称丙三醇，三个碳原子各连接一个羟基。',[...zig(5),[2.46,-1.38]],[...pathBonds(5),[3,6]]);
+ skeleton('CH3Cl','氯甲烷','CCl','甲烷中的一个氢被氯替代。');
+ skeleton('CH2Cl2','二氯甲烷','ClCCl','含两条碳氯键，碳周围为四面体排列。');
+ molecule('CHCl3','三氯甲烷','CHClClCl',four,tetra,'又称氯仿。三个氯和一个氢连接中心碳。',tetra3);
+ skeleton('C2H5Cl','氯乙烷','CCCl','乙烷的一氯取代物。');
+ skeleton('CH3NH2','甲胺','CN','氨分子中的一个氢由甲基取代。');
+ skeleton('C2H5NH2','乙胺','CCN','含一个氨基的伯胺。',null,null,'C2H7N');
+ skeleton('CH3NHCH3','二甲胺','CNC','氮上连接两个甲基和一个氢。',null,null,'C2H7N');
+ skeleton('CH3CN','乙腈','CCN','末端含碳氮三键，两个碳和氮共线。',line(3,1.36),[[1,2],[2,3,3]],'C2H3N');
+ skeleton('CON2H4','尿素','NCNO','又称碳酰二胺，羰基碳连接两个氨基。',[...zig(3),[1.23,2]],[[1,2],[2,3],[2,4,2]],'CH4N2O','CO(NH2)2');
+ skeleton('NH2CH2COOH','甘氨酸','NCCOO','最简单的 α-氨基酸。图中画出中性结构，固态通常以两性离子存在。',[...zig(4),[2.46,-1.29]],[...pathBonds(4),[3,5,2]],'C2H5NO2');
+ // 开链六碳糖，羟基位置在图中只表示连接顺序。
+ for(const ketone of [false,true]){
+  const xy=Array.from({length:6},(_,i)=>[1.58*i,i%2?.46:0]);
+  const joins=pathBonds(6);
+  for(let i=0;i<6;i++){
+   xy.push([i*1.58,i%2?1.94:-1.48]);joins.push([i+1,i+7,i===(ketone?1:0)?2:1]);
+  }
+  const id=ketone?'CH2OHCOC4H9O4':'C6H12O6';
+  const sugar=skeleton(id,ketone?'果糖':'葡萄糖','CCCCCCOOOOOO',
+    (ketone?'酮己糖，开链式的羰基在第二个碳上。':'醛己糖，开链式具有末端醛基。')+'这里用开链骨架表示，水溶液中以环状结构为主，本章不区分立体异构。',xy,joins,'C6H12O6');
+  sugar.short=ketone?'果糖':'葡萄糖';
+ }
+ // 苯环衍生物使用统一的凯库勒式。
+ for(const [id,name,tail,extra,desc,formula] of [
+  ['C6H5CH3','甲苯','C',[],'苯环连接一个甲基。','C7H8'],
+  ['C6H5OH','苯酚','O',[],'羟基直接连在芳香环上。','C6H6O'],
+  ['C6H5Cl','氯苯','Cl',[],'苯环上的一个氢被氯替代。','C6H5Cl'],
+  ['C6H5NH2','苯胺','N',[],'苯环直接连接一个氨基。','C6H7N'],
+  ['C6H5COOH','苯甲酸','COO',[[7,8,2],[7,9]],'苯环与羧基相连。','C7H6O2']
+ ]){
+  const xy=ring.slice(0,6).map(p=>p.map(t=>t*1.41));xy.push([2.96,0]);
+  if(extra.length)xy.push([3.64,-1.09],[3.64,1.09]);
+  skeleton(id,name,'CCCCCC'+tail,desc,xy,[[1,2,2],[2,3],[3,4,2],[4,5],[5,6,2],[6,1],[1,7],...extra],formula);
+ }
+ return {skeleton,pathBonds,zig};
+})();
+// 新实验从旧存档中的第 27 条开始。可逆体系只记录指定方向。
+reaction('NO NO2','冷却','N2O3','低温平衡有利于形成三氧化二氮。');
+reaction('N2O3 H2O','','HNO2 HNO2','三氧化二氮是亚硝酸的酸酐。');
+reaction('N2O5 H2O','','HNO3 HNO3','五氧化二氮是硝酸的酸酐。');
+reaction('NO2 NO2 H2O','冷却','HNO2 HNO3','记录二氧化氮与水反应的初始产物，不继续计算亚硝酸的分解。');
+reaction('N2O3','加热','NO NO2','三氧化二氮解离为两种氮氧化物。');
+reaction('Cl2O H2O','','HClO HClO','一氧化二氯与水对应生成次氯酸。');
+reaction('P4O6 H2O H2O H2O H2O H2O H2O','','H3PO3 H3PO3 H3PO3 H3PO3','笼状氧化物完全水合，生成亚磷酸。');
+reaction('P4O10 H2O H2O H2O H2O H2O H2O','','H3PO4 H3PO4 H3PO4 H3PO4','记录完全水合生成正磷酸的总反应。');
+reaction('PCl3 H2O H2O H2O','','H3PO3 HCl HCl HCl','水解的总反应中，磷保持 +3 价。');
+reaction('CO2 H2O','','H2CO3','少量二氧化碳水合形成碳酸，体系存在可逆平衡。');
+reaction('H2CO3','加热','CO2 H2O','升温时二氧化碳从水中逸出。');
+reaction('SO2 H2O','','H2SO3','按中学常用的简化式记录二氧化硫在水中的平衡。');
+reaction('NH3 HCl','','NH4Cl','酸碱反应形成铵盐，铵根带一个单位正电荷。');
+reaction('NH4Cl NaOH','加热','NH3 NaCl H2O','铵根和氢氧根反应，生成氨和水。');
+reaction('Na2O2 Na2O2 H2O H2O','','NaOH NaOH NaOH NaOH O2','按总反应记录氧气的生成。');
+reaction('Na2O2 Na2O2 CO2 CO2','','Na2CO3 Na2CO3 O2','吸收二氧化碳的同时释放氧气。');
+reaction('NaHCO3 HCl','','NaCl CO2 H2O','碳酸氢根遇酸释放二氧化碳。');
+reaction('Na2CO3 HCl HCl','','NaCl NaCl CO2 H2O','碳酸根与足量酸反应，产生气泡。');
+reaction('Na2CO3 HCl','','NaHCO3 NaCl','按一比一计量，碳酸根接受一个质子。');
+reaction('NaHCO3 NaOH','','Na2CO3 H2O','碳酸氢根与氢氧根反应形成碳酸根。');
+for(const [acid,salt] of [
+ ['HNO2','NaNO2'],['HNO3','NaNO3'],['HClO','NaClO'],['HClO2','NaClO2'],['HClO3','NaClO3'],['HClO4','NaClO4'],
+ ['H2SO3','NaHSO3'],['NaHSO3','Na2SO3'],['H2SO4','NaHSO4'],['NaHSO4','Na2SO4'],
+ ['H3PO4','NaH2PO4'],['NaH2PO4','Na2HPO4'],['Na2HPO4','Na3PO4'],
+ ['H2S','NaHS'],['NaHS','Na2S'],['CH3COOH','CH3COONa']
+])reaction(acid+' NaOH','',salt+' H2O','按一个当量的碱计算，形成'+DB[salt].name+'和水。');
+for(const [acid,salt,n] of [['H2SO3','Na2SO3',2],['H2SO4','Na2SO4',2],['H3PO4','Na2HPO4',2],['H3PO4','Na3PO4',3],['H2S','Na2S',2]]){
+ reaction(acid+' NaOH'.repeat(n),'',salt+' H2O'.repeat(n),'氢氧根与可电离的氢按配比反应，形成'+DB[salt].name+'。');
+}
+reaction('SO2 NaOH','','NaHSO3','一份二氧化硫与一份氢氧化钠对应形成酸式盐。');
+reaction('SO2 NaOH NaOH','','Na2SO3 H2O','氢氧化钠充足时形成亚硫酸钠。');
+reaction('Na2SO3 Na2SO3 O2','','Na2SO4 Na2SO4','亚硫酸根被氧化为硫酸根。');
+reaction('CH3COOH NaHCO3','','CH3COONa CO2 H2O','乙酸和碳酸氢钠反应，释放二氧化碳。');
+reaction('CH3COOH C2H5OH','加热 催化','CH3COOC2H5 H2O','酯化平衡的正向反应。');
+reaction('CH3COOH CH3OH','加热 催化','CH3COOCH3 H2O','羧酸与醇生成酯和水，反应可逆。');
+reaction('HCOOH CH3OH','加热 催化','HCOOCH3 H2O','甲酸与甲醇发生酯化。');
+reaction('CH3COOC2H5 NaOH','加热','CH3COONa C2H5OH','酯在碱性条件下水解。');
+reaction('C3H6 H2','加热 催化','C3H8','双键加氢形成饱和烃。');
+reaction('C3H6 H2O','加热 加压 催化','CH3CHOHCH3','按酸催化水合的主要产物记录。');
+reaction('C4H8 H2','加热 催化','C4H10','碳骨架保持不变，双键变为单键。');
+reaction('CH3CHCHCH3 H2','加热 催化','C4H10','两种直链丁烯加氢，都能得到相同的直链烷烃。');
+reaction('C6H12O6','催化','C2H5OH C2H5OH CO2 CO2','酒精发酵的简化总式。这里只记录物质转化。');
+reaction('P4 O2 O2 O2','点燃','P4O6','氧不足时的理想化总反应，磷的氧化态升至 +3。');
+reaction('P4 O2 O2 O2 O2 O2','点燃','P4O10','氧充足时的理想化总反应，磷的氧化态升至 +5。');
+// 氯胺系列仅收录分子结构。氯原子与中心氮形成共价单键。
+{
+ const names=['一氯胺','二氯胺','三氯化氮'];
+ const sequences=['NClHH','NClClH','NClClCl'];
+ const notes=[
+  '又名氯胺。氮连接两个氢和一个氯，三个键与氮上的一对孤电子决定了三角锥形构型。',
+  '氮连接一个氢和两个氯。与一氯胺相比，少一条氮氢键，多一条氮氯键。',
+  '又称三氯胺。氮位于三角锥的顶点，与三个氯各形成一条单键，并保留一对孤电子。'
+ ];
+ ['NH2Cl','NHCl2','NCl3'].forEach((id,i)=>{
+  const seq=sequences[i],symbols=parseAtoms(seq);
+  const xyz=points(pyramid).map((v,j)=>v.map(x=>x*(symbols[j]==='Cl'?1.25:.78)));
+  molecule(id,names[i],seq,three,tri,notes[i],xyz);
+ });
+}
+// 用相应钠盐的阴离子骨架生成化学式单位。虚线代表离子间作用，不计入氮的共价键数。
+{
+ const offsets=points(tetra3).slice(1);
+ function ammonium(id,name,parent,acid,description){
+  const template=DB[parent];
+  const a=template.a.slice(),xy=template.flat.map(p=>p.slice()),xyz=template.space.map(p=>p.slice());
+  const links=template.bonds.map(([i,j,k])=>(i+1)+'-'+(j+1)+(k===4?':i':k===1?'':':'+k));
+  let count=0;
+  for(const [i,symbol] of template.a.entries()){
+   if(symbol!=='Na')continue;
+   count++;a[i]='N';
+   const [u,v]=template.bonds.find(([x,y,k])=>k===4&&(x===i||y===i));
+   const o=u+v-i;
+   for(const coords of [xy,xyz]){
+    const dir=coords[i].map((x,j)=>x-coords[o][j]),len=Math.hypot(...dir);
+    coords[i]=coords[o].map((x,j)=>x+1.78*dir[j]/len);
+   }
+   const angle=Math.atan2(xy[i][1]-xy[o][1],xy[i][0]-xy[o][0]);
+   for(let h=0;h<4;h++){
+    const theta=angle+Math.PI*(h+.5)/2;
+    xy.push([xy[i][0]+.82*Math.cos(theta),xy[i][1]+.82*Math.sin(theta)]);
+    xyz.push(xyz[i].map((x,j)=>x+.82*offsets[h][j]));
+    a.push('H');links.push((i+1)+'-'+a.length);
+   }
+  }
+  molecule(id,name,a.join(''),links.join(' '),xy,description+' 每个铵根均为正四面体，虚线表示离子配对。',xyz);
+  reaction(acid+' NH3'.repeat(count),'',id,'按酸碱中和的总式记录，'+(count===1?'一个':'两个')+'氨分子接受质子，形成'+name+'。');
+ }
+ ammonium('NH4HCO3','碳酸氢铵','NaHCO3','H2CO3','一个铵根与一个碳酸氢根配对，阴离子保留一个可电离的氢。');
+ ammonium('(NH4)2CO3','碳酸铵','Na2CO3','H2CO3','两个铵根与一个碳酸根组成一个化学式单位。');
+ ammonium('NH4HSO4','硫酸氢铵','NaHSO4','H2SO4','硫酸氢根带一个单位负电荷，与铵根按一比一配对。');
+ ammonium('(NH4)2SO4','硫酸铵','Na2SO4','H2SO4','硫酸根带两个单位负电荷，对应两个铵根。');
+ ammonium('NH4H2PO4','磷酸二氢铵','NaH2PO4','H3PO4','磷酸二氢根保留两个羟基，带一个单位负电荷。');
+ ammonium('(NH4)2HPO4','磷酸氢二铵','Na2HPO4','H3PO4','磷酸氢根保留一个羟基，带两个单位负电荷。');
+ ammonium('CH3COONH4','乙酸铵','CH3COONa','CH3COOH','乙酸根与铵根按一比一配对，乙酸根中的两个碳氧键等价。');
+}
+
+// 第一章增补。新物质和反应都追加到末尾，旧档的反应序号保持不变。
+{
+ const hn=molecule('HN3','叠氮酸','HNNN','1-2 2-3:2 3-4:2',
+  '-.34,-.78 0,0 1.10,0 2.13,-.16',
+  '氢连在氮链末端，三个氮原子接近共线。图中展示一种共振式，正负号表示形式电荷。仅收录结构。');
+ hn.labels=['H','N','N⁺','N⁻'];
+ hn.alternates=[[[0,1,1],[1,2,1],[2,3,3]]];
+ const na=molecule('NaN3','叠氮化钠','NaNNN','1-2:i 2-3:2 3-4:2',
+  '-1.35,-.62 0,0 1.04,0 2.08,0',
+  '由钠离子和直线形叠氮根组成。两条氮氮键等价。虚线表示离子配对，图中只显示一个化学式单位。仅收录结构。');
+ na.labels=['Na⁺','N⁻','N⁺','N⁻'];
+ na.alternates=[[[0,1,4],[1,2,1],[2,3,3]],[[0,1,4],[1,2,3],[2,3,1]]];
+ molecule('COS','羰基硫','OCS','1-2:2 2-3:2','-1,0 0,0 1.31,0','又名硫化羰，骨架为 O=C=S。分子呈直线形，两端原子不同。');
+ molecule('H2S2','二硫化氢','HSSH','1-2 2-3 3-4','-.76,-.72 -.55,0 .55,0 .76,.72','分子内有一条硫硫单键，两个氢与中间的硫原子不共面。','-.66,-.72,0 -.55,0,0 .55,0,0 .66,0,.72');
+ molecule('Na2S2O3','硫代硫酸钠','SSOOONaNa','1-2 1-3:2 1-4:2 1-5 2-6:i 5-7:i',tetra+' .97,-1.63 .97,1.63',
+  '硫代硫酸根里两个硫处在不同的化学环境。图中采用一种共振式，分子式不含结晶水。',tetra3+' .76,-1.63,.33 .91,.87,1.42');
+ molecule('Na2S2O5','焦亚硫酸钠','SSOOOOONaNa','1-2 1-3:2 1-4 2-5:2 2-6:2 2-7 4-8:i 7-9:i',
+  '-.7,0 .7,0 -1.18,-.94 -1.18,.94 .7,-1.06 1.76,0 .7,1.06 -2.32,1.05 1.74,1.6',
+  '又称偏重亚硫酸钠。其阴离子中有一条硫硫键，两个硫分别连接两个氧和三个氧。',
+  '-.7,0,0 .7,0,0 -1.12,-.82,-.49 -1.12,.82,-.49 1.04,-.83,-.49 1.04,0,.98 1.04,.83,-.49 -2.1,1.22,-.76 2.1,1.22,-.76');
+ sodiumSalt('Na2HPO3','亚磷酸钠','H3PO3',2,'阴离子保留一条磷氢键。两个钠离子与一个亚磷酸根配对。');
+ sodiumSalt('NaH2PO2','次磷酸钠','H3PO2',1,'次磷酸根有两条磷氢键，整体带一个单位负电荷。');
+ for(const isP of [false,true]){
+  const acid=isP?'H4P2O7':'H2S2O7',salt=isP?'Na4P2O7':'Na2S2O7';
+  const flat=points('0,0 -1.32,0 1.32,0 -1.32,-1.12 -2.43,0 -1.32,1.12 1.32,-1.12 2.43,0 1.32,1.12');
+  const space=points('0,-.43,0 -1.15,0,0 1.15,0,0 -1.83,-.86,0 -1.35,.66,.86 -1.35,.66,-.86 1.83,-.86,0 1.35,.66,-.86 1.35,.66,.86');
+  const links=['1-2','1-3','2-4:2','2-5'+(isP?'':':2'),'2-6','3-7:2','3-8'+(isP?'':':2'),'3-9'];
+  const ends=isP?[5,6,8,9]:[6,9];
+  for(const j of ends){
+   const sign=j<=6?-1:1,side=j===5||j===8;
+   flat.push(side?[sign*2.94,-.55]:[sign*1.93,1.58]);
+   const [x,y,z]=space[j-1];space.push([x+sign*.67,y+.32,z*1.2]);
+   links.push(j+'-'+flat.length);
+  }
+  molecule(acid,isP?'焦磷酸':'焦硫酸','O'+(isP?'PP':'SS')+'OOOOOO'+'H'.repeat(ends.length),links.join(' '),flat,
+   isP?'两个磷氧四面体共用一个桥氧，分子还含有四个羟基。':'又称二硫酸。分子中两个硫经桥氧相连，保留两个羟基。',space);
+  sodiumSalt(salt,isP?'焦磷酸钠':'焦硫酸钠',acid,ends.length,isP?'焦磷酸根带四个单位负电荷，两个磷经氧相连。':'两个硫氧四面体共用一个氧，阴离子整体带两个单位负电荷。');
+ }
+}
+{
+ const {skeleton:make,pathBonds:chain,zig}=organicTools;
+ const B=(...pairs)=>pairs.map(([i,j,k=1])=>[i,j,k]);
+ // 环的平面图与空间构象分别建立。环己烷使用交替起伏的椅式骨架。
+ function cyclic(id,name,seq,order,z,formula,note,short){
+  const n=seq.length,len=1.55,r=len/(2*Math.sin(Math.PI/n));
+  const circle=Array.from({length:n},(_,i)=>[Math.cos(2*Math.PI*i/n)*r,Math.sin(2*Math.PI*i/n)*r]);
+  const links=Array.from({length:n},(_,i)=>[i+1,(i+1)%n+1,order.includes(i)?2:1]);
+  const m=make(id,name,seq,note,circle,links,formula,short);
+  if(!z)return;
+  const ring=m.flat.slice(0,n).map(([x,y],i)=>[x,y,z[i]]);
+  // 由相邻两条环键的外角平分线和法向量定位每对氢。
+  const norm=v=>v.map(t=>t/Math.hypot(...v));
+  const cross=([x,y,z],[u,v,w])=>[y*w-z*v,z*u-x*w,x*v-y*u];
+  const space=ring.slice();
+  for(let i=0;i<n;i++){
+   const adjacent=j=>norm(ring[i].map((x,d)=>x-ring[(i+j+n)%n][d]));
+   const a=adjacent(1),b=adjacent(-1),out=norm(a.map((x,k)=>x+b[k])),axis=norm(cross(a,b));
+   if(seq[i]==='C')for(const dir of [-1,1])space.push(ring[i].map((x,k)=>x+out[k]*.53+dir*axis[k]*.75));
+  }
+  m.space=space;
+ }
+ const heights=[null,null,null,[0,0,0],[.15,-.15,.15,-.15],[.35,-.17,0,0,-.17],[.26,-.26,.26,-.26,.26,-.26],[.42,-.14,-.4,.34,.34,-.4,-.14],[.4,-.25,-.25,.4,-.4,.25,.25,-.4]];
+ const ringNotes=['三元碳环中三个碳原子共面，键角约为 60°。','四元碳环略微折叠。','五元环可以采取信封式构象。','椅式构象中碳氢键分为直立键和平伏键。','七元碳环可在多种非平面构象之间变化。','八元环具有多种空间构象。'];
+ for(let n=3;n<=8;n++)cyclic('(CH2)'+n,'环'+'丙丁戊己庚辛'[n-3]+'烷','C'.repeat(n),[],heights[n],'C'+n+'H'+n*2,ringNotes[n-3],'环-C'+n+'H'+n*2);
+ cyclic('OCH2CH2','环氧乙烷','OCC',[],heights[3],'C2H4O','由两个碳和一个氧组成三元环。','环-C2H4O');
+ cyclic('O(CH2)4','四氢呋喃','OCCCC',[],heights[5],'C4H8O','饱和五元环醚，含四个碳和一个氧。','环-C4H8O');
+ cyclic('(C2H4O)2','1,4-二氧六环','OCCOCC',[],heights[6],'C4H8O2','两个氧位于六元环的相对位置。','环-C4H8O2');
+ cyclic('C5H5N','吡啶','NCCCCC',[0,2,4],null,'C5H5N','六元芳香杂环，氮的孤电子对位于环平面内。');
+ for(const [id,s,name] of [['C4H4O','O','呋喃'],['C4H4S','S','噻吩'],['C4H5N','N','吡咯']])
+  cyclic(id,name,s+'CCCC',[1,3],null,id,'五元芳香杂环。杂原子的一对孤电子参与环上的共轭体系。');
+ const mid=[...zig(4),[1.23,2.3]],fourLinks=[...chain(4),[2,5]];
+ make('CH3CH(OH)CH2CH3','2-丁醇','CCCCO','羟基位于第二个碳上。',mid.slice(),fourLinks,'C4H10O');
+ make('(CH3)2CHCH2OH','异丁醇','CCCOC','又称 2-甲基-1-丙醇，属于伯醇。',mid.slice(),fourLinks,'C4H10O');
+ const cross5=[[0,0],[1.58,0],[-1.58,0],[0,1.58],[0,-1.58]];
+ const tert=make('(CH3)3COH','叔丁醇','CCCCO','中心碳连接三个甲基和一个羟基。',cross5,[[1,2],[1,3],[1,4],[1,5]],'C4H10O');
+ tert.space=DB.CCH3CH3CH3CH3.space.slice(0,14).concat([[.72,.76,1.69]]);
+ make('CH3OC3H7','甲丙醚','COCCC','一个氧分别连接甲基和正丙基。',null,null,'C4H10O');
+ make('CH3OCH(CH3)2','甲基异丙基醚','CCOCC','氧连接甲基和异丙基。',mid.slice(),fourLinks,'C4H10O');
+ make('CH3CH(CH3)C3H7','2-甲基戊烷','CCCCCC','五碳主链上有一条甲基支链。',[...zig(5),[1.23,2.3]],[...chain(5),[2,6]],'C6H14');
+ make('C2H5CH(CH3)C2H5','3-甲基戊烷','CCCCCC','甲基连在五碳主链中央。',[...zig(5),[2.46,-1.56]],[...chain(5),[3,6]],'C6H14');
+ const branch=make('(CH3)3CCH2CH3','2,2-二甲基丁烷','CCCCCC','同一个碳上连接三个甲基和一个乙基。',[[0,0],[1.58,0],[-1.58,0],[0,1.58],[0,-1.58],[2.57,.96]],[[1,2],[1,3],[1,4],[1,5],[2,6]],'C6H14');
+ branch.space=[[0,0,0],[0,-1.55,0],[-1.27,.52,-.73],[1.27,.52,-.73],[0,.52,1.46],[1.31,-2.04,.2],
+  [-.45,-1.86,.7],[-.31,-1.93,-.72],...DB.CCH3CH3CH3CH3.space.slice(8),[1.95,-1.65,-.27],[1.32,-2.9,.14],[1.51,-1.81,1.01]];
+ make('CH3CH(CH3)CH(CH3)CH3','2,3-二甲基丁烷','CCCCCC','两个相邻的碳上各有一个甲基支链。',[...zig(4),[1.23,2.34],[2.46,-1.6]],[...chain(4),[2,5],[3,6]],'C6H14');
+ make('CH2C(CH3)2','异丁烯','CCCC','又名 2-甲基丙烯。双键一端的碳连着两个甲基。',[...zig(3),[1.23,2.32]],[[1,2,2],[2,3],[2,4]],'C4H8','CH2=C(CH3)2');
+ make('CH3C3H5','甲基环丙烷','CCCC','三元环上有一个甲基取代基。',[[0,0],[-1.28,-.75],[-1.28,.75],[1.52,0]],[[1,2],[2,3],[3,1],[1,4]],'C4H8','甲基环丙烷');
+ const phenyl=Array.from({length:6},(_,i)=>[1.54*Math.cos(i*Math.PI/3),1.54*Math.sin(i*Math.PI/3)]);
+ const aromatic=Array.from({length:6},(_,i)=>[i+1,(i+1)%6+1,i%2?1:2]);
+ for(const [i,id] of ['C6H4(CH3)2','CH3C6H4CH3','(CH3)2C6H4'].entries()){
+  const name='邻间对'[i]+'二甲苯';
+  make(id,name,'CCCCCCCC','两个甲基位于苯环的 1、'+(i+2)+' 位。',[...phenyl,[3.1,0],phenyl[i+1].map(x=>x*2)],[...aromatic,[1,7],[i+2,8]],'C8H10',name);
+ }
+ make('C6H5C2H5','乙苯','CCCCCCCC','芳香环上连接一个乙基。',[...phenyl,[3.1,0],[3.85,1.32]],[...aromatic,[1,7],[7,8]],'C8H10');
+ make('HCONH2','甲酰胺','OCN','最简单的酰胺。羰基碳与氮直接相连。',zig(3),chain(3,2),'CH3NO');
+ make('CH3CONH2','乙酰胺','CCNO','酰胺基的氮和羰基之间存在电子离域。',[...zig(3),[1.23,2.12]],[[1,2],[2,3],[2,4,2]],'C2H5NO');
+ for(const [id,name,X,desc,f] of [['CH3CH(OH)COOH','乳酸','O','又名 2-羟基丙酸，含羟基和羧基。','C3H6O3'],['CH3CH(NH2)COOH','丙氨酸','N','侧链是甲基的 α-氨基酸，图中展示中性结构。','C3H7NO2']])
+  make(id,name,'CCCOO'+X,desc,[...zig(4),[2.46,-1.38],[1.23,2.26]],[...chain(4),[3,5,2],[2,6]],f);
+ make('HOOCCOOH','草酸','OCCOOO','又称乙二酸，两个羧基直接相连。',[...zig(4),[1.23,2.11],[2.46,-1.37]],[...chain(4),[2,5,2],[3,6,2]],'C2H2O4','(COOH)2');
+ make('CH3COC2H5','2-丁酮','CCCCO','羰基两侧分别为甲基和乙基。',mid.slice(),[...chain(4),[2,5,2]],'C4H8O');
+ make('CH2CHCl','氯乙烯','CCCl','又名氯乙烯单体，氯直接连接烯碳。',zig(3),chain(3,2),'C2H3Cl','CH2=CHCl');
+ make('ClCH2CH2Cl','1,2-二氯乙烷','ClCCCl','两个氯原子分别连接在不同的碳上。',null,null,'C2H4Cl2');
+ make('CH3CHCl2','1,1-二氯乙烷','CCClCl','两个氯原子连在同一个碳上。',[...zig(3),[1.23,2.22]],B([1,2],[2,3],[2,4]),'C2H4Cl2');
+ make('CH3SH','甲硫醇','CS','含有巯基的最简单硫醇。');
+}
+reaction('H2S2O7 H2O','','H2SO4 H2SO4','桥氧所在的连接被水解，形成硫酸。');
+reaction('Na2S2O5 H2O','','NaHSO3 NaHSO3','记录焦亚硫酸根在水中的平衡。');
+reaction('Na2S2O7 H2O','','NaHSO4 NaHSO4','焦硫酸根水解得到硫酸氢根。');
+reaction('NaHSO4 NaHSO4','加热','Na2S2O7 H2O','两个硫酸氢根发生脱水缩合。');
+reaction('H3PO3 NaOH NaOH','','Na2HPO3 H2O H2O','两个羟基参与中和，磷氢键保留。');
+reaction('H3PO2 NaOH','','NaH2PO2 H2O','次磷酸是一元酸。');
+reaction('H3PO4 H3PO4','加热','H4P2O7 H2O','正磷酸分子间脱水形成桥氧。');
+reaction('H4P2O7 H2O','加热','H3PO4 H3PO4','焦磷酸在水中水解。');
+reaction('Na2HPO4 Na2HPO4','加热','Na4P2O7 H2O','磷酸氢根受热缩合得到焦磷酸根。');
+reaction('CH3CHCHCH3 H2O','加热 加压 催化','CH3CH(OH)CH2CH3','双键发生水合，得到仲醇。');
+reaction('OCH2CH2 H2O','催化','C2H6O2','三元环开环，两个碳上各有一个羟基。');
+const isomerGroups=Object.values(items.reduce((all,m)=>{(all[m.sig]??=[]).push(m.id);return all},{})).filter(group=>group.length>1);
+
+// 章节边界在追加新数据之前固定，旧反应下标、金卡与成就条件不随扩展改变。
+const chapterOne={symbols:Object.keys(elements),list:items.slice(),rx:reactions.length,dual:new Set(preparable)};
+const metals={
+ Mg:[12,'镁','Magnesium',24.305,'2, 8, 2','+2',35,2,'大质量恒星 · 碳燃烧与氖燃烧'],
+ Al:[13,'铝','Aluminium',26.982,'2, 8, 3','+3',45,2,'大质量恒星 · 碳燃烧与氖燃烧'],
+ K:[19,'钾','Potassium',39.098,'2, 8, 8, 1','+1',45,2,'大质量恒星 · 爆发性氧燃烧'],
+ Ca:[20,'钙','Calcium',40.078,'2, 8, 8, 2','+2',35,2,'大质量恒星 · 氧燃烧'],
+ Fe:[26,'铁','Iron',55.845,'2, 8, 14, 2','+2、+3',0,0,'超新星 · 铁峰元素'],
+ Cu:[29,'铜','Copper',63.546,'2, 8, 18, 1','+1、+2',0,0,'大质量恒星 · 中子俘获'],
+ Zn:[30,'锌','Zinc',65.38,'2, 8, 18, 2','+2',40,2,'超新星 · 爆发性硅燃烧'],
+ Ag:[47,'银','Silver',107.868,'2, 8, 18, 18, 1','+1',60,2,'中子俘获 · 重元素合成']
+};
+const metalKeys=Object.keys(metals);
+Object.assign(elements,metals);
+const isMetal=s=>Object.hasOwn(metals,s);
+const ionData={
+ Mg:['Mg²⁺','镁',2,'#a2d7f0','无色'],Zn:['Zn²⁺','锌',2,'#a2d7f0','无色'],
+ Fe:['Fe²⁺','亚铁',2,'#82cd98','浅绿色'],Cu:['Cu²⁺','铜',2,'#2999ff','蓝色'],
+ Ag:['Ag⁺','银',1,'#a2d7f0','无色'],Al:['Al³⁺','铝',3,'#a2d7f0','无色'],
+ Fe3:['Fe³⁺','铁',3,'#e9aa40','黄褐色'],Ca:['Ca²⁺','钙',2,'#a2d7f0','无色'],
+ K:['K⁺','钾',1,'#a2d7f0','无色']
+};
+const metalColors={Mg:'#9dbbbc',Al:'#acb5cb',K:'#9859e8',Ca:'#58af7a',Fe:'#999aa4',Cu:'#e47643',Zn:'#718eaf',Ag:'#dbe6f0'};
+const metalSymbol=k=>k==='Fe3'?'Fe':k;
+const salts={};
+{
+ const info={
+  Mg:'银白色轻金属，是叶绿素中镁离子的元素来源。',Al:'轻而有延展性，表面容易形成致密的氧化膜。',
+  K:'质软的碱金属，化合物中的钾通常为 +1 价。',Ca:'碱土金属，钙离子是骨骼和牙齿中矿物质的重要组成部分。',
+  Fe:'铁在化合物中常有 +2 和 +3 两种氧化态。',Cu:'紫红色金属，导电性优良。水合铜离子通常呈蓝色。',
+  Zn:'常用于保护钢铁的镀层，氧化后通常成为二价离子。',Ag:'具有银白色光泽，导电性很强。银离子遇氯离子可形成沉淀。'
+ };
+ for(const s of metalKeys){
+  const m=molecule(s,metals[s][1],s,'',[[0,0]],info[s]+' 图中一颗原子代表一份金属单质。');
+  m.metal=true;
+ }
+ // 化学式单位的共价骨架和虚线配对分开构造。单价酸根绕金属中心放置。
+ function unit(key,group,description){
+  const s=metalSymbol(key),[charge,name,n]=ionData[key],a=[s],labels=[charge],p=[[0,0]],links=[];
+  const suffix={Cl:'氯化',OH:'氢氧化',NO3:'硝酸',SO4:'硫酸',CO3:'碳酸',O:'氧化'}[group];
+  const single=['Cl','OH','NO3'].includes(group);
+  const copies=single?n:1,extra=!single&&n===1;
+  const id=s+(extra?'2':'')+(copies===1?group:(group==='Cl'?group:'('+group+')')+copies);
+  function join(parent,symbol,k,x,y,label=symbol){
+   a.push(symbol);labels.push(label);p.push([x,y]);
+   links.push(parent+'-'+a.length+(k===1?'':k===4?':i':':'+k));return a.length;
+  }
+  for(let i=0;i<copies;i++){
+   const angle=i*2*Math.PI/copies-Math.PI*(copies===3?.5:0);
+   const add=(parent,symbol,k,x,y,label)=>join(parent,symbol,k,x*Math.cos(angle)-y*Math.sin(angle),x*Math.sin(angle)+y*Math.cos(angle),label);
+   if(group==='Cl')add(1,'Cl',4,1.45,0,'Cl⁻');
+   if(group==='OH'){const j=add(1,'O',4,1.35,0,'O⁻');add(j,'H',1,1.99,.53)}
+   if(group==='O'){const j=add(1,'O',4,1.32,0,'O²⁻');if(extra)add(j,s,4,2.64,0,charge)}
+   if(group==='NO3'||group==='CO3'){
+    const nitrate=group==='NO3',j=add(1,'O',4,1.4,0,'O⁻');
+    const b=add(j,nitrate?'N':'C',1,2.5,0,nitrate?'N⁺':'C');
+    add(b,'O',2,3.05,-.95);
+    const o=add(b,'O',1,3.05,.95,'O⁻');
+    if(extra)add(o,s,4,4.2,1.5,charge);
+   }
+   if(group==='SO4'){
+    const j=add(1,'O',4,1.32,0,'O⁻'),b=add(j,'S',1,2.48,0);
+    add(b,'O',2,2.48,-1.15);add(b,'O',2,2.48,1.15);
+    const o=add(b,'O',1,3.64,0,'O⁻');if(extra)add(o,s,4,4.96,0,charge);
+   }
+  }
+  const xyz=group==='SO4'?[[ -2.12,0,0],[-1,0,0],[0,0,0],[.33,-.94,0],[.33,.47,.82],[.33,.47,-.82],[.75,1.06,-1.84]].slice(0,a.length):null;
+  const m=molecule(id,suffix+name,a.join(''),links.join(' '),p,description||('图中用虚线标出 '+charge+' 与阴离子的配对。只表示化学计量关系，省略水合和晶格环境。'),xyz);
+  m.labels=labels;m.ion=key;
+  (salts[key]??={})[group]=id;
+ }
+ for(const k of ['Mg','Ca','Fe','Cu','Zn']){
+  for(const group of ['Cl','OH','SO4','NO3','O'])unit(k,group);
+ }
+ for(const k of ['Al','Fe3'])for(const group of ['Cl','OH','NO3'])unit(k,group);
+ for(const group of ['Cl','OH','NO3','SO4','CO3'])unit('K',group);
+ for(const group of ['Cl','NO3','O','CO3'])unit('Ag',group);
+ unit('Ca','CO3','方解石、大理石和贝壳中都能找到碳酸钙。碳酸根中的三条碳氧键等价。');
+ for(const k of ['Al','Fe3']){
+  const s=metalSymbol(k),id=s+'2O3',m=molecule(id,'氧化'+ionData[k][1],s+s+'OOO','1-3:i 2-3:i 1-4:i 2-5:i',
+   '-1.2,0 1.2,0 0,0 -2.3,-.55 2.3,.55','两个三价阳离子与三个氧离子构成一个化学式单位。配对线仅示意组成。');
+  m.labels=[ionData[k][0],ionData[k][0],'O²⁻','O²⁻','O²⁻'];m.ion=k;salts[k].O=id;
+ }
+}
+// 对照实验只覆盖指定水溶液。铁片置换按铁足量形成 Fe²⁺ 处理。
+const series=['Mg','Zn','Fe','Cu','Ag'];
+// 按原子序数展示，不把活动性顺序当作题目的备选项顺序。
+const metalSamples=series.slice().sort((a,b)=>metals[a][0]-metals[b][0]);
+const precipitates={
+ OH:{Mg:['#eff6fc','白色'],Zn:['#f1f5ff','白色'],Fe:['#ccdec9','灰绿色'],Fe3:['#bc552a','红褐色'],Cu:['#3d9dff','蓝色'],Al:['#f6fcff','白色胶状'],Ag:['#50372b','棕褐色'],K:null},
+ Cl:{Ag:['#ffffff','白色'],Mg:null,Zn:null,Fe:null,Cu:null,Al:null,Ca:null,K:null},
+ CO3:{Ca:['#f3f7ff','白色'],Ag:['#ffedaa','淡黄色'],K:null}
+};
+const drops={OH:['OH⁻','氢氧根'],Cl:['Cl⁻','氯离子'],CO3:['CO₃²⁻','碳酸根']};
+const trials=[];
+function addTrial(kind,agent,ion,positive,solid,eq,explanation){
+ const t={id:agent+'-'+ion,kind,agent,ion,positive,solid,eq,explanation};
+ trials.push(t);return t;
+}
+function metalReaction(inputs,outputs,note,t,cond=''){
+ reaction(inputs,cond,outputs,note);
+ if(t)reactions.at(-1).trial=t;
+}
+const coeff=(n,formula)=>(n>1?n:'')+formula;
+const copies=(id,n)=>Array(n).fill(id).join(' ');
+for(const agent of series)for(const ion of series){
+ if(ion===agent)continue;
+ const positive=series.indexOf(agent)<series.indexOf(ion),a=ionData[agent],b=ionData[ion];
+ const x=b[2]===1&&a[2]===2?2:1;
+ const eq=positive?agent+' + '+coeff(x,b[0])+' → '+a[0]+' + '+coeff(x,ion):'未发生金属置换';
+ const text=positive?'金属'+elements[ion][1]+'在表面析出，溶液呈'+a[4]+'。'+(agent==='Fe'?'按铁片足量、生成亚铁离子处理。':''):
+  elements[agent][1]+'的活动性低于'+elements[ion][1]+'，不能从该溶液中置换出它。';
+ const t=addTrial('swap',agent,ion,positive,positive?metalColors[ion]:null,eq,text);
+ if(!positive)continue;
+ const group=ion==='Ag'?'NO3':'SO4';
+ metalReaction(agent+' '+copies(salts[ion][group],x),salts[agent][group]+' '+copies(ion,x),text,t);
+}
+for(const [agent,ions] of Object.entries(precipitates))for(const [ion,solid] of Object.entries(ions)){
+ const [label,name,n]=ionData[ion],an=drops[agent][0],s=salts[ion];
+ if(!solid){
+  addTrial('cloud',agent,ion,false,null,'未出现沉淀','在本组稀溶液中，'+label+' 和 '+an+' 仍以溶解状态为主。');continue;
+ }
+ const silver=ion==='Ag',oxide=silver&&agent==='OH';
+ const product=s[oxide?'O':agent],x=silver&&agent!=='Cl'?2:1,y=agent==='OH'?n*x:1;
+ const eq=coeff(x,label)+' + '+coeff(y,an)+' → '+formula(product)+'↓'+(oxide?' + H₂O':'');
+ const note='形成'+solid[1]+'的'+DB[product].name+'沉淀。'+(ion==='Fe'?'接触空气后逐渐氧化变为红褐色。':['Zn','Al'].includes(ion)?'这里的碱没有过量。':oxide?'银离子与氢氧根作用，得到氧化银和水。':'');
+ const t=addTrial('cloud',agent,ion,true,solid[0],eq,note);
+ const salt=silver?s.NO3:agent==='CO3'||n===3?s.Cl:s.SO4;
+ const base=agent==='Cl'?'NaCl':agent==='CO3'?'Na2CO3':'NaOH';
+ const other=silver?copies('NaNO3',x):salt===s.Cl?copies('NaCl',n):'Na2SO4';
+ metalReaction(copies(salt,x)+' '+copies(base,y),product+' '+other+(oxide?' H2O':''),note,t);
+}
+for(const k of ['Mg','Ca','Fe','Cu','Zn','Al','Fe3']){
+ const s=salts[k],n=ionData[k][2],z=n===3?2:1;
+ metalReaction(s.O+' '+copies('HCl',n*z),copies(s.Cl,z)+' '+copies('H2O',n*z/2),'氧化物与酸反应，金属的氧化态不变。');
+ metalReaction(s.OH+' '+copies('HCl',n),s.Cl+' '+copies('H2O',n),'氢氧化物与酸反应，得到盐和水。');
+ if(['Mg','Cu','Zn','Fe3','Al'].includes(k))
+  metalReaction(copies(s.OH,z),s.O+' '+copies('H2O',n*z/2),'氢氧化物受热脱水，生成氧化物。',null,'加热');
+}
+for(const k of ['Mg','Fe','Zn'])metalReaction(k+' HCl HCl',salts[k].Cl+' H2','金属逐渐溶解，有气泡产生。');
+metalReaction('CaO H2O','Ca(OH)2','氧化钙与水化合，生成氢氧化钙。');
+metalReaction('Ca(OH)2 CO2','CaCO3 H2O','澄清石灰水变浑浊，按二氧化碳不过量计算。');
+metalReaction('CaCO3 HCl HCl','CaCl2 CO2 H2O','碳酸钙逐渐溶解，逸出二氧化碳。');
+metalReaction('CaCO3','CaO CO2','高温分解，生成氧化钙和二氧化碳。',null,'加热');
+metalReaction('Fe(OH)2 Fe(OH)2 Fe(OH)2 Fe(OH)2 O2 H2O H2O','Fe(OH)3 Fe(OH)3 Fe(OH)3 Fe(OH)3','空气中的氧使浅色沉淀逐渐转为红褐色。');
+metalReaction('Fe FeCl3 FeCl3','FeCl2 FeCl2 FeCl2','铁和三价铁发生归中反应，生成二价铁。');
+metalReaction('Cu FeCl3 FeCl3','CuCl2 FeCl2 FeCl2','铜被三价铁氧化，三价铁变成二价铁。');
+metalReaction('Cu Cu O2','CuO CuO','铜表面出现黑色氧化物。',null,'加热');
+metalReaction('KOH HCl','KCl H2O','氢氧根和氢离子结合成水。');
+metalReaction('KOH KOH H2SO4','K2SO4 H2O H2O','完全中和后得到硫酸钾。');
+metalReaction('KOH KOH CO2','K2CO3 H2O','按碱充足的比例生成碳酸钾。');
+metalReaction('AgNO3 KCl','AgCl KNO3','出现白色氯化银沉淀。',trials.find(t=>t.id==='Cl-Ag'));
+const chapterTwo={list:items.slice(chapterOne.list.length),rx:reactions.length-chapterOne.rx};
+const isSecond=g=>!!g.observations;
+const baseCount=g=>g.open.filter(s=>!isMetal(s)).length;
+function beginMetals(g){
+ if(isSecond(g))return;
+ g.observations=[];
+ for(const s of ['Fe','Cu'])if(!g.open.includes(s))g.open.push(s);
+}
+function gradeTrial(g,t,guess){
+ if(!isSecond(g)||!trials.includes(t)||guess!==t.positive||g.observations.includes(t.id))return false;
+ g.observations.push(t.id);g.energy+=5;return true;
+}
+// 只使用答对的对照实验。若 A 比 B 活泼、B 比 C 活泼，就可以推断 A 比 C 活泼。
+function activityEvidence(observations){
+ const below=Object.fromEntries(metalSamples.map(s=>[s,new Set()]));
+ for(const t of trials){
+  if(t.kind!=='swap'||!observations.includes(t.id))continue;
+  const [a,b]=t.positive?[t.agent,t.ion]:[t.ion,t.agent];
+  below[a].add(b);
+ }
+ for(const via of metalSamples)for(const a of metalSamples){
+  if(below[a].has(via))for(const b of below[via])below[a].add(b);
+ }
+ const pairs=metalSamples.flatMap(a=>metalSamples.filter(b=>metals[b][0]>metals[a][0]).map(b=>[a,b]));
+ const unknown=pairs.filter(([a,b])=>!below[a].has(b)&&!below[b].has(a));
+ const ranks=metalSamples.map(()=>null);
+ for(const s of metalSamples){
+  if(!unknown.some(pair=>pair.includes(s)))ranks[ranks.length-1-below[s].size]=s;
+ }
+ // 下一组只考尚不能推断的关系，方向与结论无关。
+ const next=unknown[0]?.join('-');
+ return {ranks,total:pairs.length,known:pairs.length-unknown.length,next};
+}
+function chapterStats(g,second){
+ const ch=second?chapterTwo:chapterOne;
+ return {found:ch.list.filter(m=>known(g,m.id)).length,gold:ch.list.filter(m=>mastered(g,m.id)).length,
+  rx:g.rx.filter(i=>(i>=chapterOne.rx)===second).length,total:ch.list.length,required:ch.rx};
+}
+
+// 自由发现只检查一套中性、定价的共价结构。正式图鉴始终先按完整键图匹配。
+const freeValence={C:4,H:1,O:2,N:3,Cl:1};
+function inspectSkeleton({a,bonds}){
+ if(!Array.isArray(a)||!a.length||a.length>caps.at(-1)||!Array.isArray(bonds)||bonds.length>a.length*2)
+  return {error:'请检查原子和键的数量'};
+ if(!a.includes('C')||a.some(s=>typeof s!=='string'||!Object.hasOwn(freeValence,s)))
+  return {error:'未匹配图鉴。自由发现支持含碳的 C、H、O、N、Cl 共价结构'};
+ const near=a.map(()=>[]),need=a.map(s=>freeValence[s]);
+ for(const edge of bonds){
+  if(!Array.isArray(edge)||edge.length!==3)return {error:'键的记录不完整'};
+  const [i,j,k]=edge;
+  if(!Number.isInteger(i)||!Number.isInteger(j)||!near[i]||!near[j]||i===j||near[i].some(e=>e.to===j))return {error:'请检查重复或无效的连接'};
+  if(![1,2,3].includes(k))return {error:'自由发现暂不支持离子配对'};
+  for(const [u,v] of [[i,j],[j,i]]){
+   near[u].push({to:v,s:a[v],k});
+   need[u]-=k;
+   if(need[u]<0)return {error:elements[a[u]][1]+'原子的键级总和超过 '+freeValence[a[u]]+'，请断键或降低键级'};
+  }
+ }
+ const seen=new Set([0]);
+ for(const i of seen)for(const e of near[i])seen.add(e.to);
+ if(seen.size!==a.length)return {error:'还有分开的原子或片段，请先连成一个结构'};
+ return {near,need,missing:need.reduce((sum,n)=>sum+n,0)};
+}
+function saturate(graph,capacity){
+ const check=inspectSkeleton(graph);
+ if(check.error)return check;
+ const {need,missing}=check;
+ if(!missing)return {error:'价键已满足，可以直接验证结构'};
+ if(graph.a.length+missing>capacity)return {error:'还需 '+missing+' 个氢，补齐后共 '+(graph.a.length+missing)+' 个原子，超出当前容量'};
+ const a=graph.a.slice(),bonds=graph.bonds.map(e=>e.slice());
+ need.forEach((n,i)=>{
+  for(let h=0;h<n;h++){bonds.push([i,a.length,1]);a.push('H')}
+ });
+ return {a,bonds,missing};
+}
+// 去除末端氢，保留骨架的连接方式。只在已满足价键的含碳结构上启用。
+function stripHydrogens(graph,points){
+ const check=inspectSkeleton(graph);
+ if(check.error||check.missing||!graph.a.includes('H'))return null;
+ const a=[],flat=[],bonds=[];
+ const map=graph.a.map((s,i)=>{
+  if(s==='H')return -1;
+  flat.push(points[i].slice());
+  return a.push(s)-1;
+ });
+ for(const [u,v,k] of graph.bonds)if(map[u]>=0&&map[v]>=0)bonds.push([map[u],map[v],k]);
+ return {a,bonds,flat};
+}
+function describeStructure({a,bonds}){
+ const {error,near,missing}=inspectSkeleton({a,bonds});
+ if(error)return {error};
+ if(missing)return {error:'还有 '+missing+' 个价键空位，可继续连键或点「补氢」'};
+ const formula=['C','H','Cl','N','O'].map(s=>{
+  const n=a.filter(v=>v===s).length;
+  return n?s+(n>1?subs(String(n)):''):'';
+ }).join('');
+ const mass=relativeMass(a);
+ const tags=new Map(),mark=key=>tags.set(key,(tags.get(key)||0)+1);
+ const has=(i,s,k=1)=>near[i].some(e=>e.s===s&&e.k===k);
+ const carbonyl=i=>a[i]==='C'&&has(i,'O',2);
+ const rings=bonds.length-a.length+1;
+ const hydrocarbon=a.every(s=>s==='C'||s==='H');
+ if(hydrocarbon&&bonds.every(e=>e[2]===1)){
+  const branched=near.some(list=>list.filter(e=>e.s==='C').length>2);
+  mark(rings?'饱和环烃':branched?'支链烷烃':'直链烷烃');
+ }
+ for(const [i,j,k] of bonds)if(a[i]==='C'&&a[j]==='C'&&k>1)mark(k===2?'碳碳双键':'碳碳三键');
+ near.forEach((list,i)=>{
+  const singleC=list.filter(e=>e.s==='C'&&e.k===1);
+  if(carbonyl(i)){
+   if(list.some(e=>e.s==='O'&&e.k===1&&has(e.to,'H')))mark('羧基');
+   else if(list.some(e=>e.s==='O'&&e.k===1&&near[e.to].some(v=>v.s==='C'&&v.to!==i&&!carbonyl(v.to))))mark('酯基');
+   else if(has(i,'N'))mark('酰胺基');
+   else if(has(i,'H')&&singleC.length+list.filter(e=>e.s==='H').length===2)mark('醛基');
+   else if(singleC.length===2)mark('酮羰基');
+   else mark('羰基');
+  }
+  if(a[i]==='O'&&singleC.length&&!singleC.some(e=>carbonyl(e.to))){
+   if(has(i,'H'))mark('羟基');
+   if(singleC.length===2)mark('醚键');
+  }
+  if(a[i]==='N'){
+   if(has(i,'C',3))mark('氰基');
+   if(singleC.length&&!singleC.some(e=>carbonyl(e.to))&&list.every(e=>e.s==='H'||e.s==='C'&&e.k===1))mark('胺基');
+  }
+  if(a[i]==='Cl'&&has(i,'C'))mark('碳氯键');
+ });
+ return {formula,mass,rings,tags:[...tags].map(([name,n])=>name+(n>1?' ×'+n:''))};
+}
+function freeIndex(samples,m){
+ const sig=signature(m.a);
+ return samples.findIndex(f=>signature(f.a)===sig&&sameGraph(m.a,m.bonds,f.a,f.bonds));
+}
+// 自由结构不写入 DB、反应物库、奖励和成就。为旧版 1 MB 备份上限预留其他进度空间。
+const freeBudget=850000;
+function validFreeSamples(g){
+ if(g.free===undefined)return true;
+ return Array.isArray(g.free)&&JSON.stringify(g.free).length<=freeBudget&&g.free.every(m=>
+  m&&Array.isArray(m.a)&&m.a.every(s=>g.open.includes(s))&&Array.isArray(m.flat)&&m.flat.length===m.a.length&&
+  m.flat.every(pt=>Array.isArray(pt)&&pt.length===2&&pt.every(x=>Number.isFinite(x)&&Math.abs(x)<=1000))&&
+  !describeStructure(m).error);
+}
+
+// 图匹配以连接顺序和键级为准，忽略同种原子的输入顺序和画面坐标。
+function matches(symbols,bonds,m){
+ if(signature(symbols)!==m.sig||bonds.length!==m.bonds.length)return false;
+ return sameGraph(symbols,bonds,m.a,m.bonds)||!!m.alternates?.some(edges=>sameGraph(symbols,bonds,m.a,edges));
+}
+function sameGraph(symbols,bonds,reference,edges){
+ const n=symbols.length;
+ if(n!==reference.length||bonds.length!==edges.length)return false;
+ function graph(a,edges){
+  const g=a.map(()=>Array(n).fill(0)),near=a.map(()=>[]);
+  for(const [u,v,k] of edges){g[u][v]=g[v][u]=k;near[u].push(v);near[v].push(u)}
+  return {g,near,colors:a};
+ }
+ const a=graph(symbols,bonds),b=graph(reference,edges);
+ // 同时细分两张图的顶点类别。未能区分的对称位置仍须检查完整连接关系。
+ let groups=new Set(symbols).size;
+ for(let pass=0;pass<n;pass++){
+  const colors=new Map();
+  for(const m of [a,b])m.colors=m.near.map((ns,i)=>{
+   const key=m.colors[i]+':'+ns.map(j=>m.g[i][j]+'-'+m.colors[j]).sort().join(',');
+   if(!colors.has(key))colors.set(key,colors.size);
+   return colors.get(key);
+  });
+  if(signature(a.colors)!==signature(b.colors))return false;
+  if(colors.size===groups)break;
+  groups=colors.size;
+ }
+ const choices=a.colors.map(c=>b.colors.flatMap((v,j)=>c===v?[j]:[]));
+ // 沿已匹配的骨架扩展，避免先穷举大量等价氢原子的排列。
+ const order=[],left=new Set(symbols.keys()),touch=Array(n).fill(0);
+ while(left.size){
+  let best=-Infinity,next;
+  for(const i of left){
+   const score=touch[i]*(n+1)*5+a.near[i].length*(n+1)-choices[i].length;
+   if(score>best){next=i;best=score}
+  }
+  left.delete(next);order.push(next);
+  for(const v of a.near[next])touch[v]++;
+ }
+ const link=Array(n).fill(-1),used=new Set();
+ function visit(k){
+  if(k===n)return true;
+  const i=order[k];
+  for(const j of choices[i]){
+   if(used.has(j)||link.some((v,u)=>v>=0&&a.g[i][u]!==b.g[j][v]))continue;
+   link[i]=j;used.add(j);if(visit(k+1))return true;used.delete(j);link[i]=-1;
+  }
+  return false;
+ }
+ return visit(0);
+}
+function matchReaction(ids,cond){
+ return reactions.findIndex(r=>signature(r.inputs)===signature(ids)&&signature(r.conditions)===signature(cond));
+}
+function fresh(){
+ return {version:1,energy:0,open:['H','O'],made:{},prepared:{},rx:[],medals:[],manual:[],quests:[],relay:{},levels:Object.fromEntries(Object.keys(gear).map(k=>[k,0])),settings:{expanded:false,rate:1,mode:'auto',view:2}};
+}
+const known=(g,id)=>!!(g.made[id]||g.prepared[id]);
+const needsPreparation=id=>(chapterOne.list.includes(DB[id])?chapterOne.dual:preparable).has(id);
+const mastered=(g,id)=>!!g.made[id]&&(!needsPreparation(id)||!!g.prepared[id]);
+const discovered=g=>items.filter(m=>known(g,m.id));
+const stars=g=>items.filter(m=>mastered(g,m.id));
+const maxAtoms=g=>caps[g.levels.cap];
+const cost=s=>elements[s][6];
+const needed=s=>elements[s][7];
+const eligible=(g,s)=>!g.open.includes(s)&&(isMetal(s)?isSecond(g):baseCount(g)>=needed(s));
+const allFirstGold=g=>chapterOne.list.every(m=>mastered(g,m.id));
+const allFirstRx=g=>g.rx.filter(i=>i<chapterOne.rx).length===chapterOne.rx;
+const achievements=[
+ ['第一束光','发现第一种物质',g=>discovered(g).length>0,5],
+ ['生命之源','发现水',g=>known(g,'H2O'),5],
+ ['点亮恒星','生成第一种新元素',g=>baseCount(g)>2,10],
+ ['亲手连接','首次完成手动构建',g=>g.manual.length>0,10],
+ ['双重发现','同一种物质完成构建与制备',g=>stars(g).some(m=>g.prepared[m.id]),10],
+ ['呼吸之间','发现氧气和二氧化碳',g=>known(g,'O2')&&known(g,'CO2'),10],
+ ['同分异构','发现一对同分异构体',g=>isomerGroups.some(ids=>ids.filter(id=>known(g,id)).length>=2),15],
+ ['星尘收藏家','点亮第一章八种元素',g=>baseCount(g)===8,20],
+ ['从头搭起','手动完成 8 种结构',g=>g.manual.length>=8,15],
+ ['初识万物','发现第一章全部物质',g=>chapterOne.list.every(m=>known(g,m.id)),20],
+ ['实验记录员','记录第一章全部反应',allFirstRx,25],
+ ['金色图鉴','第一章所有物质达到金色',allFirstGold,30],
+ ['第一章完成','第一章全元素、金色图鉴和全反应',g=>baseCount(g)===8&&allFirstGold(g)&&allFirstRx(g),50],
+ ['四面与八方','发现白磷和环八硫',g=>known(g,'P4')&&known(g,'S8'),15],
+ ['氯的四季','集齐四种氯的含氧酸',g=>['HClO','HClO2','HClO3','HClO4'].every(id=>known(g,id)),15],
+ ['氮的阶梯','集齐六种氮氧化物',g=>['N2O','NO','N2O3','NO2','N2O4','N2O5'].every(id=>known(g,id)),15],
+ ['异构收藏家','集齐所有同分异构体组',g=>isomerGroups.every(ids=>ids.every(id=>known(g,id))),25],
+ ['氮的三角锥','集齐氨和三种氯胺',g=>['NH3','NH2Cl','NHCl2','NCl3'].every(id=>known(g,id)),15],
+ ['铜色新衣','完成铁与硫酸铜的置换反应',g=>g.rx.some(i=>reactions[i].trial?.id==='Fe-Cu'),15],
+ ['铁的两面','发现二价铁和三价铁的氢氧化物',g=>known(g,'Fe(OH)2')&&known(g,'Fe(OH)3'),15],
+ ['看不见的变化','正确判断全部金属置换对照实验',g=>trials.every(t=>t.kind!=='swap'||g.observations?.includes(t.id)),20],
+ ['沉淀调色板','正确判断全部离子沉淀对照实验',g=>trials.every(t=>t.kind!=='cloud'||g.observations?.includes(t.id)),20],
+ ['金属时代','点亮第二章八种金属',g=>metalKeys.every(s=>g.open.includes(s)),25],
+ ['第二章完成','第二章全金卡、全反应、全观察',g=>g.observations?.length===trials.length&&chapterTwo.list.every(m=>mastered(g,m.id))&&g.rx.filter(i=>i>=chapterOne.rx).length===chapterTwo.rx,60]
+];
+// 研究委托把漫长的图鉴收集拆成可见的阶段目标。完成后自动领取一次能量奖励，旧存档会按当前进度补发。
+const missions=[
+ {id:'samples-10',name:'样本采集 I',desc:'发现 10 种物质',target:10,bonus:15,progress:g=>discovered(g).length},
+ {id:'samples-35',name:'样本采集 II',desc:'发现 35 种物质',target:35,bonus:25,progress:g=>discovered(g).length},
+ {id:'samples-75',name:'样本采集 III',desc:'发现 75 种物质',target:75,bonus:40,progress:g=>discovered(g).length},
+ {id:'gold-10',name:'金色展柜 I',desc:'完成 10 张金色图鉴',target:10,bonus:20,progress:g=>stars(g).length},
+ {id:'gold-40',name:'金色展柜 II',desc:'完成 40 张金色图鉴',target:40,bonus:35,progress:g=>stars(g).length},
+ {id:'network-10',name:'反应网络 I',desc:'记录 10 条化学反应',target:10,bonus:20,progress:g=>g.rx.length},
+ {id:'network-35',name:'反应网络 II',desc:'记录 35 条化学反应',target:35,bonus:35,progress:g=>g.rx.length},
+ {id:'hands-5',name:'结构训练',desc:'亲手完成 5 种手动结构',target:5,bonus:20,progress:g=>g.manual.length},
+ {id:'isomers-5',name:'异构探索',desc:'集齐 5 组同分异构体',target:5,bonus:30,progress:g=>isomerGroups.filter(ids=>ids.every(id=>known(g,id))).length},
+ {id:'elements-5',name:'恒星工坊',desc:'点亮 5 种元素',target:5,bonus:25,progress:g=>g.open.length},
+ {id:'capacity-24',name:'扩建实验台',desc:'把实验台扩容到 24 个位置',target:24,bonus:20,progress:g=>maxAtoms(g)},
+ {id:'preview-end',name:'终章预演',desc:'完成 100 张金色图鉴并记录 60 条反应',target:160,bonus:80,progress:g=>Math.min(100,stars(g).length)+Math.min(60,g.rx.length)}
+];
+function claimMissions(g){
+ if(!Array.isArray(g.quests))g.quests=[];
+ const earned=[];
+ missions.forEach(m=>{
+  if(!g.quests.includes(m.id)&&m.progress(g)>=m.target){g.quests.push(m.id);g.energy+=m.bonus;earned.push(m.name)}
+ });
+ return earned;
+}
+function medals(g){
+ const earned=[];
+ achievements.forEach(([name,,ok,bonus],i)=>{
+  if(!g.medals.includes(i)&&ok(g)){g.energy+=bonus;g.medals.push(i);earned.push(name)}
+ });
+ return earned;
+}
+function unlock(g,s){
+ if(!elements[s]||!eligible(g,s)||g.energy<cost(s))return false;
+ g.energy-=cost(s);g.open.push(s);return true;
+}
+function upgrade(g,key,direction){
+ const prices=gear[key]?.[1],n=g.levels[key];if(!prices||![1,-1].includes(direction))return false;
+ const price=prices[direction===1?n:n-1];if(price===undefined||direction===1&&g.energy<price)return false;
+ g.energy-=price*direction;g.levels[key]+=direction;
+ g.settings.rate=Math.min(g.settings.rate,g.levels.rate+1);return true;
+}
+function record(g,key,ids,manual=false){
+ const added=[];
+ for(const id of new Set(ids)){
+  if(!g[key][id]){g[key][id]=Date.now();added.push(id);g.energy+=10}
+  if(manual&&!g.manual.includes(id))g.manual.push(id);
+ }
+ return added;
+}
+function completeReaction(g,index){
+ const r=reactions[index];if(!r||countAtoms(r.inputs)>maxAtoms(g)||!r.inputs.every(id=>known(g,id))||!r.conditions.every(c=>g.levels[conditions[c]]))return null;
+ const first=!g.rx.includes(index);
+ if(first){g.rx.push(index);g.energy+=5}
+ return {first,added:record(g,'prepared',r.outputs)};
+}
+function validSave(g){
+ if(!g||g.version!==1||!g.settings||!g.levels||!Number.isSafeInteger(g.energy)||g.energy<0)return false;
+ const set=(a,ok)=>Array.isArray(a)&&new Set(a).size===a.length&&a.every(ok);
+ if(!set(g.open,s=>typeof s==='string'&&Object.hasOwn(elements,s))||!['H','O'].every(s=>g.open.includes(s)))return false;
+ if(g.observations!==undefined){
+  if(!set(g.observations,id=>trials.some(t=>t.id===id))||!['Fe','Cu'].every(s=>g.open.includes(s)))return false;
+ }else if(g.open.some(isMetal))return false;
+ if(!Object.entries(gear).every(([k,v])=>Number.isInteger(g.levels[k])&&g.levels[k]>=0&&g.levels[k]<=v[1].length))return false;
+ if(!['made','prepared'].every(k=>g[k]&&typeof g[k]==='object'&&!Array.isArray(g[k])&&Object.keys(g[k]).every(id=>Object.hasOwn(DB,id)&&DB[id].a.every(s=>g.open.includes(s))&&Number.isSafeInteger(g[k][id])&&g[k][id]>0&&g[k][id]<8640000000000000)))return false;
+ if(!set(g.rx,i=>Number.isInteger(i)&&!!reactions[i])||!set(g.medals,i=>Number.isInteger(i)&&!!achievements[i])||!set(g.manual,id=>typeof id==='string'&&Object.hasOwn(DB,id)&&!!g.made[id]))return false;
+ if(!validFreeSamples(g))return false;
+ if(g.quests!==undefined&&!set(g.quests,id=>typeof id==='string'&&missions.some(m=>m.id===id)))return false;
+ if(!validRelay(g))return false;
+ const o=g.settings;
+ return ['auto','hand','react'].includes(o.mode)&&[2,3].includes(o.view)&&Number.isInteger(o.rate)&&o.rate>0&&o.rate<=g.levels.rate+1&&typeof o.expanded==='boolean';
+}
+
+// 起始库存和目标按份数计。关卡只定义边界，不限定玩家必须使用哪条路线。
+const stages=[
+ ['spark','第一滴水','H2 H2 O2','H2O H2O',1,6,'heat'],
+ ['haze','褪色的气体','NO NO O2','N2O4',2,6,'cold'],
+ ['rain','一场酸雨','CH4 O2 O2','H2CO3',2,10,'heat'],
+ ['orbit','多余的氧','H2O2 H2O2 H2 H2','H2O H2O H2O H2O',2,10,'cat heat'],
+ ['soda','双份苏打','Na2O H2O CO2 CO2','NaHCO3 NaHCO3',3,10,''],
+ ['cloud','白色烟云','N2 H2 H2 H2 HCl HCl','NH4Cl NH4Cl',3,10,'heat press cat'],
+ ['balance','两条支路','SO2 SO2 O2 NaOH NaOH NaOH NaOH','Na2SO4 Na2SO4',3,16,''],
+ ['aroma','果香来信','C2H4 H2O CH3COOH','CH3COOC2H5',2,24,'heat press cat'],
+ ['bridge','架起氧桥','Na2O H2O H2SO4 H2SO4','Na2S2O7',4,16,'heat'],
+ ['twins','一分为二','NO NO O2 H2O NaOH NaOH','NaNO2 NaNO3',4,10,'cold'],
+ ['carbon','碳的归宿','C6H12O6 CH3COOH CH3COOH NaOH NaOH','CH3COOC2H5 CH3COOC2H5 NaHCO3 NaHCO3',5,24,'heat cat'],
+ ['cross','交错的轨道','Na2O2 Na2O2 H2O H2O NO NO SO2','NaNO2 NaNO3 Na2SO3',6,16,'cold'],
+ ['reuse','一滴水用两次','C2H4 CH3COOH CO2 H2O','CH3COOC2H5 H2CO3',3,24,'heat press cat'],
+ ['patina','铜的归途','Fe CuSO4 NaOH NaOH','Cu Fe(OH)2',2,16,''],
+ ['lime','石灰之旅','CaCO3 HCl HCl NaOH NaOH','CaCl2 Na2CO3',2,10,'']
+].map(([id,name,start,end,par,capacity,tools])=>({
+ id,name,start:start.split(' '),goal:end.split(' '),par,capacity,tools:tools?tools.split(' '):[]
+}));
+const skies=[
+ {name:'深空',need:0,swatch:'#77baf4',filter:'none'},
+ {name:'极光',need:3,swatch:'#67fbd6',filter:'hue-rotate(-54deg) saturate(1.25)'},
+ {name:'紫星云',need:15,swatch:'#c7a5ff',filter:'hue-rotate(58deg) saturate(1.25)'},
+ {name:'日冕',need:30,swatch:'#ffb66e',filter:'hue-rotate(172deg) saturate(1.3)'}
+];
+const rating=(g,s)=>g.relay?.[s.id]?.stars||0;
+const totalRating=g=>stages.reduce((n,s)=>n+rating(g,s),0);
+function validRelay(g){
+ const saved=g.relay;
+ if(saved!==undefined){
+  if(!saved||typeof saved!=='object'||Array.isArray(saved))return false;
+  for(const [key,best] of Object.entries(saved)){
+   const stage=stages.find(s=>s.id===key);
+   if(!stage||!best||!Number.isSafeInteger(best.steps)||best.steps<1||![1,2,3].includes(best.stars))return false;
+   if((best.steps>stage.par)!==(best.stars===1))return false;
+  }
+ }
+ const k=g.settings.sky;
+ return k===undefined||Number.isInteger(k)&&!!skies[k]&&totalRating(g)>=skies[k].need;
+}
+function relayRequirements(g,stage){
+ const unseen=[...new Set([...stage.start,...stage.goal])].filter(id=>!known(g,id));
+ const needs=stage.tools.filter(k=>!g.levels[k]).map(k=>gear[k][0]);
+ if(maxAtoms(g)<stage.capacity)needs.unshift('容量 '+stage.capacity);
+ if(unseen.length)needs.unshift('尚有 '+unseen.length+' 种物质未发现');
+ return needs;
+}
+function newRun(stage){
+ return {stage,stock:stage.start.slice(),steps:[],clean:true,won:0};
+}
+// 单次反应仅从本局库存取料。不能借用图鉴、实验台或之前某一步用完的物质。
+function takeStock(stock,ids){
+ const rest=stock.slice();
+ for(const id of ids){
+  const i=rest.indexOf(id);
+  if(i<0)return null;
+  rest.splice(i,1);
+ }
+ return rest;
+}
+function playTurn(g,run,ids,conditions){
+ const {stage,stock,steps}=run;
+ if(run.won||relayRequirements(g,stage).length)return null;
+ const rest=takeStock(stock,ids);
+ if(!rest||countAtoms(ids)>maxAtoms(g))return null;
+ const i=matchReaction(ids,conditions);
+ if(i<0){run.clean=false;return null}
+ const result=completeReaction(g,i);
+ if(!result)return null;
+ steps.push({i,stock});
+ run.stock=rest.concat(reactions[i].outputs);
+ if(takeStock(run.stock,stage.goal)){
+  run.won=steps.length>stage.par?1:run.clean?3:2;
+  g.relay??={};
+  const old=g.relay[stage.id];
+  g.relay[stage.id]={stars:Math.max(old?.stars||0,run.won),steps:Math.min(old?.steps||Infinity,steps.length)};
+ }
+ return result;
+}
+function undoTurn(run){
+ if(run.won||!run.steps.length)return;
+ run.stock=run.steps.pop().stock;
+ run.clean=false;
+}
+
+const atoms={H:['氢','#ffffff','#e9f6ff'],C:['碳','#404040','#c1ccdc'],N:['氮','#3050f8','#89aaff'],O:['氧','#ff3030','#ff888c'],Na:['钠','#ab73ed','#c9a8ff'],P:['磷','#ff00ff','#ff75ff'],S:['硫','#ffff30','#ffed77'],Cl:['氯','#20d020','#80e9a0']};
+const periods=['H He','Li Be B C N O F Ne','Na Mg Al Si P S Cl Ar','K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr','Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe','Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn','Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'];
+for(const s of metalKeys)atoms[s]=[metals[s][1],metalColors[s],{Mg:'#c6e8df',Al:'#c6d7f6',K:'#d2adff',Ca:'#91e8b6',Fe:'#d0cfe4',Cu:'#ffad77',Zn:'#b6d7ff',Ag:'#edf8ff'}[s]];
+const opts={density:78,grid:true,glow:48};
+let W=0,H=0,dpr=1;const tau=Math.PI*2;
+function circle(c,x,y,r,fill){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=fill;c.fill()}
+function halo(c,x,y,r,color){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');circle(c,x,y,r,g)}
+function backdrop(){
+ const c=sky.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+ const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#091725');bg.addColorStop(.57,'#060e20');bg.addColorStop(1,'#10152d');c.fillStyle=bg;c.fillRect(0,0,W,H);
+ let seed=63288;function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+ halo(c,W*.46,H*.47,W*.44,'#1e467257');
+ c.save();c.translate(W*.57,H*.4);c.rotate(-.34);c.scale(1,.24);
+ for(let i=0;i<110;i++){let x=(rand()-.5)*W*1.4,y=(rand()-.5)*H;halo(c,x,y,(rand()*.21+.08)*W,i%3?'#5651ad12':'#2585be16')}
+ c.restore();
+ for(let i=0;i<W*H*.000025*opts.density;i++){
+  const x=rand()*W,y=rand()*H,r=Math.pow(rand(),5)*1.12+.28;
+  c.globalAlpha=.25+rand()*.72;circle(c,x,y,r,i%4?'#c4e4ff':'#8bafff');
+  if(r>1.28){halo(c,x,y,7,'#5cbfff70');c.fillStyle='#d8f4ffbc';c.fillRect(x-3,y-.35,6,.7);c.fillRect(x-.35,y-3,.7,6)}
+ }
+ c.globalAlpha=1;
+ const R=Math.max(W,H)*.88,px=-.16*W,py=.57*H+R;
+ c.save();c.translate(px,py);c.rotate(.16);
+ const limb=c.createRadialGradient(0,0,R-44,0,0,R+65);
+ [[0,'#061126'],[.25,'#0b2b48'],[.36,'#1f5d82'],[.394,'#519bbf'],[.406,'#b0eeff'],[.415,'#469fdb'],[.45,'#2870aa99'],[.64,'#286aaf32'],[1,'#23549b00']].forEach(([p,a])=>limb.addColorStop(p,a));
+ circle(c,0,0,R+65,limb);c.save();c.beginPath();c.arc(0,0,R-4,0,tau);c.clip();
+ for(let j=0;j<1100;j++){let x=W*.74*rand(),y=-Math.sqrt(R*R-x*x)+Math.pow(rand(),2)*H*.39;c.fillStyle=j%2?'#56c3ff0e':'#71b2fe13';c.beginPath();c.ellipse(x,y,rand()*21+1,rand()*2+.3,x/R,tau,0,true);c.fill()}
+ c.restore();c.restore();
+ const fade=c.createLinearGradient(0,0,0,H);fade.addColorStop(0,'#050e1b44');fade.addColorStop(.54,'#080e1f00');fade.addColorStop(1,'#050c1aee');c.fillStyle=fade;c.fillRect(0,0,W,H);
+ if(opts.grid){const gap=32;c.fillStyle='#87c2fc2e';for(let x=W/2%gap;x<W;x+=gap)for(let y=H/2%gap;y<H;y+=gap)c.fillRect(x,y,1.3,1.3)}
+}
+function rotate([x,y,z]){
+ const a=x*Math.cos(yaw)+z*Math.sin(yaw),b=z*Math.cos(yaw)-x*Math.sin(yaw);
+ return [a,y*Math.cos(pitch)-b*Math.sin(pitch),y*Math.sin(pitch)+b*Math.cos(pitch)];
+}
+function ball(c,x,y,r,s,label){
+ const col=atoms[s][1];
+ c.save();c.translate(x,y);c.globalAlpha=opts.glow/100;halo(c,0,0,r*1.85,col+'80');c.globalAlpha=1;
+ const g=c.createRadialGradient(-.38*r,-.52*r,.01*r,-.08*r,-.17*r,1.19*r);
+ g.addColorStop(0,'#ffffff');g.addColorStop(.135,s==='H'?'#ffffff':col);g.addColorStop(.45,col);g.addColorStop(1,s==='H'?'#7395b3':'#10172b');
+ circle(c,0,0,r,g);
+ const h=c.createRadialGradient(-r*.13,-r*.2,r*.17,0,0,r);h.addColorStop(0,'#00000000');h.addColorStop(.76,'#00102c21');h.addColorStop(.89,'#10123721');h.addColorStop(1,'#d0eaff8a');
+ circle(c,0,0,r,h);
+ c.fillStyle='#ffffff47';c.beginPath();c.ellipse(-r*.36,-r*.52,r*.28,r*.105,-.55,0,tau);c.fill();
+ if(label){c.font='600 '+Math.max(9,r*(s.length>1?.61:.73))+'px Segoe UI, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle=['H','S','Cl','Ag','Al','Mg','Fe'].includes(s)?'#132036':'#ffffff';c.fillText(typeof label==='string'?label:s,0,r*.04,r*1.75)}
+ c.restore();
+}
+function rod(c,a,b,n){
+ const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+ c.save();c.translate(a.x,a.y);c.rotate(Math.atan2(dy,dx));const d=Math.min(a.r,b.r)*(n===3?.18:n===2?.25:.44);
+ if(n===4){c.strokeStyle='#ffdf98';c.lineWidth=2.5;c.setLineDash([5,5]);c.beginPath();c.moveTo(0,0);c.lineTo(len,0);c.stroke();c.restore();return}
+ for(const y of n===2?[-d*.98,d*.98]:n===3?[-2*d,0,2*d]:[0]){
+  const g=c.createLinearGradient(0,y-d/2,0,y+d/2);
+  g.addColorStop(0,'#576c86');g.addColorStop(.29,'#e5f3ff');g.addColorStop(.64,'#9caec3');g.addColorStop(1,'#354663');
+  c.fillStyle=g;c.fillRect(0,y-d/2,len,d);
+ }
+ c.restore();
+}
+
+const root=document.getElementById('origins-lab');
+const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
+const frame=q('.ol-frame'),grid=q('.ol-grid'),quick=q('.ol-quick'),fold=q('.ol-fold'),mult=q('.ol-mult'),scene=q('.ol-scene'),sky=q('.ol-sky'),mol=q('.ol-mol'),toast=q('.ol-toast'),overlay=q('.ol-overlay');
+const SAVE='origins.lab.chapter1.v1';
+const empty=()=>({a:[],bonds:[],id:null,pos:null});
+let g=fresh(),board=empty(),past=[],picked=-1,bondType=1,inputs=[],cond=[],outcome=null;
+let yaw=.32,pitch=-.18,notice,focusBack,saved=false,tableStamp='',scrollStamp='';
+const opt=()=>g.settings;
+const reacting=()=>opt().mode==='react';
+const hand=()=>opt().mode==='hand';
+const occupancy=()=>reacting()?countAtoms(inputs):board.a.length;
+function save(){
+ try{localStorage.setItem(SAVE,JSON.stringify(g));saved=true}catch{saved=false}
+ q('#saved').textContent=saved?'进度已保存在本机':'本机存档不可用，请导出';
+}
+function tell(msg,ok=false,ms=2450){
+ clearTimeout(notice);toast.hidden=false;toast.classList.toggle('reward',ok);toast.textContent=msg;
+ notice=setTimeout(()=>toast.hidden=true,ms);
+}
+function commit(msg,before,celebrate=false){
+ const earned=medals(g),tasks=claimMissions(g),amount=g.energy-before,win=earned.some(t=>t.endsWith('章完成'));
+ if(amount>0)msg+='　+'+amount+' ⚡';
+ if(earned.length)msg+='　✦ '+earned.join(' · ');
+ if(tasks.length)msg+='　◎ '+tasks.join(' · ');
+ save();refresh();tell(msg,celebrate||amount>0,win?7500:earned.length?3950:2450);
+ if(celebrate||amount>0)burst();
+}
+function checkpoint(){
+ past.push(structuredClone(board));if(past.length>50)past.shift();
+}
+function focusBoard(){picked=-1;yaw=.32;pitch=-.18;}
+function clearBench(){
+ if(reacting()){inputs=[];outcome=null;cond=[]}
+ else if(board.a.length){checkpoint();board=empty();focusBoard()}
+ toast.hidden=true;refresh();
+}
+function undo(){
+ if(reacting()){inputs.pop();outcome=null}
+ else if(past.length){board=past.pop();focusBoard()}
+ toast.hidden=true;refresh();
+}
+function add(symbols){
+ if(reacting()||!symbols.length||symbols.some(s=>!g.open.includes(s)))return;
+ if(board.a.length+symbols.length>maxAtoms(g)){tell('原子容量不足，剩余 '+(maxAtoms(g)-board.a.length)+' 个位置');return}
+ checkpoint();focusBoard();toast.hidden=true;
+ // 保持手工整理好的布局，新原子优先落在远离已有原子的位置。
+ const keep=hand()&&opt().view===2&&area&&(board.pos||board.bonds.length);
+ board.pos=keep?extendLayout(symbols.length):null;
+ board.a.push(...symbols);board.id=null;delete board.flat;
+ refresh();pulseAtoms(symbols.length);
+}
+function addOne(s){add(Array(opt().rate).fill(s))}
+function removeAtom(){
+ if(picked<0)return;
+ checkpoint();const i=picked;
+ if(board.id&&!board.pos)board.flat=DB[board.id].flat.map(p=>p.slice());
+ board.a.splice(i,1);board.id=null;board.pos?.splice(i,1);board.flat?.splice(i,1);
+ board.bonds=board.bonds.filter(([x,y])=>x!==i&&y!==i).map(([x,y,k])=>[x-(x>i),y-(y>i),k]);
+ picked=-1;refresh();
+}
+function pick(i){
+ if(!hand()||opt().view!==2)return;
+ if(i===picked||i<0){picked=-1;refresh();return}
+ if(picked===-1){picked=i;refresh();return}
+ const u=picked,v=i;
+ const idx=board.bonds.findIndex(([a,b])=>a===u&&b===v||a===v&&b===u);
+ if(idx>=0&&board.bonds[idx][2]===bondType){checkpoint();board.bonds.splice(idx,1)}
+ else{
+  if(bondType===4&&![board.a[u],board.a[v]].some(s=>s==='Na'||s==='N'||isMetal(s))){tell('离子配对以金属或铵根的氮为连接点');picked=-1;refresh();return}
+  checkpoint();if(idx>=0)board.bonds.splice(idx,1);board.bonds.push([u,v,bondType]);
+ }
+ if(board.id&&!board.pos)board.flat=DB[board.id].flat.map(p=>p.slice());
+ picked=-1;board.id=null;board.edited=true;refresh();
+}
+function displayModel(id){
+ const m=DB[id];
+ board={id,a:m.a.slice(),bonds:m.bonds.map(b=>[...b]),pos:null};focusBoard();
+}
+function discover(id){
+ const before=g.energy;checkpoint();
+ const added=record(g,'made',[id],hand()&&board.edited);displayModel(id);
+ commit((added.length?'结构发现 · ':'已记录 · ')+DB[id].name,before,added.length);
+}
+function combine(){
+ if(reacting()){runReaction();return}
+ if(!board.a.length){tell('实验台为空');return}
+ const sig=signature(board.a);
+ const choices=items.filter(m=>m.sig===sig&&(!hand()||matches(board.a,board.bonds,m)));
+ if(!choices.length){
+  if(hand()&&board.a.includes('C'))checkFree();
+  else tell(hand()?'当前连接方式未匹配已收录结构':'未匹配到图鉴，可在手动构建中探索含碳结构');
+  return;
+ }
+ if(choices.length>1){chooseIsomer(choices);return}
+ discover(choices[0].id);
+}
+function recall(id){
+ if(!known(g,id))return;
+ const m=DB[id];
+ if(m.a.length>maxAtoms(g)){panelNote('容量不足，需要 '+m.a.length+' 个位置');return}
+ closePanel();if(reacting()){addReagent(id);return}
+ checkpoint();displayModel(id);refresh();
+}
+function addReagent(id){
+ if(!known(g,id))return;
+ if(countAtoms(inputs)+DB[id].a.length>maxAtoms(g)){tell('反应物超出实验台容量');return}
+ outcome=null;inputs.push(id);refresh();
+}
+function runReaction(){
+ if(outcome!==null){clearBench();return}
+ if(!inputs.length){tell('反应器内没有物质');return}
+ const i=matchReaction(inputs,cond);
+ if(i<0){tell('未匹配到本章反应');return}
+ const before=g.energy,r=completeReaction(g,i);if(!r){tell('当前设备无法完成反应');return}
+ outcome=i;commit(r.first?'新反应'+(r.added.length?' · 制备 '+r.added.map(k=>DB[k].name).join('、'):''):'已记录的反应',before,r.first);
+}
+function modeTo(mode){
+ toast.hidden=true;opt().mode=mode;picked=-1;if(hand())opt().view=2;
+ save();refresh();
+}
+function makeTable(){
+ let z=0;const entries=[];
+ periods.forEach((list,k)=>list.split(' ').forEach((s,j)=>{
+  z++;let col=j+1,row=k+1;
+  if(k===0&&j===1)col=18;
+  if((k===1||k===2)&&j>1)col+=10;
+  if(k>=5&&j>=2){if(j<=16){row=k+4;col=j+2}else col=j-13}
+  const unlocked=g.open.includes(s),avail=!!elements[s];
+  let node=document.createElement(avail?'button':'span');
+  node.style.setProperty('--r',row);node.style.setProperty('--c',col);
+  node.className='ol-el '+(unlocked?'live':avail?'locked':'off');node.textContent=s;
+  if(avail){
+   node.style.setProperty('--t',atoms[s][2]);
+   node.title=elements[s][1]+' · '+(unlocked?'投放':cost(s)+' ⚡');node.setAttribute('aria-label',unlocked?'投放'+atoms[s][0]+'原子 '+s:'解锁'+atoms[s][0]);
+   node.onclick=()=>unlocked?addOne(s):isMetal(s)&&!isSecond(g)?openPanel('金属时代'):openPanel('恒星炉',s);
+   if(isMetal(s)&&!isSecond(g))node.title=elements[s][1]+' · 开启金属时代';
+   if(!unlocked&&eligible(g,s)&&g.energy>=cost(s))node.classList.add('ready');
+  }else node.title=s+' · 后续章节';
+  entries.push(node);
+ }));
+ grid.replaceChildren(...entries);
+ grid.insertAdjacentHTML('beforeend','<span class="ol-el ol-fgroup" style="--r:6;--c:3">57–71</span><span class="ol-el ol-fgroup" style="--r:7;--c:3">89–103</span><div class="ol-gkey"><span><i></i>已解锁</span><span><i></i>本章可解锁</span><span><i></i>后续章节</span></div>');
+ quick.replaceChildren();
+ const sorted=g.open.slice().sort((a,b)=>elements[a][0]-elements[b][0]);
+ quick.style.setProperty('--slots',sorted.length);quick.style.setProperty('--row',Math.min(4,sorted.length));
+ quick.classList.toggle('many',sorted.length>8);
+ for(const s of sorted){
+  const t=document.createElement('button');t.className='ol-el live';t.style.setProperty('--t',atoms[s][2]);t.setAttribute('aria-label','投放'+atoms[s][0]+'原子 '+s);
+  t.innerHTML=s+'<small>'+atoms[s][0]+'</small><i>'+elements[s][0]+'</i>';t.onclick=()=>addOne(s);quick.append(t);
+ }
+ q('.ol-heading span').textContent=sorted.length+' / 118';
+}
+// 只过滤已获得的名称。普通数字和化学式下标可混用，未解锁条目不参与搜索。
+function normalizeTerm(t){
+ return t.trim().toLowerCase().replace(/\s+/g,'').replace(/[₀-₉]/g,d=>String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d)));
+}
+const aliases={P4:'四磷 黄磷',S8:'八硫 硫磺 环状硫',HClO4:'过氯酸',P4O10:'五氧化二磷 P2O5',P4O6:'三氧化二磷 P2O3',NH3:'氨气',NaHCO3:'小苏打',C3H7OH:'正丙醇',C4H10:'丁烷',C3H8O3:'丙三醇',CH3COOH:'醋酸',CHCl3:'氯仿',NCl3:'三氯胺',NH2Cl:'氯胺',HNO2:'HONO',CH3COONH4:'醋酸铵'};
+function searchable(m,term){
+ return !term||[m.name,m.formula,m.id,m.short,aliases[m.id]].some(v=>v&&normalizeTerm(v).includes(term));
+}
+function filterShelf(){
+ const term=normalizeTerm(q('#shelf-query').value);
+ let hits=0;
+ for(const button of all('.react-shelf [data-add]')){
+  button.hidden=!searchable(DB[button.dataset.add],term);
+  if(!button.hidden)hits++;
+ }
+ q('#no-reagent').hidden=hits>0;
+ q('#no-reagent').textContent=term?'已发现物质中没有匹配项':'暂无已发现物质';
+}
+function renderReactor(){
+ const shelf=q('.react-shelf'),reactor=q('.reactor'),locked=Object.keys(conditions).filter(c=>!g.levels[conditions[c]]);
+ const available=discovered(g);
+ const mark=(isSecond(g)?'2:':'1:')+available.map(m=>m.id).join('.');
+ if(shelf.dataset.inventory!==mark){
+  shelf.dataset.inventory=mark;
+  shelf.innerHTML='<div class="shelf-title">物质库　'+available.length+' / '+(isSecond(g)?items.length:chapterOne.list.length)+'<input type="search" id="shelf-query" placeholder="名称或化学式" aria-label="搜索反应物"></div><div class="chips">'+available.map(m=>'<button data-add="'+m.id+'" title="'+m.name+'">'+displayID(m.id)+'</button>').join('')+'<span id="no-reagent"></span></div>';
+  q('#shelf-query').oninput=()=>{filterShelf();shelf.scrollTop=0};
+  filterShelf();
+ }
+ if(outcome!==null){
+  const r=reactions[outcome];
+  reactor.innerHTML='<div class="reaction-result"><small>反应记录　'+(r.conditions.join(' · ')||'常规条件')+'</small><strong>'+equation(r)+'</strong><p>'+r.observation+'</p><div class="chips">'+(r.trial?'<button data-watch="'+r.trial.id+'">观察现象</button>':'')+[...new Set(r.outputs)].map(id=>'<button data-product="'+id+'">'+DB[id].name+' · 查看结构</button>').join('')+'</div></div>';return;
+ }
+ const mix=[...new Set(inputs)].map(id=>'<button data-sub="'+id+'">'+composition(inputs.filter(x=>x===id))+'　−</button>').join('');
+ reactor.innerHTML='<div class="react-content"><small>反应物</small><div class="chips mix">'+(mix||'<span>从物质库添加反应物</span>')+'</div><small>反应条件</small><div class="chips conditions">'+Object.keys(conditions).map(c=>'<button data-condition="'+c+'" aria-pressed="'+cond.includes(c)+'" class="'+(locked.includes(c)?'need':'')+'">'+(locked.includes(c)?'＋':'')+c+'</button>').join('')+'</div></div>';
+}
+function refresh(){
+ const o=opt(),rx=reacting(),open=o.expanded&&!rx,cap=maxAtoms(g),n=occupancy(),m=DB[board.id];
+ sky.style.filter=skies[o.sky||0].filter;
+ frame.classList.toggle('ol-open',open);frame.classList.toggle('reaction',rx);frame.classList.toggle('manual',hand()&&o.view===2);
+ q('.ol-drawer').hidden=rx;q('.react-shelf').hidden=!rx;q('.reactor').hidden=!rx;mol.hidden=rx;
+ q('.ol-switch').hidden=rx;grid.hidden=!open;fold.setAttribute('aria-expanded',String(open));q('.ol-fold span').textContent=open?'收起周期表':'展开周期表';
+ if(rx)renderReactor();
+ const stamp=g.open.join()+':'+g.energy;
+ if(stamp!==tableStamp){makeTable();tableStamp=stamp}
+ mult.textContent='×'+o.rate;mult.setAttribute('aria-label','投放倍率 '+o.rate+' 倍');mult.title='点击切换倍率';
+ q('.ol-energy span').textContent=g.energy.toLocaleString('zh-CN');
+ q('.core').classList.toggle('active',Object.keys(elements).some(k=>eligible(g,k)&&g.energy>=cost(k)));
+ q('.ol-count').textContent=n+' / '+cap;q('.ol-undo').disabled=rx?!inputs.length:!past.length;
+ q('.clear').disabled=rx?!inputs.length&&!cond.length:!board.a.length;
+ const meter=q('.ol-meter'),size=Math.min(cap,24);meter.style.gridTemplateColumns='repeat('+size+',1fr)';
+ meter.innerHTML=Array.from({length:size},(_,i)=>'<b class="'+(i<Math.round(n*size/cap)?'on':'')+'"></b>').join('');
+ q('.go').textContent=rx?(outcome===null?'开始反应':'新实验'):hand()?'验证结构':'确认合成';
+ q('.ol-formula').textContent=rx?(outcome===null?'反应器':'反应完成'):m?formula(m.id):n===0?'—':counts(board.a);
+ const crystalView=m&&o.view===3&&['NaCl','NaH'].includes(m.id);
+ q('.ol-caption').textContent=rx?(outcome===null?'已加入 '+inputs.length+' 份物质':'已记录'):m?m.name+(crystalView?' · 晶格局部':'')+(mastered(g,m.id)?'　✦':''):n===1?elements[board.a[0]][1]+'原子':n?(board.bonds.length?'已连接 '+board.bonds.length+' 条键':'游离原子'):'实验台';
+ q('#progress').textContent=(isSecond(g)?'两章':'第一章')+'　物质 '+discovered(g).length+' / '+(isSecond(g)?items.length:chapterOne.list.length)+'　反应 '+g.rx.length+' / '+(isSecond(g)?reactions.length:chapterOne.rx);
+ all('[data-view]').forEach(t=>t.setAttribute('aria-pressed',String(Number(t.dataset.view)===o.view)));
+ all('[data-mode]').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.mode===o.mode)));
+ q('.bonds').hidden=!hand()||o.view!==2;
+ all('[data-bond]').forEach(t=>t.setAttribute('aria-pressed',String(Number(t.dataset.bond)===bondType)));
+ q('.delete-atom').disabled=picked<0;
+ if(hand()&&o.view===2){
+  const skeleton=inspectSkeleton(board),btn=q('.add-h');
+  const strip=!skeleton.error&&!skeleton.missing&&board.a.includes('H');
+  btn.textContent=strip?'去氢':'补氢';
+  btn.title=strip?'移除末端氢，继续编辑骨架。可撤销':'为含碳骨架自动补足氢原子';
+  if(!m&&!skeleton.error){
+   q('.ol-caption').textContent=skeleton.missing?'还可补 '+skeleton.missing+' 个氢':'价键已满足 · 可验证';
+  }
+  if(picked>=0&&board.a.includes('C')&&Object.hasOwn(freeValence,board.a[picked])){
+   const used=board.bonds.reduce((n,[u,v,k])=>n+((u===picked||v===picked)&&k<4?k:0),0);
+   q('.ol-caption').textContent=elements[board.a[picked]][1]+' · 键级总和 '+used+' / '+freeValence[board.a[picked]];
+  }
+ }
+ mol.dataset.d=o.view;mol.setAttribute('aria-label',(m?m.name+'，':'')+o.view+'D 模型，'+n+' 个原子');
+ redraw();
+}
+function counts(a){
+ const order=[...new Set(a)].sort((x,y)=>['C','H','N','Na','P','S','O','Cl'].indexOf(x)-['C','H','N','Na','P','S','O','Cl'].indexOf(y));
+ if(order.length>4)return a.length+' 个原子';
+ return order.map(s=>{const n=a.filter(k=>k===s).length;return s+(n>1?subs(String(n)):'')}).join('');
+}
+function start(){
+ let invalid=false;
+ try{const raw=localStorage.getItem(SAVE);if(raw){const data=JSON.parse(raw);if(validSave(data))g=data;else invalid=true}}catch{invalid=true}
+ const restoredMissions=claimMissions(g);
+ board.a=['H'];
+ q('.ol-drawer').insertAdjacentHTML('afterend','<div class="react-shelf" hidden></div>');
+ q('.bonds').innerHTML=['单键','双键','三键','离子配对'].map((s,i)=>'<button data-bond="'+(i+1)+'">'+s+'</button>').join('')+'<button class="delete-atom">删除原子</button><button class="add-h" title="为含碳骨架自动补足氢原子">补氢</button>';
+ q('.add-h').onclick=editHydrogens;
+ all('[data-bond]').forEach(t=>t.onclick=()=>{bondType=Number(t.dataset.bond);refresh()});
+ q('.delete-atom').onclick=removeAtom;
+ q('.clear').onclick=clearBench;q('.ol-undo').onclick=undo;q('.go').onclick=combine;
+ all('[data-mode]').forEach(t=>t.onclick=()=>modeTo(t.dataset.mode));
+ all('[data-view]').forEach(t=>t.onclick=()=>{opt().view=Number(t.dataset.view);picked=-1;save();refresh()});
+ all('[data-panel]').forEach(t=>t.onclick=()=>openPanel(t.dataset.panel));
+ q('.ol-close').onclick=closePanel;overlay.onclick=e=>{if(e.target===overlay)closePanel()};
+ fold.onclick=()=>{opt().expanded=!opt().expanded;save();refresh()};
+ mult.onclick=()=>{if(!g.levels.rate){openPanel('设备','rate');return}opt().rate=opt().rate%(g.levels.rate+1)+1;save();refresh()};
+ q('.react-shelf').onclick=e=>{const id=e.target.closest('button')?.dataset.add;if(id)addReagent(id)};
+ q('.reactor').onclick=e=>{
+  const d=e.target.closest('button')?.dataset;if(!d)return;
+  if(d.sub){inputs.splice(inputs.indexOf(d.sub),1);refresh()}
+  if(d.product){modeTo('auto');recall(d.product)}
+  if(d.watch)watchTrial(d.watch);
+  if(d.condition){
+   const c=d.condition,key=conditions[c];if(!g.levels[key]){openPanel('设备',key);return}
+   if(cond.includes(c))cond=cond.filter(v=>v!==c);else cond.push(c);
+   refresh();
+  }
+ };
+ document.addEventListener('keydown',e=>{
+  if(!overlay.hidden){if(e.key==='Escape')closePanel();return}
+  if(e.target.matches('input,select,textarea'))return;
+  if(e.key==='Escape'){picked=-1;refresh()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}
+  if(e.key==='Delete'&&picked!==-1)removeAtom();
+ });
+ attachCanvas();refresh();
+ if(invalid){q('#saved').textContent='请检查本机存档';tell('未能读取本机存档，可在存档面板导入备份')}
+ else {save();if(restoredMissions.length)tell('已补发 '+restoredMissions.length+' 项委托奖励 · 在研究中查看',true,4500)}
+ new ResizeObserver(redraw).observe(scene);
+}
+
+let screenAtoms=[],area=null,dragging=null,enterAt=0,enterCount=0,raf;
+function dimensions(){
+ const narrow=W<620;
+ const top=hand()&&opt().view===2?(narrow?99:110):62;
+ const bottom=narrow?108:92;
+ const h=Math.max(62,H-top-bottom),w=W*(narrow?.94:.91);
+ return {w,h,cx:W/2,cy:top+h/2};
+}
+function loose(n,w,h){
+ if(n===1)return [[0,0,0]];
+ if(n<=6)return Array.from({length:n},(_,i)=>{
+  const a=i*tau/n+(n%2?-Math.PI/2:0);
+  return [Math.cos(a)*1.26,Math.sin(a)*1.08,0];
+ });
+ const cols=Math.min(n,Math.max(2,Math.ceil(Math.sqrt(n*Math.min(3,w/h))))),rows=Math.ceil(n/cols);
+ return Array.from({length:n},(_,i)=>[(i%cols-(Math.min(cols,n-Math.floor(i/cols)*cols)-1)/2)*1.15,(Math.floor(i/cols)-(rows-1)/2)*1.15,0]);
+}
+function crystal(id){
+ const a=[],p=[];
+ for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
+  a.push((x+y+z)%2===0?'Na':id==='NaCl'?'Cl':'H');p.push([x,y,z]);
+ }
+ return {a,p};
+}
+function extendLayout(count){
+ const {w,h,cx,cy}=area;
+ const pos=screenAtoms.map(a=>[(a.x-cx)/w,(a.y-cy)/h]);
+ const spots=[];
+ for(let j=0;j<10;j++)for(let i=0;i<14;i++)spots.push([(i-6.5)*.059,(j-4.5)*.078]);
+ while(count-->0){
+  let best=0,score=-1;
+  spots.forEach(([x,y],i)=>{
+   const nearest=Math.min(...pos.map(([u,v])=>((x-u)*w)**2+((y-v)*h)**2));
+   if(nearest>score){score=nearest;best=i}
+  });
+  pos.push(spots.splice(best,1)[0]);
+ }
+ return pos;
+}
+function layout(){
+ area=dimensions();
+ const {w,h,cx,cy}=area,m=DB[board.id],d3=opt().view===3;
+ const lattice=d3&&['NaCl','NaH'].includes(board.id)?crystal(board.id):null;
+ const a=lattice?.a||board.a;
+ if(!a.length)return [];
+ const positions=lattice?.p||(m?(d3?m.space:m.flat):board.flat||loose(a.length,w,h));
+ let pts=positions.map(([x,y,z=0])=>[x,y,z]);
+ if(board.pos&&!m)pts=board.pos.map(([x,y])=>[x,y,0]);
+ let x0=0,y0=0,scale;
+ if(d3){
+  if(board.pos&&!m)pts=pts.map(([x,y])=>[x*w/Math.min(w,h)*3,y*h/Math.min(w,h)*3,0]);
+  const span=Math.max(...pts.map(p=>Math.hypot(...p)));
+  scale=Math.min(154,Math.min(w,h)/(2*span+.93));pts=pts.map(rotate);
+ }else{
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  x0=(Math.min(...xs)+Math.max(...xs))/2;y0=(Math.min(...ys)+Math.max(...ys))/2;
+  scale=Math.min(m?146:138,w/(Math.max(...xs)-Math.min(...xs)+.96),h/(Math.max(...ys)-Math.min(...ys)+.96));
+ }
+ if(board.pos&&!d3)scale=Math.min(130,Math.min(w,h)/Math.max(2.1,Math.sqrt(a.length)*.93));
+ return a.map((s,i)=>{
+  const [x,y,z]=pts[i],offset=board.pos&&!d3;
+  const k=scale*(d3?1+z*scale/Math.max(h,w)*.21:1);
+  let radius=lattice?(s==='Na'?.31:.44):m||board.flat?({H:.20,P:.357,S:.34,Na:.31,Cl:.33}[s]||.276):.328;
+  if(a.length===1)radius=.43;
+  let label=s;
+  if(lattice)label=s==='Na'?'Na⁺':s+'⁻';
+  else if(m?.labels)label=m.labels[i];
+  else if(m?.ionic){
+   if(s==='Na')label='Na⁺';
+   if(s==='Cl'&&['NaCl','NH4Cl'].includes(m.id)||m.id==='NaH'&&s==='H')label=s+'⁻';
+   if(s==='N'&&m.bonds.some(([u,v,t])=>t===4&&(u===i||v===i)))label='N⁺';
+   if(m.id==='Na2S'&&s==='S')label='S²⁻';
+   if(m.id==='Na2O'&&s==='O')label='O²⁻';
+  }
+  return {x:cx+(offset?x*w:(x-x0)*scale),y:cy+(offset?y*h:(y-y0)*scale),z,r:Math.max(4,k*radius),s,i,label};
+ });
+}
+function orbit(c){
+ const {cx,cy,w,h}=area,r=Math.min(w*.42,h*.49,274);
+ c.save();c.translate(cx,cy);
+ const fog=c.createRadialGradient(0,0,0,0,0,r*1.34);
+ fog.addColorStop(0,'#3c8fbe24');fog.addColorStop(.77,'#3172b20d');fog.addColorStop(1,'transparent');
+ circle(c,0,0,r*1.34,fog);
+ c.strokeStyle='#85cef638';c.lineWidth=1;
+ for(const rr of [r,r*1.07,r*.72]){c.beginPath();c.arc(0,0,rr,0,tau);c.stroke();c.setLineDash([1.5,7])}
+ c.setLineDash([]);
+ for(let i=0;i<96;i++){c.rotate(tau/96);c.strokeStyle=i%8?'#81bcda4a':'#ade8ffac';c.beginPath();c.moveTo(0,r);c.lineTo(0,r+(i%8?3:7));c.stroke()}
+ c.restore();
+}
+function draw(){
+ const c=mol.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ if(reacting())return;
+ screenAtoms=layout();orbit(c);
+ const t=Math.min(1,(performance.now()-enterAt)/310);
+ const p=screenAtoms;
+ const jobs=p.map(a=>({z:a.z,run:()=>{
+  const bounce=enterAt&&t<1&&a.i>=p.length-enterCount?1-(1-t)**3*Math.cos(t*Math.PI*2):1;
+  if(a.i===picked){circle(c,a.x,a.y,a.r+7,'#7affef46');c.strokeStyle='#86ffef';c.lineWidth=2;c.beginPath();c.arc(a.x,a.y,a.r+5,0,tau);c.stroke()}
+  ball(c,a.x,a.y,Math.max(.1,a.r*bounce),a.s,opt().view===2&&a.r>8&&bounce>.7?a.label:false);
+ }}));
+ if(p.length===board.a.length)for(const [u,v,n] of board.bonds){
+  const a=p[u],b=p[v];jobs.push({z:Math.min(a.z,b.z)-.1,run:()=>rod(c,a,b,n)});
+ }
+ jobs.sort((a,b)=>a.z-b.z).forEach(j=>j.run());
+ if(t<1&&enterAt){cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+}
+function redraw(){
+ const w=scene.clientWidth,h=scene.clientHeight,ratio=Math.min(2,window.devicePixelRatio||1);if(!w||!h)return;
+ if(W!==w||H!==h||dpr!==ratio){
+  W=w;H=h;dpr=ratio;[sky,mol].forEach(a=>{a.width=Math.round(W*dpr);a.height=Math.round(H*dpr)});backdrop();
+ }
+ draw();
+}
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pulseAtoms(n){if(!reduced()){enterAt=performance.now();enterCount=n;draw()}}
+function burst(){
+ if(reduced())return;
+ const dst=q('.ol-energy').getBoundingClientRect(),box=scene.getBoundingClientRect(),host=frame.getBoundingClientRect();
+ for(let i=0;i<18;i++){
+  const dot=document.createElement('i');dot.className='spark';frame.append(dot);
+  const x=box.left-host.left+W/2,y=box.top-host.top+H/2,a=tau*i/18,r=Math.min(175,H*.36);
+  const start='translate('+x+'px,'+y+'px)',mid='translate('+(x+Math.cos(a)*r)+'px,'+(y+Math.sin(a)*r)+'px)',end='translate('+(dst.left-host.left+12)+'px,'+(dst.top-host.top+9)+'px)';
+  const move=dot.animate([{transform:start,opacity:0},{transform:mid,opacity:1,offset:.38},{transform:end,opacity:.2}],{duration:850+i*13,easing:'ease-in-out'});
+  move.onfinish=()=>dot.remove();
+ }
+}
+function attachCanvas(){
+ function locate(e){const r=mol.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+ mol.onpointerdown=e=>{
+  if(e.button!==0||dragging)return;
+  const [x,y]=locate(e);
+  const hit=screenAtoms.findIndex(a=>Math.hypot(a.x-x,a.y-y)<=Math.max(a.r+5,14));
+  if(opt().view===2&&!hand())return;
+  dragging={x,y,hit,yaw,pitch,moved:false};mol.setPointerCapture(e.pointerId);
+ };
+ mol.onpointermove=e=>{
+  const d=dragging;if(!d)return;
+  const [x,y]=locate(e),dx=x-d.x,dy=y-d.y;
+  if(opt().view===3){yaw=d.yaw+dx*.012;pitch=d.pitch+dy*.012;draw();return}
+  if(d.hit===-1||!d.moved&&Math.hypot(dx,dy)<5)return;
+  const {w,h,cx,cy}=area;
+  if(!d.moved){
+   checkpoint();d.moved=true;board.id=null;board.pos=screenAtoms.map(a=>[(a.x-cx)/w,(a.y-cy)/h]);
+  }
+  const limit=(v,max)=>Math.max(-max,Math.min(max,v));
+  board.pos[d.hit]=[limit((x-cx)/w,Math.max(.1,.5-36/w)),limit((y-cy)/h,Math.max(.1,.5-36/h))];
+  draw();
+ };
+ mol.onpointerup=e=>{
+  const d=dragging;dragging=null;if(!d)return;
+  if(opt().view===2&&!d.moved)pick(d.hit);else if(d.moved)refresh();
+ };
+ mol.onlostpointercapture=()=>{dragging=null};
+}
+function sketch(c,m){
+ const ctx=c.getContext('2d');const w=c.width,h=c.height;
+ const xs=m.flat.map(p=>p[0]),ys=m.flat.map(p=>p[1]),x0=(Math.min(...xs)+Math.max(...xs))/2,y0=(Math.min(...ys)+Math.max(...ys))/2;
+ const k=Math.min(w/(Math.max(...xs)-Math.min(...xs)+1.15),h/(Math.max(...ys)-Math.min(...ys)+1.15));
+ const p=m.flat.map(([x,y],i)=>({x:w/2+(x-x0)*k,y:h/2+(y-y0)*k,r:k*(m.a[i]==='H'?.228:.31),s:m.a[i]}));
+ for(const [i,j,n] of m.bonds)rod(ctx,p[i],p[j],n);
+ p.forEach((a,i)=>ball(ctx,a.x,a.y,a.r,a.s,m.labels?.[i]||true));
+}
+
+const details=q('.ol-details');
+let activePanel='',batch={},bookTab='物质',selectedID=null,bookQuery='',bookFilter='全部';
+const action=(text,attr='',disabled=false)=>'<button class="ctl" '+attr+(disabled?' disabled':'')+'>'+text+'</button>';
+const item=(title,sub,right)=>'<div class="ol-item"><div>'+title+(sub?'<small>'+sub+'</small>':'')+'</div>'+right+'</div>';
+const hintLine=t=>'<div class="intro">'+t+'</div>';
+const energyLabel=()=>'<b class="energy">'+g.energy+' ⚡</b>';
+function panelNote(msg){const el=q('.panelNote');el.textContent=msg;el.hidden=false}
+function closePanel(){
+ if(overlay.hidden)return;
+ overlay.hidden=true;activePanel='';
+ for(const c of frame.children)if(c!==overlay)c.inert=false;
+ focusBack?.focus({preventScroll:true});
+}
+function setPanel(name,html){
+ if(overlay.hidden){
+  focusBack=document.activeElement;
+  for(const c of frame.children)if(c!==overlay)c.inert=true;
+ }
+ activePanel=name;overlay.hidden=false;q('#ol-name').textContent=name;
+ details.innerHTML='<div class="panelNote" role="status" hidden></div>'+html;details.scrollTop=0;
+ q('.ol-close').focus({preventScroll:true});
+}
+function openPanel(key,target){
+ if(key==='图鉴'){bookTab='物质';bookQuery='';bookFilter='全部';freePage=0;book();return}
+ if(key==='金属时代'){metalPanel();return}
+ if(key==='研究'){research();return}
+ if(key==='恒星炉'){furnace(target);return}
+ if(key==='设备'){equipment(target);return}
+ if(key==='批量投放'){
+  if(!g.levels.batch){equipment('batch');return}
+  batch=Object.fromEntries(g.open.map(s=>[s,0]));showBatch();return
+ }
+ if(key==='成就'){
+  setPanel('成就　'+g.medals.length+' / '+achievements.length,achievements.map(([name,desc,ok,value],i)=>{
+   const got=g.medals.includes(i);return item((got?'✦　':'◇　')+name,got?desc:i<5?'尚未达成':'隐藏成就',got?'<span class="ol-lit">'+(ok(g)?'已达成':'旧版已达成')+'</span>':'<span>+'+value+' ⚡</span>')
+  }).join(''));return
+ }
+ if(key==='存档与规则')settings();
+}
+function missionCards(){
+ const claimed=Array.isArray(g.quests)?g.quests:[];
+ const body=hintLine('已完成 '+claimed.length+' / '+missions.length+' 项委托。首次达成后自动领取能量。')+
+  missions.slice().sort((a,b)=>Number(claimed.includes(a.id))-Number(claimed.includes(b.id))).map(m=>{
+   const done=claimed.includes(m.id),value=done?m.target:Math.min(m.target,m.progress(g)),pct=Math.floor(value/m.target*100);
+   const status=m.id==='preview-end'?'金色 '+Math.min(100,stars(g).length)+' / 100　反应 '+Math.min(60,g.rx.length)+' / 60':value+' / '+m.target;
+   return '<section class="research-card '+(done?'done':'')+'"><div class="research-top"><b>'+(done?'✦　':'◇　')+m.name+'</b><span>+'+m.bonus+' ⚡</span></div><small>'+m.desc+'</small><div class="research-track"><i style="width:'+pct+'%"></i></div><div class="research-progress">'+(done?'已领取':status)+'<em>'+pct+'%</em></div></section>'
+  }).join('');
+ return body;
+}
+function furnace(target){
+ const stage=isSecond(g)?'金属时代':baseCount(g)<3?'初生恒星':baseCount(g)===3?'氦燃烧与碳燃烧':'大质量恒星';
+ const body=Object.keys(elements).filter(s=>!['H','O'].includes(s)&&(isSecond(g)||!isMetal(s))).map(s=>{
+  const on=g.open.includes(s),a=elements[s],ready=eligible(g,s);
+  return '<section class="'+(target===s?'focusrow':'')+'">'+item('<b style="color:'+atoms[s][2]+'">'+s+'</b>　'+a[1],a[8],on?'<span class="ol-lit">已点亮</span>':!ready?'<span>需 '+needed(s)+' 种元素</span>':action('生成　'+cost(s)+' ⚡','data-star="'+s+'"',cost(s)>g.energy))+'</section>'
+ }).join('');
+ setPanel('恒星炉', '<div class="stellar"><div class="sun"></div><div>'+stage+'<br><small>已点亮 '+g.open.length+' / '+(isSecond(g)?16:8)+' 种元素</small></div>'+energyLabel()+'</div>'+hintLine('氢和氧来自初始星尘。第一章点亮 3 种元素开放碳和钠，4 种开放硫和磷。第二章金属单独计数，开启后可在这里解锁。')+body+(isSecond(g)?'':action('进入第二章 · 金属时代','data-lab="start"')));
+ if(target)q('.focusrow')?.scrollIntoView({block:'nearest'});
+}
+function equipment(target){
+ setPanel('设备',hintLine(energyLabel()+'　设备可按原价退回。倍率和批量投放各自生效。')+Object.entries(gear).map(([k,[name,costs,label]])=>{
+  const n=g.levels[k],full=n===costs.length;
+  const capBlocked=k==='cap'&&n>0&&Math.max(board.a.length,countAtoms(inputs))>caps[n-1];
+  const next=!full&&['cap','rate','batch'].includes(k)?' → '+label(n+1):'';
+  return '<section class="'+(target===k?'focusrow':'')+'">'+item(name,label(n)+next+(capBlocked?' · 退回前请先清空实验台和反应器':''),
+    '<div class="gear-buttons">'+(n?action('退回','data-down="'+k+'"',capBlocked):'')+(full?'<span class="ol-lit">已满级</span>':action((n||k==='cap'||k==='rate'?'升级':'解锁')+' '+costs[n]+' ⚡','data-up="'+k+'"',costs[n]>g.energy))+'</div>')+'</section>';
+ }).join(''));
+ if(target)q('.focusrow')?.scrollIntoView({block:'nearest'});
+}
+function changeGear(key,dir){
+ if(key==='cap'&&dir<0&&Math.max(board.a.length,countAtoms(inputs))>caps[g.levels.cap-1])return;
+ if(!upgrade(g,key,dir))return;
+ if(dir<0){
+  past=past.filter(b=>b.a.length<=maxAtoms(g));
+  cond=cond.filter(c=>g.levels[conditions[c]]);
+ }
+ const old=details.scrollTop;
+ const tasks=claimMissions(g);
+ save();refresh();equipment();details.scrollTop=old;
+ if(tasks.length){panelNote('已领取委托奖励 · '+tasks.join('、'));burst()}
+}
+function showBatch(){
+ const max=Math.min(batchSizes[g.levels.batch],maxAtoms(g)-board.a.length);
+ const total=Object.values(batch).reduce((n,v)=>n+v,0);
+ setPanel('批量投放',hintLine('本批 '+total+' / '+max+'　·　不叠加点击倍率')+g.open.map(s=>item('<b style="color:'+atoms[s][2]+'">'+s+'</b>　'+atoms[s][0],'','<div class="gear-buttons">'+action('−','data-minus="'+s+'" aria-label="减少'+s+'"',!batch[s])+'<strong>'+batch[s]+'</strong>'+action('＋','data-plus="'+s+'" aria-label="增加'+s+'"',total>=max)+'</div>')).join('')+'<div class="panel-actions">'+action('确认投放 '+total+' 个原子','data-pour',!total)+'</div>');
+}
+function chooseIsomer(choices){
+ setPanel('选择连接结构','<div class="isomers">'+choices.map((m,i)=>'<button data-structure="'+m.id+'"><canvas width="500" height="320"></canvas>结构 '+(i+1)+'</button>').join('')+'</div>');
+ all('[data-structure] canvas').forEach((c,i)=>sketch(c,choices[i]));
+}
+function filterCollection(){
+ const term=normalizeTerm(bookQuery);
+ let hits=0;
+ for(const el of all('.collection > *')){
+  const id=el.dataset.entry;
+  if(!id){el.hidden=!!term||bookFilter!=='全部';continue}
+  const show=bookFilter==='第二章'?chapterTwo.list.includes(DB[id]):bookFilter==='第一章'?chapterOne.list.includes(DB[id]):bookFilter==='待制备'?!g.prepared[id]&&needsPreparation(id):
+    bookFilter==='待构建'?!g.made[id]:bookFilter==='金色'?mastered(g,id):true;
+  el.hidden=!show||!searchable(DB[id],term);
+  if(!el.hidden)hits++;
+ }
+ q('.empty-book').hidden=hits>0||(!term&&bookFilter==='全部');
+}
+function book(){
+ const tabs=['物质','元素','反应','自由发现'];
+ let body='<div class="chips book-tabs">'+tabs.map(t=>action(t,'data-tab="'+t+'" aria-pressed="'+(t===bookTab)+'"')).join('')+'</div>';
+ if(bookTab==='物质'){
+  body+=hintLine(chapterLines())+
+    '<div class="book-search"><input type="search" id="book-query" aria-label="搜索已发现物质" placeholder="已发现物质的名称或化学式"><select id="book-filter" aria-label="按完成度筛选">'+['全部','已发现','待制备','待构建','金色','第一章','第二章'].map(k=>'<option>'+k+'</option>').join('')+'</select></div><div class="collection">';
+  body+=(isSecond(g)?items:chapterOne.list).map(m=>known(g,m.id)?'<button data-entry="'+m.id+'" class="'+(mastered(g,m.id)?'gold':'')+'"><b>'+formula(m.id)+'</b><small>'+m.name+'</small><em>'+(mastered(g,m.id)?'✦ 100%':'50%')+'</em></button>':'<div aria-label="尚未发现">?</div>').join('')+'</div>';
+  body+='<div class="empty-book" hidden>当前筛选下没有已发现的物质</div>';
+ }else if(bookTab==='元素'){
+  body+=hintLine('已点亮 '+g.open.length+' / '+(isSecond(g)?16:8)+'　·　完整周期表 118 格');
+  body+=g.open.map(s=>{
+   const e=elements[s];
+   return item('<b style="color:'+atoms[s][2]+'">'+e[0]+'　'+s+'　'+e[1]+'</b>　'+e[2],'电子层排布 '+e[4]+'　·　常见氧化态 '+e[5]+'<br>相关物质 '+discovered(g).filter(m=>m.a.includes(s)).length+' 种','<span>原子量 '+e[3]+'</span>');
+  }).join('');
+ }else if(bookTab==='自由发现'){
+  body+=freeLibrary();
+ }else{
+  body+=hintLine(chapterLines());
+  body+=g.rx.slice().reverse().map(i=>{const r=reactions[i];return item(equation(r),(r.conditions.join(' · ')||'常规条件')+'<br>'+r.observation,action('再做一次','data-replay="'+i+'"'))}).join('');
+ }
+ setPanel('图鉴',body);
+ if(bookTab==='自由发现')drawFreeCards();
+ if(bookTab==='物质'){
+  const search=q('#book-query'),f=q('#book-filter');
+  search.value=bookQuery;f.value=bookFilter;
+  search.oninput=f.onchange=()=>{bookQuery=search.value;bookFilter=f.value;filterCollection();details.scrollTop=0};
+  filterCollection();
+ }
+}
+function entry(id){
+ const m=DB[id],stamp=key=>g[key][id]?'已完成 · '+new Date(g[key][id]).toLocaleDateString('zh-CN'):'未完成';
+ selectedID=id;scrollStamp=details.scrollTop;
+ const molar=m.metal?'相对原子质量':m.ionic?'相对式量':'相对分子质量';
+ setPanel(m.name+'　'+formula(id),'<canvas class="sketch" width="580" height="275"></canvas>'+hintLine(m.note)+item(molar,'',m.mass)+item('结构发现','',stamp('made'))+item('实验制备','',needsPreparation(id)?stamp('prepared'):'本章不要求')+item('完成度','','<span class="ol-lit">'+(mastered(g,id)?'✦ 100%':'50%')+'</span>')+'<div class="panel-actions">'+action('返回图鉴','data-back')+action(reacting()?'加入反应器':'在实验台查看','data-load')+'</div>');
+ sketch(q('.sketch'),m);
+}
+function settings(){
+ setPanel('存档与规则','<div class="panel-actions">'+action('导出进度','data-export')+action('导入进度','data-import')+action('重新开始','data-restart')+'</div><input hidden id="file-read" type="file" accept=".json,application/json">'+
+ hintLine('游戏进度自动保存在当前浏览器。临时摆放的原子、未提交的反应和撤销记录不随存档转移。更换浏览器或移动文件前，请导出进度。')+
+ item('自动合成','点元素投放原子，确认后匹配整个实验台。遇到同分异构体时可以选择连接结构。','')+
+ item('手动构建','在 2D 中选择键型，再依次点击两个原子。重复同一操作可断键。离子配对从金属原子或铵根的氮连向负离子。拖动原子可以调整位置。在 3D 中拖动可旋转模型。','')+
+ item('自由发现','手动连好含碳骨架，点「补氢」再验证。优先识别正式图鉴，其他符合常见价键的 C、H、O、N、Cl 结构可在「图鉴 → 自由发现」回看。独立记录，不计能量和通关进度。','')+
+ item('化学反应','每点一次物质加入一份，点已加入物质可减少一份。按最简整数比配料并选择条件。未选条件代表常规条件。','')+
+ item('研究','反应接力中只能用本关库存。达到目标得一星，在目标步数内再得一星，同时无失误、无撤回得第三星。星数可以解锁星空背景。临时库存不随存档转移。','')+
+ item('能量与收集','首次构建和首次制备各得 10 能量点，新反应另得 5 点。成就自动发放奖励。无制备路线的物质完成构建即为金色。','')+
+ item('章节进度',chapterLines()+'<br>第二章点击「金属时代」开启。试样可自由观察，正式制备需要在化学反应中完成。其余周期表格保留给后续章节。倍率最高 ×5，批量最多 64，实验台最多 100 个原子。','')+
+ item('模型边界','3D 为简化球棍示意。离子配对用虚线表示，部分晶体仅展示化学式单位。核合成按游戏进度简化，能量点为游戏奖励。反应只用于知识探索，不可作为实际实验步骤。',''));
+ q('#file-read').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+   if(file.size>1000000)throw Error();
+   const data=JSON.parse(await file.text());if(!validSave(data))throw Error();
+   confirmChange(data,'导入将替换当前的本机进度。');
+  }catch{panelNote('无法读取该存档，请选择本游戏导出的 JSON 文件。')}
+ };
+}
+function confirmChange(data,msg){
+ setPanel('确认替换',hintLine(msg)+'<div class="panel-actions">'+action('取消','data-cancel')+action('确认替换','data-confirm')+'</div>');
+ q('[data-confirm]').onclick=()=>{
+  g=data;const tasks=claimMissions(g);resetResearch();resetObservatory();board=empty();board.a=['H'];inputs=[];cond=[];outcome=null;past=[];tableStamp='';focusBoard();closePanel();save();refresh();tell(tasks.length?'进度已更新 · 补发 '+tasks.length+' 项委托奖励':'进度已更新');
+ };
+}
+function exportSave(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(g)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='元素起源-进度-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+details.onclick=e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ const d=b.dataset;
+ if(d.free!==undefined){freeClick(d);return}
+ if(d.lab!==undefined){labClick(d);return}
+ if(d.research!==undefined){researchClick(d);return}
+ if(d.star){
+  const before=g.energy;
+  if(unlock(g,d.star)){closePanel();commit('恒星炉 · '+elements[d.star][1]+'已点亮',before,true)}
+ }else if(d.up||d.down)changeGear(d.up||d.down,d.up?1:-1);
+ else if(d.plus||d.minus){
+  const t=details.scrollTop;batch[d.plus||d.minus]+=d.plus?1:-1;showBatch();details.scrollTop=t;
+ }else if('pour' in d){const a=g.open.flatMap(s=>Array(batch[s]).fill(s));closePanel();add(a)}
+ else if(d.structure){closePanel();discover(d.structure)}
+ else if(d.tab){bookTab=d.tab;book()}
+ else if(d.entry)entry(d.entry);
+ else if('back' in d){book();details.scrollTop=scrollStamp}
+ else if('load' in d)recall(selectedID);
+ else if(d.replay!==undefined){
+  const r=reactions[Number(d.replay)];
+  if(countAtoms(r.inputs)>maxAtoms(g)||r.conditions.some(c=>!g.levels[conditions[c]])){panelNote('实验台容量或设备不足');return}
+  inputs=r.inputs.slice();cond=r.conditions.slice();outcome=null;closePanel();modeTo('react');
+ }else if('export' in d)exportSave();
+ else if('import' in d)q('#file-read').click();
+ else if('restart' in d)confirmChange(fresh(),'这将清除当前进度。需要保留记录时请先导出。');
+ else if('cancel' in d)settings();
+};
+
+// 局内的库存、配料和撤回记录独立于自由实验台。只有成绩和研究收获写进存档。
+const runs=new Map();
+let currentRun=null;
+function resetResearch(){runs.clear();currentRun=null}
+const stageNumber=s=>String(stages.indexOf(s)+1).padStart(2,'0');
+const starLine=n=>'<span class="relay-stars" aria-label="'+n+' 星">'+'★'.repeat(n)+'<i>'+'☆'.repeat(3-n)+'</i></span>';
+function relayList(){
+ const score=totalRating(g),next=skies.find(k=>k.need>score);
+ const intro='<div class="relay-intro"><b>有限原料，连续反应</b><strong>★ '+score+' / '+stages.length*3+'</strong><small>上一步的产物会回到库存。'+(next?'再得 '+(next.need-score)+' 星解锁「'+next.name+'」背景。':'已解锁所有星空背景。')+'</small></div>';
+ const cards=stages.map(s=>{
+  const needs=relayRequirements(g,s),best=g.relay?.[s.id],run=runs.get(s.id);
+  const hint=needs.length?needs.join(' · '):'目标 '+composition(s.goal);
+  const progress=run&&!run.won?'继续 · '+run.steps.length+' 步':best?'最佳 '+best.steps+' 步':s.par+' 步';
+  return '<button class="stage-card" data-research="enter" data-id="'+s.id+'" '+(needs.length?'disabled':'')+'>'+
+   '<span class="stage-number">'+stageNumber(s)+'</span><span class="stage-name"><b>'+s.name+'</b><small>'+hint+'</small></span>'+
+   '<span class="stage-result">'+starLine(rating(g,s))+'<small>'+(needs.length?'未开放':progress)+'</small></span></button>';
+ });
+ return intro+'<div class="stage-list">'+cards.join('')+'</div>'+hintLine('发现关卡原料和目标物质、备好设备即可进入。每步按最简整数比选择反应物。关闭面板可以继续自由实验，刷新页面会重置本局库存。');
+}
+function skyCards(){
+ const score=totalRating(g);
+ return hintLine('反应接力已获得 '+score+' 星。每关保留最高星级，换背景不消耗星星。')+
+  '<div class="sky-cards">'+skies.map((k,i)=>{
+   const selected=(g.settings.sky||0)===i,locked=k.need>score;
+   return '<button data-research="sky" data-index="'+i+'" aria-pressed="'+selected+'" '+(locked?'disabled':'')+' style="--tone:'+k.swatch+'"><span class="sky-art"></span><b>'+k.name+'</b><small>'+(selected?'使用中':locked?'需 '+k.need+' 星':'切换')+'</small></button>';
+  }).join('')+'</div>';
+}
+function research(tab='relay'){
+ const tabs=[['relay','反应接力'],['goals','阶段委托'],['skies','星空背景']];
+ const nav='<div class="chips book-tabs">'+tabs.map(([id,text])=>action(text,'data-research="tab" data-id="'+id+'" aria-pressed="'+(id===tab)+'"')).join('')+'</div>';
+ setPanel('研究',nav+(tab==='goals'?missionCards():tab==='skies'?skyCards():relayList()));
+}
+function enterStage(s,restart=false){
+ if(!s||relayRequirements(g,s).length)return;
+ if(restart||!runs.has(s.id))runs.set(s.id,{...newRun(s),ids:[],cond:[],message:''});
+ currentRun=runs.get(s.id);
+ showRun();
+}
+function relayFinish(run){
+ const s=run.stage,idx=stages.indexOf(s);
+ const next=stages.slice(idx+1).concat(stages.slice(0,idx)).find(t=>!relayRequirements(g,t).length&&rating(g,t)<3);
+ const marks=['达成目标',run.steps.length<=s.par?'用时 '+run.steps.length+' 步':'超过 '+s.par+' 步',run.clean?'无失误、无撤回':'重试可挑战无失误'];
+ return '<div class="relay-finish">'+starLine(run.won)+'<h3>'+(run.won===3?'完美接力':'接力完成')+'</h3><div>'+marks.join(' · ')+'</div><small>本关最佳 '+g.relay[s.id].steps+' 步　累计 '+totalRating(g)+' 星</small></div>'+
+  '<div class="panel-actions">'+action('再试一次','data-research="restart"')+action('星空背景','data-research="tab" data-id="skies"')+
+  (next?action('下一关 · '+stageNumber(next),'data-research="enter" data-id="'+next.id+'"'):'')+'</div>';
+}
+function stockChips(run){
+ const left=takeStock(run.stock,run.ids);
+ return [...new Set(run.stock)].map(id=>{
+  const n=left.filter(j=>j===id).length;
+  return '<button class="stock" data-research="add" data-id="'+id+'" '+(!n||countAtoms(run.ids)+DB[id].a.length>maxAtoms(g)?'disabled':'')+'><b>'+displayID(id)+'</b><em>×'+n+'</em><small>'+DB[id].name+'</small></button>';
+ }).join('');
+}
+function relayControls(run){
+ const mix=[...new Set(run.ids)].map(id=>action(composition(run.ids.filter(j=>j===id))+' −','data-research="remove" data-id="'+id+'"')).join('');
+ const devices=Object.keys(conditions).filter(c=>g.levels[conditions[c]]).map(c=>action(c,'data-research="condition" data-id="'+c+'" aria-pressed="'+run.cond.includes(c)+'"')).join('');
+ const goals=[...new Set(run.stage.goal)].map(id=>{
+  const n=run.stage.goal.filter(k=>k===id).length,have=run.stock.filter(k=>k===id).length;
+  return '<span class="'+(have>=n?'complete':'')+'">'+displayID(id)+' <b>'+have+' / '+n+'</b></span>';
+ }).join('');
+ return '<div class="run-summary"><div><small>目标库存</small><div class="run-goals">'+goals+'</div></div><div><small>已用 / 目标步数</small><b>'+run.steps.length+' / '+run.stage.par+'</b></div></div>'+
+  '<div class="run-label">库存 · 点击取一份</div><div class="chips run-stock">'+stockChips(run)+'</div>'+
+  '<div class="run-label">本步投料 · 点击退回<span>'+countAtoms(run.ids)+' / '+maxAtoms(g)+' 个原子</span></div><div class="chips run-mix">'+(mix||'从库存选择反应物')+'</div>'+
+  '<div class="run-label">条件 · 不选即为常规条件</div><div class="chips run-tools">'+(devices||'常规条件')+'</div>'+
+  '<div class="panel-actions">'+action('撤回上一步','data-research="undo"',!run.steps.length)+action('清空投料','data-research="clear"',!run.ids.length&&!run.cond.length)+action('开始反应','data-research="turn"',!run.ids.length)+'</div>'+
+  '<div class="run-tip">'+(run.clean?'达标得一星，步数达标再得一星，同时无失误、无撤回得三星。':'本局可获两星。重新开始可再次挑战三星。')+'</div>';
+}
+function showRun(keep=false){
+ const run=currentRun,s=run.stage,top=details.scrollTop;
+ const nav='<div class="run-nav">'+action('‹ 全部关卡','data-research="tab" data-id="relay"')+(run.won?'':action('重新开始','data-research="restart"'))+'</div>';
+ const log=run.steps.map(({i},step)=>{
+  const r=reactions[i];
+  return '<div class="run-log"><b>'+String(step+1).padStart(2,'0')+'</b><span>'+equation(r)+'</span><small>'+(r.conditions.join(' · ')||'常规')+'</small></div>';
+ }).reverse().join('');
+ const note='<div class="run-notice '+(run.error?'warn':'')+'" role="status">'+run.message+'</div>';
+ setPanel(stageNumber(s)+'　'+s.name,nav+note+(run.won?relayFinish(run):relayControls(run))+log);
+ if(keep)details.scrollTop=top;
+}
+function researchClick(d){
+ const cmd=d.research,run=currentRun;
+ if(cmd==='tab'){research(d.id);return}
+ if(cmd==='sky'){
+  const k=Number(d.index);
+  if(skies[k]&&skies[k].need<=totalRating(g)){opt().sky=k;save();refresh();research('skies')}
+  return;
+ }
+ if(cmd==='enter'){enterStage(stages.find(s=>s.id===d.id));return}
+ if(!run)return;
+ if(cmd==='restart'){enterStage(run.stage,true);return}
+ if(run.won)return;
+ run.error=false;run.message='';
+ if(cmd==='add')run.ids.push(d.id);
+ if(cmd==='remove')run.ids.splice(run.ids.indexOf(d.id),1);
+ if(cmd==='condition')run.cond=run.cond.includes(d.id)?run.cond.filter(c=>c!==d.id):[...run.cond,d.id];
+ if(cmd==='undo')undoTurn(run);
+ if(cmd==='turn'){
+  const before=g.energy,score=totalRating(g);
+  const result=playTurn(g,run,run.ids,run.cond);
+  if(!result){
+   run.error=true;run.message='未匹配到反应，库存未消耗。请检查份数和条件。';
+   showRun();return;
+  }
+  const awards=[...medals(g),...claimMissions(g)];
+  const unlocked=skies.filter(k=>score<k.need&&k.need<=totalRating(g));
+  run.message=equation(reactions[run.steps.at(-1).i])+(result.first?' · 新记录':'')+
+   (g.energy>before?'　+'+(g.energy-before)+' ⚡':'')+
+   (awards.length?'<br>✦ '+awards.join(' · '):'')+unlocked.map(k=>'<br>已解锁「'+k.name+'」背景').join('');
+  save();refresh();
+ }
+ if(['clear','undo','turn'].includes(cmd)){run.ids=[];run.cond=[]}
+ showRun(!['turn','undo','clear'].includes(cmd));
+}
+
+// 第二章的观察用独立试样。只记录判断，不能从借来的试样领取物质卡。
+const chapterLines=()=>[false,true].map(second=>{
+ const p=chapterStats(g,second);
+ return (second?'第二章':'第一章')+'　发现 '+p.found+'/'+p.total+'　金色 '+p.gold+'　反应 '+p.rx+'/'+p.required;
+}).join('<br>');
+const firstTrial=kind=>trials.find(t=>t.id===(kind==='cloud'?'OH-Fe3':'Fe-Cu'));
+let trial=firstTrial('swap'),labTab='swap',answer=null;
+function resetObservatory(){trial=firstTrial('swap');labTab='swap';answer=null}
+const trialTitle=t=>(t.kind==='swap'?t.agent:drops[t.agent][0])+' ＋ '+ionData[t.ion][0];
+function vessel(t,played){
+ const swap=t.kind==='swap',ion=ionData[t.ion],start=ion[3],changed=played&&t.positive;
+ const finish=changed?(swap?ionData[t.agent][3]:'#a2d7f0'):start;
+ const fill=k=>k==='#a2d7f0'?.15:.74;
+ const steel=metalColors[t.agent]||'#c5e1ed',solid=t.solid||'transparent';
+ let grains='',marks='';
+ for(let j=0;j<7;j++)marks+='<path d="M82 '+(88+18*j)+'h'+(j%2?9:17)+'" stroke="#e0f6ff" stroke-opacity=".56" stroke-width="1.4"/>';
+ if(changed)for(let j=0;j<(swap?115:178);j++){
+  const x=swap?143+((j*83)%360)/10:81+((j*67)%158);
+  const y=swap?133+((j*47)%730)/10:224-((j*37)%140)/10-4*Math.sin(x*.065);
+  const r=swap?1+(j%9)*.32:2+(j%13)*.43;
+  grains+='<circle class="'+(swap?'plate':'settle')+'" cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(j%7===0?'#ffffff':solid)+'" opacity="'+(swap?.85:.62)+'" style="animation-delay:'+(j%24)*.037+'s"/>';
+ }
+ return `<svg class="vessel" viewBox="0 0 320 264" role="img" aria-label="${trialTitle(t)}，${played?t.explanation:'初始溶液'+ion[4]}">
+ <defs>
+  <linearGradient id="glass"><stop stop-color="#cdefff" stop-opacity=".29"/><stop offset=".1" stop-color="#7bb4cd" stop-opacity=".06"/><stop offset=".49" stop-color="#95d6fa" stop-opacity=".11"/><stop offset=".94" stop-color="#97bccf" stop-opacity=".03"/><stop offset="1" stop-color="#e7ffff" stop-opacity=".35"/></linearGradient>
+  <linearGradient id="bar"><stop stop-color="#8493a2"/><stop offset=".08" stop-color="${steel}"/><stop offset=".26" stop-color="#fff" stop-opacity=".95"/><stop offset=".52" stop-color="${steel}"/><stop offset=".92" stop-color="${steel}"/><stop offset="1" stop-color="#34445e"/></linearGradient>
+  <linearGradient id="shine"><stop stop-color="#cdecff" stop-opacity=".26"/><stop offset=".29" stop-color="#ffffff" stop-opacity=".06"/><stop offset=".74" stop-color="#052343" stop-opacity=".2"/><stop offset="1" stop-color="#bddbff" stop-opacity=".18"/></linearGradient>
+  <clipPath id="jar"><path d="M76 66H244V213Q244 232 160 232T76 213Z"/></clipPath>
+ </defs>
+ <ellipse cx="160" cy="232" rx="121" ry="15" fill="#010b17" opacity=".62"/>
+ <ellipse cx="160" cy="231" rx="88" ry="12" fill="${finish}" opacity=".14"/>
+ <path d="M72 62 Q55 51 56 61L71 79V215Q71 237 160 237T249 215V62" fill="url(#glass)" stroke="#a4d6ea" stroke-width="2"/>
+ <ellipse cx="160" cy="62" rx="89" ry="10" fill="#a2d3eb" fill-opacity=".11" stroke="#c4e3ee" stroke-width="2"/>
+ <ellipse cx="160" cy="124" rx="84" ry="9" fill="${finish}" opacity=".35"/>
+ ${swap?`<g transform="rotate(7 160 124)"><g class="${played?'dip':'raised'}">
+  <rect x="141" y="14" width="40" height="190" rx="3" fill="url(#bar)" stroke="#ffffff77"/>
+  <text x="161" y="${played?44:137}" font-size="17" font-weight="700" text-anchor="middle" fill="#172533">${t.agent}</text></g></g>`:
+  `<g><path d="M148 -1V28L157 42V52H163V42L172 28V-1" fill="url(#glass)" stroke="#8cc6db" stroke-width="1.8"/>
+  <path d="M152 10V26L160 40L168 26V10Z" fill="#a7e0ff88"/><path class="${played?'drip':''}" d="M160 54Q148 72 160 73Q172 72 160 54" fill="#c1ecff"/></g>`}
+ <g clip-path="url(#jar)">
+  <path d="M76 124Q160 142 244 124V235H76Z" fill="${finish}" opacity="${fill(finish)}"/>
+  ${changed?`<path class="fade-liquid" d="M76 124Q160 142 244 124V235H76Z" fill="${start}" opacity="${fill(start)}"/>`:''}
+  <ellipse cx="160" cy="124" rx="84" ry="9" fill="${finish}" fill-opacity=".42" stroke="#e1fcff88"/>
+  ${swap?'<g transform="rotate(7 160 124)">'+grains+'</g>':grains}
+  <rect x="76" y="68" width="168" height="168" fill="url(#shine)"/>
+  ${marks}<path d="M111 81V209M221 83V210" stroke="white" stroke-width="5" opacity=".21" stroke-linecap="round"/>
+ </g>
+ <path d="M71 62 Q160 83 249 62" fill="none" stroke="#d2efff" stroke-width="2"/>
+ </svg>`;
+}
+function labHeader(){
+ const total=g.observations.length;
+ const tabs=[['swap','金属置换'],['cloud','离子沉淀'],['journal','观察记录']];
+ return '<div class="chips book-tabs">'+tabs.map(([key,title])=>action(title,'data-lab="tab" data-key="'+key+'" aria-pressed="'+(labTab===key)+'"')).join('')+'</div>'+
+ '<div class="lab-score"><span>预测正确　<b>'+total+' / '+trials.length+'</b></span><progress value="'+total+'" max="'+trials.length+'"></progress>'+energyLabel()+'</div>';
+}
+function labNotebook(){
+ let html='<div class="intro">'+chapterLines()+'<br>第二章集齐金卡、反应和全部正确预测即可通关。</div>';
+ const order=activityEvidence(g.observations);
+ html+='<section class="lab-order"><div><b>金属活动性</b><small>已推断 '+order.known+' / '+order.total+' 对</small></div>'+
+  '<div class="lab-ranks"><small>强</small>'+order.ranks.map(s=>s?'<b>'+s+'</b>':'<i>?</i>').join('<span>›</span>')+'<small>弱</small></div>'+
+  (order.next?'<div><small>串联答对的置换实验，确定每种金属的排名。</small>'+action('继续推断','data-lab="review" data-key="'+order.next+'"')+'</div>':'<small>已推出这五种金属的完整顺序。还可以反过来做对照实验。</small>')+'</section>';
+ for(const kind of ['swap','cloud']){
+  const list=trials.filter(t=>t.kind===kind);
+  html+='<h4>'+(kind==='swap'?'金属置换':'离子沉淀')+'　'+list.filter(t=>g.observations.includes(t.id)).length+' / '+list.length+'</h4><div class="trial-list">';
+  html+=list.map(t=>{
+   const ok=g.observations.includes(t.id);
+   return '<button data-lab="review" data-key="'+t.id+'"><b>'+trialTitle(t)+'</b><small>'+(ok?'✓ '+(t.positive?(t.kind==='swap'?'置换':'沉淀'):'无明显变化'):'待判断')+'</small></button>';
+  }).join('')+'</div>';
+ }
+ return html;
+}
+function labChoices(){
+ const t=trial,swap=t.kind==='swap',done=answer!==null;
+ const choice=(key,items)=>'<div class="lab-options">'+items.map(([id,title])=>'<button data-lab="'+key+'" data-key="'+id+'" aria-pressed="'+(t[key]===id)+'">'+title+'</button>').join('')+'</div>';
+ const agents=swap?metalSamples.map(s=>[s,s+' '+metals[s][1]]):Object.entries(drops).map(([s,d])=>[s,d[0]]);
+ const ions=trials.filter(o=>o.agent===t.agent).sort((a,b)=>metals[metalSymbol(a.ion)][0]-metals[metalSymbol(b.ion)][0]).map(o=>[o.ion,ionData[o.ion][0]]);
+ const no=swap?'不能置换':'没有沉淀',yes=swap?'可以置换':'产生沉淀';
+ let html='<div class="lab-label">'+(swap?'金属片':'滴入的离子')+'</div>'+choice('agent',agents)+
+  '<div class="lab-label">溶液中的阳离子</div>'+choice('ion',ions);
+ if(done){
+  const comparison=swap?'<div class="lab-comparison">活动性　'+(t.positive?t.agent+' ＞ '+t.ion:t.ion+' ＞ '+t.agent)+'</div>':'';
+  html+='<div class="lab-answer" role="status"><small>'+answer+'</small><b>'+t.eq+'</b><div>'+t.explanation+'</div>'+comparison+'</div>'+
+   '<div class="panel-actions">'+action('回放','data-lab="replay"')+action('重新预测','data-lab="retry"')+action('下一组','data-lab="next"')+'</div>';
+ }else{
+  html+='<div class="lab-question">'+(swap?'金属片能否置换出溶液中的金属？':'两种离子相遇后，会产生沉淀吗？')+'</div>'+
+   '<div class="panel-actions">'+action(no,'data-lab="no"')+action(yes,'data-lab="yes"')+'</div><div class="lab-mini">'+(g.observations.includes(t.id)?'这组已完成，可以重试。':'每组首次答对 +5 ⚡，猜错可以重试。')+'</div>';
+ }
+ return html;
+}
+function metalPanel(){
+ const active=isSecond(g),done=answer!==null,t=trial;
+ const welcome='<div class="welcome-metal"><small>第二章　/　金属时代</small><h2>铁片遇到蓝色溶液</h2><p>观察金属表面，判断哪些离子会留在溶液里。完成 39 组预测，记录沉淀和颜色的变化。</p>'+
+   action('免费开启 · 领取铁和铜','data-lab="start"')+'<p>保留第一章进度。其他六种金属可在恒星炉解锁。</p></div>';
+ const after=done&&t.positive?(t.kind==='swap'?ionData[t.agent][4]:'沉淀析出'):ionData[t.ion][4];
+ const scene='<div class="metal-scene"><div class="lab-sample">'+trialTitle(t)+'</div>'+vessel(t,done)+
+  '<span>'+(done?'观察结果 · '+after:'初始溶液 · '+ionData[t.ion][4])+'</span></div>';
+ const interactive='<div class="metal-bench">'+scene+'<div class="metal-controls">'+(active?labChoices():welcome)+'</div></div>';
+ setPanel('第二章 · 金属时代',(active?labHeader():'')+(active&&labTab==='journal'?labNotebook():interactive)+
+  (active?'<div class="lab-footer"><span>使用独立试样，只记录预测。溶液颜色为示意，忽略副反应。</span>'+action('恒星炉','data-lab="furnace"')+'</div>':''));
+}
+function watchTrial(id){
+ trial=trials.find(t=>t.id===id);labTab=trial.kind;answer='实验回放 · 净离子方程式';metalPanel();
+}
+function labClick(d){
+ const cmd=d.lab,k=d.key;
+ if(cmd==='start'){
+  beginMetals(g);resetObservatory();claimMissions(g);save();refresh();
+ }else if(cmd==='furnace'){furnace('Mg');return}
+ else if(cmd==='tab'){
+  labTab=k;answer=null;if(k!=='journal')trial=firstTrial(k);
+ }else if(cmd==='review'){
+  trial=trials.find(t=>t.id===k);labTab=trial.kind;answer=null;
+ }else if(cmd==='retry'){
+  answer=null;
+ }else if(cmd==='agent'){
+  trial=trials.find(t=>t.agent===k&&t.ion===trial.ion)||trials.find(t=>t.agent===k);answer=null;
+ }else if(cmd==='ion'){
+  trial=trials.find(t=>t.agent===trial.agent&&t.ion===k);answer=null;
+ }else if(cmd==='yes'||cmd==='no'){
+  if(answer!==null)return;
+  const guess=cmd==='yes',before=g.energy,correct=guess===trial.positive;
+  gradeTrial(g,trial,guess);
+  const awards=[...medals(g),...claimMissions(g)];
+  answer=(correct?'判断正确':'再想一想')+(g.energy>before?'　+'+(g.energy-before)+' ⚡':'')+(awards.length?' · '+awards.join('、'):'');
+  save();refresh();
+ }else if(cmd==='next'){
+  const i=trials.indexOf(trial),cycle=trials.slice(i+1).concat(trials.slice(0,i));
+  trial=cycle.find(t=>t.kind===trial.kind&&!g.observations.includes(t.id))||cycle.find(t=>!g.observations.includes(t.id))||
+   (!g.observations.includes(trial.id)?trial:cycle[0]);
+  labTab=trial.kind;answer=null;
+ }
+ metalPanel();
+}
+
+// 保存的是可继续编辑的二维连线图，旋转视角与窗口尺寸不参与识别。
+function fitDrawing(pts,bonds){
+ const lengths=bonds.map(([i,j])=>Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1])).sort((a,b)=>a-b);
+ const unit=lengths[Math.floor(lengths.length/2)]||1;
+ const center=[0,1].map(k=>pts.reduce((n,p)=>n+p[k],0)/pts.length);
+ const span=Math.max(...pts.flatMap(p=>[Math.abs(p[0]-center[0]),Math.abs(p[1]-center[1])]));
+ const scale=Math.min(1.4/unit,100/(span||1));
+ return pts.map(p=>center.map((x,i)=>+((p[i]-x)*scale).toFixed(3)));
+}
+function drawingPoints(){
+ const {w,h}=area;
+ const pts=board.pos?board.pos.map(([x,y])=>[x*w,y*h]):DB[board.id]?.flat||board.flat||loose(board.a.length,w,h);
+ return fitDrawing(pts,board.bonds);
+}
+// 沿局部空隙放氢，优先避开已有的键和相邻原子。这里只做平面排版。
+function hydrogenLayout(flat,bonds,first){
+ const points=flat.slice();
+ for(let i=first;i<bonds.length;i++){
+  const [parent]=bonds[i],[x,y]=points[parent];
+  const near=bonds.slice(0,i).filter(([u,v])=>u===parent||v===parent).map(([u,v])=>{
+   const [a,b]=points[u+v-parent];return Math.atan2(b-y,a-x);
+  });
+  // 末端 CH₂、CH₃ 先尝试在剩余扇区等分角度，遇到拥挤位置再逐个寻找空隙。
+  const count=bonds.slice(i).filter(([u])=>u===parent).length;
+  if(near.length<=1&&count>1){
+   const group=Array.from({length:count},(_,j)=>{
+    const angle=(near[0]??-Math.PI/2)+tau*(j+near.length)/(count+near.length);
+    return [x+.92*Math.cos(angle),y+.92*Math.sin(angle)];
+   });
+   if(group.every(([px,py])=>points.every(([a,b])=>Math.hypot(px-a,py-b)>.62))){
+    points.push(...group);i+=count-1;continue;
+   }
+  }
+  let best=-Infinity,pos;
+  for(let step=0;step<36;step++){
+   const angle=step*tau/36-Math.PI/2,px=x+.92*Math.cos(angle),py=y+.92*Math.sin(angle);
+   let gap=1.35;
+   for(let j=0;j<points.length;j++)if(j!==parent)gap=Math.min(gap,Math.hypot(px-points[j][0],py-points[j][1]));
+   const spread=near.reduce((v,a)=>v-Math.cos(a-angle),0);
+   const angleGap=Math.min(2,...near.map(a=>1-Math.cos(angle-a)));
+   const score=3*Math.min(.83,gap)+angleGap+spread*.25;
+   if(score>best){pos=[px,py];best=score}
+  }
+  points.push(pos);
+ }
+ return points;
+}
+function editHydrogens(){
+ if(!board.a.includes('C')){tell('先放入碳原子，连接骨架后再补氢');return}
+ const points=drawingPoints(),skeleton=stripHydrogens(board,points);
+ if(skeleton){
+  skeleton.flat=fitDrawing(skeleton.flat,skeleton.bonds);
+  checkpoint();board={...empty(),...skeleton,edited:board.edited};
+  focusBoard();refresh();tell('已移除末端氢 · 可编辑骨架或撤销');return;
+ }
+ const result=saturate(board,maxAtoms(g));
+ if(result.error){tell(result.error);return}
+ const {a,bonds,missing}=result;
+ const flat=hydrogenLayout(points,bonds,board.bonds.length);
+ checkpoint();board={a,bonds,flat,id:null,pos:null,edited:board.edited};
+ focusBoard();refresh();pulseAtoms(missing);tell('已补入 '+missing+' 个氢 · 现在可以验证结构',true);
+}
+function checkFree(){
+ const info=describeStructure(board);
+ if(info.error){tell(info.error);return}
+ const samples=g.free||[];
+ const index=freeIndex(samples,board);
+ if(index>=0){freeDetail(index,'已记录相同的连接方式');return}
+ const flat=board.flat&&!board.pos?board.flat.map(p=>p.map(n=>+n.toFixed(3))):drawingPoints();
+ const sample={a:board.a.slice(),bonds:board.bonds.map(e=>e.slice()),flat};
+ if(JSON.stringify([...samples,sample]).length>freeBudget){
+  tell('自由发现存储空间已满，请先导出存档并整理记录',false,4500);return;
+ }
+ g.free=samples;g.free.push(sample);save();
+ freeDetail(samples.length-1,saved?'已存入自由发现':'仅本次保留，请导出存档');
+}
+const freeWarning='只检查连通性和常见价键。实际存在性、稳定性与空间构型未经验证。';
+const sampleNumber=i=>String(i+1).padStart(2,'0');
+let freePage=0;
+const freePageSize=12;
+function freeLibrary(){
+ const samples=g.free||[];
+ const locked=!g.open.includes('C'),small=maxAtoms(g)<7;
+ const example='<div class="free-guide"><b>试一试两条相邻的双键</b><p>把三个碳连成 C＝C＝C，点「补氢」，再点「验证结构」。点「去氢」后换个接法，看看分子式和结构特征会怎样变化。</p>'+
+  action(locked?'去恒星炉解锁碳':small?'去扩容至 10 个位置':'摆好三个碳 · 手动构建','data-free="demo"')+'</div>';
+ let html=hintLine('自由发现　'+samples.length+' 种　·　含碳的 C、H、O、N、Cl 结构<br>'+freeWarning+' 记录不加入反应物库，不计入通关。');
+ if(!samples.length)return html+example;
+ const pages=Math.ceil(samples.length/freePageSize);
+ freePage=Math.min(freePage,pages-1);
+ const end=samples.length-freePage*freePageSize;
+ if(pages>1)html+='<div class="panel-actions">'+action('上一页','data-free="previous"',!freePage)+
+  (freePage+1)+' / '+pages+action('下一页','data-free="next"',freePage+1>=pages)+'</div>';
+ html+='<div class="free-list">';
+ for(let i=end-1;i>=Math.max(0,end-freePageSize);i--){
+  const info=describeStructure(samples[i]);
+  html+='<button data-free="detail" data-index="'+i+'"><canvas width="360" height="196"></canvas><b>'+info.formula+'</b><small>#'+sampleNumber(i)+' · '+(info.tags[0]||'共价结构')+'</small></button>';
+ }
+ return html+'</div>'+example;
+}
+function drawFreeCards(){
+ for(const c of all('.free-list canvas'))sketch(c,g.free[c.parentElement.dataset.index]);
+}
+function freeDetail(i,message=''){
+ const sample=g.free[i],info=describeStructure(sample);
+ const sig=signature(sample.a),count=g.free.filter(m=>signature(m.a)===sig).length;
+ freePage=Math.floor((g.free.length-i-1)/freePageSize);
+ const features=info.tags.concat(info.rings?['独立环 ×'+info.rings]:[]);
+ const data=' data-index="'+i+'"';
+ const body='<div class="free-art"><div><span>'+(message||'个人记录　#'+sampleNumber(i))+'</span><em>未经验证</em></div>'+
+  '<canvas class="sketch" width="640" height="300"></canvas><strong>'+info.formula+'</strong>'+
+  '<div class="free-tags">'+(features.length?features:['暂无可识别的特征']).map(t=>'<span>'+t+'</span>').join('')+'</div></div>'+
+  item('相对分子质量','按图中原子组成计算',info.mass)+
+  item('相同分子式','仅统计自由发现中的不同连接方式',count+' 种')+
+  hintLine(freeWarning)+
+  '<div class="panel-actions">'+action('查看记录','data-tab="自由发现"')+
+  (message?action('继续编辑','data-free="close"'):action('删除','data-free="ask"'+data)+action('载入实验台','data-free="load"'+data))+'</div>';
+ setPanel('自由发现　#'+sampleNumber(i),body);sketch(q('.sketch'),sample);
+}
+function freeClick(d){
+ const i=Number(d.index);
+ if(d.free==='previous'||d.free==='next'){freePage+=d.free==='next'?1:-1;book();return}
+ if(d.free==='close'){closePanel();return}
+ if(d.free==='demo'){
+  if(!g.open.includes('C')){furnace('C');return}
+  if(maxAtoms(g)<7){equipment('cap');return}
+  checkpoint();board={...empty(),a:['C','C','C'],flat:[[-1.4,0],[0,0],[1.4,0]]};
+  bondType=2;focusBoard();closePanel();modeTo('hand');
+  tell('已选双键 · 先连左和中，再连中和右',false,3500);return;
+ }
+ const m=g.free?.[i];if(!m)return;
+ if(d.free==='detail'){freeDetail(i);return}
+ if(d.free==='ask'){
+  setPanel('删除自由发现',hintLine('确定删除 #'+sampleNumber(i)+'　'+describeStructure(m).formula+' 的个人记录吗？此操作无法撤销。')+
+   '<div class="panel-actions">'+action('取消','data-free="detail" data-index="'+i+'"')+action('确认删除','data-free="delete" data-index="'+i+'"')+'</div>');return;
+ }
+ if(d.free==='delete'){g.free.splice(i,1);save();book();return}
+ if(d.free==='load'){
+  if(m.a.length>maxAtoms(g)){panelNote('容量不足，需要 '+m.a.length+' 个位置');return}
+  checkpoint();board={...empty(),...structuredClone({a:m.a,bonds:m.bonds,flat:m.flat})};
+  focusBoard();closePanel();modeTo('hand');
+ }
+}
+start();
+})();
+</script></body></html>
