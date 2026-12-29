@@ -1,8 +1,15 @@
 // 第二章的观察用独立试样。只记录判断，不能从借来的试样领取物质卡。
-const chapterLines=()=>[false,true].map(second=>{
- const p=chapterStats(g,second);
- return (second?'第二章':'第一章')+'　发现 '+p.found+'/'+p.total+'　金色 '+p.gold+'　反应 '+p.rx+'/'+p.required;
-}).join('<br>');
+function chapterLines(){
+ const lines=[false,true].map(second=>{
+  const p=chapterStats(g,second);
+  return (second?'第二章':'第一章')+'　发现 '+p.found+'/'+p.total+'　金色 '+p.gold+'　反应 '+p.rx+'/'+p.required;
+ });
+ if(isSecond(g)){
+  const count=metalExtra.list.filter(m=>known(g,m.id)).length,gold=metalExtra.list.filter(m=>mastered(g,m.id)).length;
+  lines.push('金属拓展　发现 '+count+'/'+metalExtra.list.length+'　金色 '+gold+'　反应 '+g.rx.filter(i=>i>=metalExtra.start).length+'/'+metalExtra.rx);
+ }
+ return lines.join('<br>');
+}
 const firstTrial=kind=>trials.find(t=>t.id===(kind==='cloud'?'OH-Fe3':'Fe-Cu'));
 let trial=firstTrial('swap'),labTab='swap',answer=null;
 function resetObservatory(){trial=firstTrial('swap');labTab='swap';answer=null;resetAssays()}
@@ -57,7 +64,7 @@ function labHeader(){
  '<div class="lab-score"><span>预测正确　<b>'+total+' / '+trials.length+'</b></span><progress value="'+total+'" max="'+trials.length+'"></progress>'+energyLabel()+'</div>';
 }
 function labNotebook(){
- let html='<div class="intro">'+chapterLines()+'<br>第二章集齐金卡、反应和全部正确预测即可通关。</div>';
+ let html='<div class="intro">'+chapterLines()+'<br>第二章需集齐本章金卡、反应和全部正确预测。金属拓展可自由探索，不计入通关。</div>';
  const order=activityEvidence(g.observations);
  html+='<section class="lab-order"><div><b>金属活动性</b><small>已推断 '+order.known+' / '+order.total+' 对</small></div>'+
   '<div class="lab-ranks"><small>强</small>'+order.ranks.map(s=>s?'<b>'+s+'</b>':'<i>?</i>').join('<span>›</span>')+'<small>弱</small></div>'+
@@ -100,7 +107,7 @@ function metalPanel(){
   '<span>'+(done?'观察结果 · '+after:'初始溶液 · '+ionData[t.ion][4])+'</span></div>';
  const interactive='<div class="metal-bench">'+scene+'<div class="metal-controls">'+(active?labChoices():welcome)+'</div></div>';
  setPanel('第二章 · 金属时代',(active?labHeader():'')+(active&&labTab==='journal'?labNotebook():interactive)+
-  (active?'<div class="lab-footer"><span>使用独立试样，只记录预测。溶液颜色为示意，忽略副反应。</span>'+action('恒星炉','data-lab="furnace"')+'</div>':''));
+  (active?'<div class="lab-footer"><span>独立试样只记录预测，颜色为示意。</span>'+action('金属拓展','data-metal-book')+action('恒星炉','data-lab="furnace"')+'</div>':''));
 }
 function watchTrial(id){
  trial=trials.find(t=>t.id===id);labTab=trial.kind;answer='实验回放 · 净离子方程式';metalPanel();

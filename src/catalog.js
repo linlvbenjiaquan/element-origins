@@ -138,7 +138,8 @@ reaction('SO2 SO2 O2','加热 催化','SO3 SO3','二氧化硫被进一步氧化�
 reaction('SO3 H2O','','H2SO4','模型中的形式化合反应，释放大量热。');
 reaction('PCl3 Cl2','','PCl5','磷的氧化态由 +3 升至 +5。');
 reaction('PCl5 H2O H2O H2O H2O','','H3PO4 HCl HCl HCl HCl HCl','完全水解的总反应。');
-const subs=s=>s.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[+d]);
+// 结晶水的份数是系数，保留在基线上，例如 CuSO₄·5H₂O。
+const subs=s=>s.replace(/·\d+|\d/g,d=>d[0]==='·'?d:'₀₁₂₃₄₅₆₇₈₉'[+d]);
 const formula=id=>subs(DB[id].formula);
 const countAtoms=ids=>ids.reduce((n,id)=>n+DB[id].a.length,0);
 const displayID=id=>subs(DB[id].short||id);

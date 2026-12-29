@@ -56,7 +56,8 @@ function fresh(){
  return {version:1,energy:0,open:['H','O'],made:{},prepared:{},rx:[],medals:[],manual:[],quests:[],relay:{},levels:Object.fromEntries(Object.keys(gear).map(k=>[k,0])),settings:{expanded:false,rate:1,mode:'auto',view:2}};
 }
 const known=(g,id)=>!!(g.made[id]||g.prepared[id]);
-const needsPreparation=id=>(chapterOne.list.includes(DB[id])?chapterOne.dual:preparable).has(id);
+// 每章按照初次发布时的制备要求判定金卡，拓展的额外路线不改变旧档。
+const needsPreparation=id=>(DB[id].family?preparable:chapterOne.list.includes(DB[id])?chapterOne.dual:chapterTwo.dual).has(id);
 const mastered=(g,id)=>!!g.made[id]&&(!needsPreparation(id)||!!g.prepared[id]);
 const discovered=g=>items.filter(m=>known(g,m.id));
 const stars=g=>items.filter(m=>mastered(g,m.id));
@@ -90,7 +91,7 @@ const achievements=[
  ['看不见的变化','正确判断全部金属置换对照实验',g=>trials.every(t=>t.kind!=='swap'||g.observations?.includes(t.id)),20],
  ['沉淀调色板','正确判断全部离子沉淀对照实验',g=>trials.every(t=>t.kind!=='cloud'||g.observations?.includes(t.id)),20],
  ['金属时代','点亮第二章八种金属',g=>metalKeys.every(s=>g.open.includes(s)),25],
- ['第二章完成','第二章全金卡、全反应、全观察',g=>g.observations?.length===trials.length&&chapterTwo.list.every(m=>mastered(g,m.id))&&g.rx.filter(i=>i>=chapterOne.rx).length===chapterTwo.rx,60]
+ ['第二章完成','第二章全金卡、全反应、全观察',g=>g.observations?.length===trials.length&&chapterTwo.list.every(m=>mastered(g,m.id))&&chapterStats(g,true).rx===chapterTwo.rx,60]
 ];
 // 研究委托把漫长的图鉴收集拆成可见的阶段目标。完成后自动领取一次能量奖励，旧存档会按当前进度补发。
 const missions=[

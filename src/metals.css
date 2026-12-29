@@ -35,6 +35,25 @@
 #origins-lab .lab-ranks b{background:#1a444d;color:var(--ice)}
 #origins-lab .lab-ranks i{background:#0b1d30}
 #origins-lab .lab-footer{margin-top:16px;justify-content:space-between}
+#origins-lab .lab-footer span{flex:1;line-height:1.6}
+#origins-lab .lab-footer .ctl{flex:none}
+#origins-lab .lab-footer [data-metal-book]{color:#9bf5e6;border-color:#397171}
+#origins-lab .metal-guide{border:1px solid #28505c;background:linear-gradient(108deg,#10313b,#13263c);margin:0 0 14px;padding:13px 15px;border-radius:12px}
+#origins-lab .metal-guide>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#origins-lab .metal-guide select{min-width:0;max-width:62%;background:#0c1c2c;color:#d8f5fc;border:1px solid #397078;border-radius:7px;font:inherit;height:36px;padding:0 7px}
+#origins-lab .metal-guide b{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ice)}
+#origins-lab .metal-guide p{margin:9px 0 0;font-size:13px;line-height:1.65;color:#b4d2df}
+#origins-lab .related{margin:14px 0 0;border-top:1px solid #264155}
+#origins-lab .related summary{cursor:pointer;padding:13px 0 4px;color:var(--ice)}
+#origins-lab .related button{flex:none}
+#origins-lab #ol-name{min-width:0;overflow-wrap:anywhere}
+@container origins (max-width:450px){
+ #origins-lab .lab-footer{flex-wrap:wrap;gap:6px}
+ #origins-lab .lab-footer span{flex-basis:100%}
+ #origins-lab .lab-footer .ctl{flex:1}
+ #origins-lab .metal-guide{padding:10px}
+ #origins-lab .metal-guide select,#origins-lab .metal-guide b{font-size:12px}
+}
 #origins-lab .welcome-metal{padding:8px;line-height:1.75}
 #origins-lab .welcome-metal h2{font-size:22px;margin:6px 0}
 #origins-lab .welcome-metal small{color:#ffbc8d;letter-spacing:.12em}

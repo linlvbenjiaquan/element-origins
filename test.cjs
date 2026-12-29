@@ -1,14 +1,14 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const code=['src/catalog.js','src/expansion.js','src/atlas.js','src/metals.js','src/assays.js','src/free.js','src/rules.js','src/relay.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n');
+const code=['src/catalog.js','src/expansion.js','src/atlas.js','src/metals.js','src/metal-extra.js','src/assays.js','src/free.js','src/rules.js','src/relay.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n');
 const old=vm.runInNewContext(fs.readFileSync('src/catalog.js','utf8')+';({ids:items.map(m=>m.id),reactions,dual:[...preparable]})');
 const test=()=>{
  const g=fresh();
  const dist=(u,v)=>Math.hypot(...u.map((x,i)=>x-v[i]));
  const degrees=m=>m.a.map((_,i)=>m.bonds.filter(([u,v])=>u===i||v===i).length);
  assert.equal(chapterOne.list.length,200);assert.equal(chapterOne.rx,100);assert.equal(chapterOne.dual.size,66);
- assert.equal(items.length,251);assert.equal(items.filter(m=>new Set(m.a).size===1).length,15);
- assert.equal(isomerGroups.length,21);assert.equal(reactions.length,154);
- assert.equal(preparable.size,105);assert.equal(achievements.length,24);
+ assert.equal(items.length,323);assert.equal(items.filter(m=>new Set(m.a).size===1).length,15);
+ assert.equal(isomerGroups.length,21);assert.equal(reactions.length,337);
+ assert.equal(preparable.size,184);assert.equal(achievements.length,24);
  for(const id of ['NH3','NH2Cl','NHCl2','NCl3']){
   const m=DB[id];
   assert.deepEqual(degrees(m),[3,1,1,1]);
@@ -53,7 +53,10 @@ const test=()=>{
  assert(validSave(prior));assert.equal(stars(prior).length,43);assert(!known(prior,'P4'));
  assert.deepEqual(medals(prior),[]);
  assert(validSave(g));assert(!unlock(g,'Cl'));assert(!upgrade(g,'rate',1));
- const expand=f=>[...f.replace(/\(([A-Za-z0-9]+)\)(\d+)/g,(_,unit,n)=>unit.repeat(+n)).matchAll(/([A-Z][a-z]?)(\d*)/g)].flatMap(m=>Array(Number(m[2]||1)).fill(m[1]));
+ const expand=f=>f.split('·').flatMap(part=>{
+  const count=Number(part.match(/^\d+/)?.[0]||1);
+  return [...part.replace(/^\d+/,'').repeat(count).replace(/\(([A-Za-z0-9]+)\)(\d+)/g,(_,unit,n)=>unit.repeat(+n)).matchAll(/([A-Z][a-z]?)(\d*)/g)].flatMap(m=>Array(Number(m[2]||1)).fill(m[1]));
+ });
  for(const m of items){
   assert.equal(signature(expand(m.id)),m.sig,m.id);
   assert.equal(signature(expand(m.formula)),m.sig,m.id);
@@ -81,7 +84,7 @@ const test=()=>{
   assert(r.conditions.every(c=>gear[conditions[c]]));
   assert.equal(matchReaction(r.inputs.slice().reverse(),r.conditions.slice().reverse()),i);
  }
- assert.equal(Math.max(...items.map(m=>m.a.length),...reactions.map(r=>countAtoms(r.inputs))),32);
+ assert.equal(Math.max(...items.map(m=>m.a.length),...reactions.map(r=>countAtoms(r.inputs))),96);
  // 先前版本的研究记录和成就原样保留，新增图鉴需要继续探索。
  const previous=fresh();previous.open=chapterOne.symbols.slice();previous.rx=Array.from({length:82},(_,i)=>i);
  previous.medals=Array.from({length:17},(_,i)=>i);
@@ -119,7 +122,11 @@ const test=()=>{
  assert.equal(p.open.length,10);assert(achievements[12][2](p));assert(validSave(p));
  for(const s of metalKeys)if(!p.open.includes(s))assert(unlock(p,s),s);
  build();
- for(let i=chapterOne.rx;i<reactions.length;i++)assert(completeReaction(p,i),equation(reactions[i]));
+ for(let i=chapterOne.rx;i<metalExtra.start;i++)assert(completeReaction(p,i),equation(reactions[i]));
+ assert(!completeReaction(p,matchReaction(['K2SO4','Al2(SO4)3',...Array(24).fill('H2O')],[])));
+ while(maxAtoms(p)<96)assert(upgrade(p,'cap',1));
+ build();
+ for(let i=metalExtra.start;i<reactions.length;i++)assert(completeReaction(p,i),equation(reactions[i]));
  assert.equal(new Set(trials.map(t=>t.id)).size,39);
  assert.equal(trials.filter(t=>t.kind==='swap').length,20);
  assert.equal(trials.filter(t=>t.kind==='cloud').length,19);
@@ -147,6 +154,52 @@ const test=()=>{
  medals(p);assert.equal(chapterStats(p,true).gold,51);assert.equal(chapterStats(p,true).rx,54);
  assert(!validSave({...p,observations:['test']}));assert(!validSave({...p,observations:[trials[0].id,trials[0].id]}));
  assert.equal(stars(p).length,items.length);assert.equal(p.medals.length,achievements.length);assert(validSave(p));
+ // 旧版通关的玩家不应因新增路线失去金卡，也不能用新反应抵扣原章节要求。
+ assert.equal(metalExtra.start,154);assert.equal(metalExtra.list.length,72);assert.equal(metalExtra.rx,183);
+ assert.equal(metalFamilies.length,8);
+ assert.equal(chapterTwo.list.filter(m=>needsPreparation(m.id)).length,39);
+ assert.equal(formula('CuSO4·5H2O'),'CuSO₄·5H₂O');
+ assert.equal(formula('KAl(SO4)2·12H2O'),'KAl(SO₄)₂·12H₂O');
+ assert.equal(DB['Fe3O4'].labels.filter(v=>v==='Fe³⁺').length,2);
+ assert.equal(DB['Fe3O4'].labels.filter(v=>v==='Fe²⁺').length,1);
+ for(const m of metalExtra.list){
+  assert(metalFamilies.some(([name])=>name===m.family));
+  assert(needsPreparation(m.id)&&m.a.some(isMetal),m.id);
+  assert(reactions.some(r=>r.inputs.includes(m.id)),m.id);
+  assert.equal(m.labels.length,m.a.length);
+  for(const pos of [m.flat,m.space])for(let i=0;i<pos.length;i++)for(let j=0;j<i;j++)
+   assert(dist(pos[i],pos[j])>.62,m.id+' 两原子重叠');
+ }
+ const classic=fresh();beginMetals(classic);
+ classic.open=Object.keys(elements);classic.observations=trials.map(t=>t.id);
+ classic.levels=Object.fromEntries(Object.entries(gear).map(([key,v])=>[key,v[1].length]));
+ classic.rx=Array.from({length:154},(_,i)=>i);
+ classic.assayBest={pair:1};
+ record(classic,'made',items.slice(0,251).map(m=>m.id));
+ record(classic,'prepared',reactions.slice(0,154).flatMap(r=>r.outputs));
+ assert(validSave(classic));assert.equal(stars(classic).length,251);assert(achievements[23][2](classic));
+ const swapped={...classic,rx:[...classic.rx.slice(0,-1),metalExtra.start]};
+ assert.equal(chapterStats(swapped,true).rx,53);assert(!achievements[23][2](swapped));
+ medals(classic);const oldEnergy=classic.energy;
+ assert.deepEqual(medals(classic),[]);assert.equal(classic.energy,oldEnergy);
+ // 不直接构建任何新物质，只依靠已有物质和实验输出走完新反应。
+ const pending=new Set(reactions.slice(metalExtra.start).map((_,i)=>i+metalExtra.start));
+ while(pending.size){
+  const before=pending.size;
+  for(const i of pending){
+   const r=reactions[i];
+   assert(r.inputs.some(id=>DB[id].a.some(isMetal)),equation(r));
+   if(!r.inputs.every(id=>known(classic,id)))continue;
+   assert(completeReaction(classic,i).first,equation(r));pending.delete(i);
+   const value=classic.energy;assert(!completeReaction(classic,i).first);assert.equal(classic.energy,value);
+  }
+  assert(pending.size<before,'存在无法从旧物质制备的反应 '+[...pending].join(','));
+ }
+ assert(metalExtra.list.every(m=>classic.prepared[m.id]&&!classic.made[m.id]));
+ assert.equal(stars(classic).length,251);
+ assert.deepEqual(chapterStats(classic,true),{found:51,gold:51,rx:54,total:51,required:54});
+ assert(achievements[23][2](classic));assert.deepEqual(medals(classic),[]);assert(validSave(JSON.parse(JSON.stringify(classic))));
+ console.log('金属拓展 · 从旧版 251 种物质制备 72 种新物质，183 条新增反应、金卡与通关兼容通过');
  // 对每种排列，只根据已经显示的现象推荐下一次检验，不能读取真实顺序。
  const mystery=fresh();beginMetals(mystery);
  const signatures={

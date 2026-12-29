@@ -150,7 +150,7 @@ metalReaction('KOH HCl','KCl H2O','氢氧根和氢离子结合成水。');
 metalReaction('KOH KOH H2SO4','K2SO4 H2O H2O','完全中和后得到硫酸钾。');
 metalReaction('KOH KOH CO2','K2CO3 H2O','按碱充足的比例生成碳酸钾。');
 metalReaction('AgNO3 KCl','AgCl KNO3','出现白色氯化银沉淀。',trials.find(t=>t.id==='Cl-Ag'));
-const chapterTwo={list:items.slice(chapterOne.list.length),rx:reactions.length-chapterOne.rx};
+const chapterTwo={list:items.slice(chapterOne.list.length),rx:reactions.length-chapterOne.rx,dual:new Set(preparable)};
 const isSecond=g=>!!g.observations;
 const baseCount=g=>g.open.filter(s=>!isMetal(s)).length;
 function beginMetals(g){
@@ -184,7 +184,7 @@ function activityEvidence(observations){
  return {ranks,total:pairs.length,known:pairs.length-unknown.length,next};
 }
 function chapterStats(g,second){
- const ch=second?chapterTwo:chapterOne;
+ const ch=second?chapterTwo:chapterOne,start=second?chapterOne.rx:0;
  return {found:ch.list.filter(m=>known(g,m.id)).length,gold:ch.list.filter(m=>mastered(g,m.id)).length,
-  rx:g.rx.filter(i=>(i>=chapterOne.rx)===second).length,total:ch.list.length,required:ch.rx};
+  rx:g.rx.filter(i=>i>=start&&i<start+ch.rx).length,total:ch.list.length,required:ch.rx};
 }

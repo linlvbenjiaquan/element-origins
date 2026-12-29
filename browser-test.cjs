@@ -96,7 +96,7 @@ for(const w of [1440,930,768,672,540,490,400,360,320]){
 }
 await p.setViewportSize({width:1150,height:780});await clear();for(let i=0;i<4;i++)await click('.ol-mult');await atom('P');assert.equal(await capacity(),'5 / 16');await click('.ol-undo');assert.equal(await capacity(),'0 / 16');
 // 对全图鉴逐项点击。使用独立浏览器上下文准备好设备，断言经过真实界面后的两个发现状态。
-const content=vm.runInNewContext(['catalog','expansion','atlas','metals'].map(name=>fs.readFileSync(path.join(__dirname,'src',name+'.js'),'utf8')).join('\n')+';({items,reactions,gear,trials,metalKeys})');
+const content=vm.runInNewContext(['catalog','expansion','atlas','metals','metal-extra'].map(name=>fs.readFileSync(path.join(__dirname,'src',name+'.js'),'utf8')).join('\n')+';({items,reactions,gear,trials,metalKeys})');
 const preset={...full,energy:0,levels:Object.fromEntries(Object.entries(content.gear).map(([k,v])=>[k,v[1].length])),made:{},prepared:{},manual:[],rx:[],medals:[],settings:{expanded:false,rate:1,mode:'auto',view:2}};
 // 从只发现原料与目标的旧档开始，在接力里首次完成反应，再检查刷新与正式实验台。
 const key='origins.lab.chapter1.v1';
@@ -136,7 +136,7 @@ await lab('start');await shot('before');
 const started=await state();
 assert.deepEqual(started.open.slice(-2),['Fe','Cu']);assert.deepEqual(started.observations,[]);
 assert.equal(started.energy,afterWin);assert.deepEqual(started.made,oldSave.made);
-assert((await text('.shelf-title')).includes('251'));
+assert((await text('.shelf-title')).includes(String(content.items.length)));
 await lab('no');assert((await text('.lab-answer')).includes('再想一想'));
 assert.equal(await energy(),started.energy);
 await lab('retry');await lab('yes');await shot('copper');
@@ -280,6 +280,27 @@ assert(propyne.made.C3H4);assert(propyne.manual.includes('C3H4'));assert.equal(p
 console.log('Free structures, hydrogen placement, undo, recall, independent save, backup and classic isomer priority passed');
 await p.evaluate(s=>localStorage.setItem('origins.lab.chapter1.v1',JSON.stringify(s)),{...preset,open:[...preset.open,...content.metalKeys],observations:[]});
 await p.reload({waitUntil:'commit'});await p.waitForSelector('.ol-quick button');
+// 从未知图鉴开始，实测两个价态、制备和分类筛选，不能搜索到未发现物质。
+await panel('金属时代');await click('[data-metal-book]');
+assert.equal(await p.inputValue('#book-filter'),'金属拓展');
+assert.equal(await p.locator('#metal-family option').count(),9);
+await p.selectOption('#metal-family','变价与氧化物');
+assert((await text('.metal-guide b')).includes('0 / 6'));
+await p.fill('#book-query','磁铁矿');assert.equal(await p.locator('[data-entry="Fe3O4"]').count(),0);
+assert(!(await text('.ol-details')).includes('Fe₃O₄'));await close();
+await mode('auto');await build('Cu','Cu','O');assert((await state()).made.Cu2O);
+await build('Fe','Fe','Fe','O','O','O','O');assert((await state()).made.Fe3O4);
+await build('Fe');await build('O','O');
+await mode('react');for(const id of ['Fe','Fe','Fe','O2','O2'])await add(id);
+await click('[data-condition="点燃"]');await go();
+assert((await state()).prepared.Fe3O4);assert((await text('.reaction-result')).includes('Fe₃O₄'));
+await panel('图鉴');await p.selectOption('#book-filter','金属拓展');await p.selectOption('#metal-family','变价与氧化物');
+await p.fill('#book-query','磁铁矿');assert.equal(await p.locator('.collection button:visible').count(),1);
+await click('[data-entry="Fe3O4"].gold');await click('.related summary');await click('.related [data-replay]');
+const recorded=await energy();await go();assert.equal(await energy(),recorded);
+await reload();assert((await state()).prepared.Fe3O4);
+await p.evaluate(s=>localStorage.setItem('origins.lab.chapter1.v1',JSON.stringify(s)),{...preset,open:[...preset.open,...content.metalKeys],observations:[]});
+await reload();
 const allResult=await p.evaluate(({items,reactions})=>{
  const q=s=>document.querySelector(s),save=()=>JSON.parse(localStorage.getItem('origins.lab.chapter1.v1'));
  const hit=s=>{const el=q(s);if(!el||el.disabled)throw Error(s);el.click()};
@@ -300,7 +321,7 @@ const allResult=await p.evaluate(({items,reactions})=>{
  return [document.querySelectorAll('.collection .gold').length,save().rx.length,save().medals.includes(12)];
 },{items:content.items,reactions:content.reactions});
 assert.deepEqual(allResult,[content.items.length,content.reactions.length,true]);console.log('Browser completion',allResult);
-for(const id of ['P4','S8','HNO2','N2O3','N2O5','HClO2','HClO3','HClO4','NCl3','(NH4)2SO4','HN3','NaN3','(CH2)6','Fe','Ag2O','Fe(OH)3','CuSO4','Al(NO3)3']){
+for(const id of ['P4','S8','HNO2','N2O3','N2O5','HClO2','HClO3','HClO4','NCl3','(NH4)2SO4','HN3','NaN3','(CH2)6','Fe','Ag2O','Fe(OH)3','CuSO4','Al(NO3)3','Fe3O4','CuCl','Cu2(OH)2CO3','Ca3(PO4)2','MgSO4·7H2O','Zn(CH3COO)2','Na[Al(OH)4]','Na2[Zn(OH)4]','FeS2','NaAlO2','KAl(SO4)2·12H2O']){
  const m=content.items.find(t=>t.id===id);
  await p.fill('#book-query',id);
  const card='[data-entry="'+id+'"]';
@@ -312,6 +333,21 @@ for(const id of ['P4','S8','HNO2','N2O3','N2O5','HClO2','HClO3','HClO4','NCl3','
 console.log('manual P4 / NCl3 / HN3 / NaN3, discovery filters and gold entries passed');
 await p.selectOption('#book-filter','第二章');await p.fill('#book-query','');
 assert.equal(await p.locator('.collection button:visible').count(),51);
+await p.selectOption('#book-filter','金属拓展');assert.equal(await p.locator('.collection button:visible').count(),72);
+await p.selectOption('#metal-family','结晶水');assert.equal(await p.locator('.collection button:visible').count(),6);
+for(const term of ['CuSO₄·5H₂O','CuSO4.5H2O','胆矾']){
+ await p.fill('#book-query',term);assert.equal(await p.locator('.collection button:visible').count(),1);
+}
+await p.setViewportSize({width:320,height:680});await checkFit('.ol-panel');
+await click('[data-entry="CuSO4·5H2O"]');assert((await text('#ol-name')).includes('CuSO₄·5H₂O'));
+await click('.related summary');await checkFit('.ol-panel');
+await click('[data-back]');assert.equal(await p.inputValue('#metal-family'),'结晶水');
+await p.fill('#book-query','明矾');await click('[data-entry="KAl(SO4)2·12H2O"]');
+await click('.related summary');await checkFit('.ol-panel');await click('[data-back]');
+await p.fill('#book-query','');await p.selectOption('#metal-family','磷酸盐');assert.equal(await p.locator('.collection button:visible').count(),16);
+await checkFit('.ol-panel');await p.selectOption('#metal-family','');await checkFit('.ol-panel');
+await p.setViewportSize({width:1150,height:780});
+console.log('Metal expansion: discovery, clues, formulas, replay, gold, related experiments and narrow layout passed');
 await p.selectOption('#book-filter','第一章');assert.equal(await p.locator('.collection button:visible').count(),200);
 await click('[data-tab="反应"]');await click('[data-replay="107"]');await go();await click('[data-watch="Fe-Cu"]');
 assert((await text('.lab-answer')).includes('实验回放'));assert.deepEqual((await state()).observations,[]);
